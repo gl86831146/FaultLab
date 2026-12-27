@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+private
+**/__pycache__
+**/*.pyc
+**/*.mat
+diesel_lab/marine.zip
+**/*.joblib
+**/*.pdf
+.venv

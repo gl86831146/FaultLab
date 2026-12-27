@@ -1,0 +1,58 @@
+#casework{--cs-ink:#173b49;--cs-muted:#647985;--cs-border:#dce6eb;--cs-teal:#137c78;min-width:0;color:var(--cs-ink)}
+#casework h2{font-size:28px;margin:0}#casework h3{font-size:18px;margin:0 0 7px}#casework h4{font-size:14px;margin:0 0 8px}
+#casework p{color:var(--cs-muted);font-size:13px;line-height:1.62;margin:5px 0;overflow-wrap:anywhere}
+#casework .cs-head,#casework .cs-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#casework .cs-toolbar{border:1px solid var(--cs-border);background:white;padding:15px;border-radius:12px;margin:18px 0 0}
+#casework .cs-toolbar>div:first-child{flex:1 1 250px;min-width:0}#casework .cs-toolbar select{width:100%}
+#casework label{display:block;font-size:13px;font-weight:600;margin:10px 0 5px;color:#33515f}
+#casework button,#casework select,#casework input,#casework textarea{font:inherit;font-size:13px;padding:10px 12px;border:1px solid #c9d8df;border-radius:8px;min-width:0;box-sizing:border-box}
+#casework select,#casework input:not([type=checkbox]),#casework textarea{width:100%;background:white}
+#casework textarea{resize:vertical}
+#casework button{color:white;background:var(--cs-teal);border-color:var(--cs-teal);font-weight:600;cursor:pointer}
+#casework .cs-secondary{color:#205462;background:white;border-color:#cbd9df}
+#casework button:disabled{opacity:.45;cursor:not-allowed}
+#casework .cs-actions,#casework .cs-examples{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#casework .cs-pill{font-size:12px;border:1px solid #c7e5dd;border-radius:20px;padding:6px 10px;background:#e8f7f3;color:#136d64;white-space:normal;max-width:100%}
+#casework .cs-card{background:white;border:1px solid var(--cs-border);border-radius:14px;padding:19px;margin:15px 0;min-width:0}
+#casework .cs-fixed{background:#173b49;color:white;padding:20px;border-radius:14px;margin:16px 0}
+#casework .cs-fixed p,#casework .cs-fixed small{color:#b9d0d8}
+#casework .cs-fixed-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;margin-top:16px}
+#casework .cs-fixed-grid>div{background:#254a58;border:1px solid #355967;padding:13px;border-radius:9px;min-width:0}
+#casework .cs-fixed-grid strong{display:block;margin-top:6px;font-size:14px;overflow-wrap:anywhere}
+#casework .cs-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:15px}
+#casework .cs-left,#casework .cs-right{min-width:0}
+#casework .cs-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:center}
+#casework .cs-check{display:flex;gap:7px;align-items:center;font-size:12px;line-height:1.5}
+#casework .cs-check input{min-width:16px;width:16px;height:16px}
+#casework #cs-status{min-height:17px;color:#3a6870;font-size:13px;margin:10px 0}
+#casework .cs-turn{border:1px solid var(--cs-border);border-radius:10px;padding:12px;margin:12px 0;background:#f8fbfc;min-width:0}
+#casework .cs-turn-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+#casework .cs-turn-head small{color:var(--cs-muted);font-size:11px}
+#casework .cs-question{font-size:14px;color:var(--cs-ink);font-weight:600;line-height:1.6;overflow-wrap:anywhere}
+#casework .cs-state{font-size:11px;padding:4px 7px;border-radius:6px;background:#e7edf0;color:#526b78;white-space:nowrap}
+#casework .cs-state.done,#casework .cs-state.reused,#casework .cs-state.completed{background:#dff2eb;color:#146a55}
+#casework .cs-state.error,#casework .cs-state.partial,#casework .cs-state.unavailable,#casework .cs-state.interrupted{background:#fff1df;color:#9b5c29}
+#casework .cs-step{border:1px solid var(--cs-border);border-radius:8px;background:white;padding:10px;margin:7px 0;min-width:0}
+#casework .cs-step summary{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;font-size:13px;font-weight:600;line-height:1.5}
+#casework .cs-step summary::before{content:'›';color:var(--cs-teal)}
+#casework .cs-step[open] summary::before{content:'⌄'}
+#casework .cs-step p{font-size:12px;overflow-wrap:anywhere}
+#casework .cs-data{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:8px 0}
+#casework .cs-data>div{padding:6px;background:#f2f6f8;border-radius:5px;font-size:12px;overflow-wrap:anywhere}
+#casework .cs-data strong{display:block;font-size:13px;margin-top:3px}
+#casework .cs-small{font-size:11px;color:#607784;overflow-wrap:anywhere;line-height:1.5}
+#casework .cs-table-wrap{overflow:auto}
+#casework table{border-collapse:collapse;font-size:12px;min-width:100%}
+#casework th,#casework td{padding:7px 5px;text-align:left;border-bottom:1px solid #e4ebef}
+#casework .cs-ref{border-top:1px solid #e2ebef;padding:8px 0;overflow-wrap:anywhere}
+#casework .cs-ref summary{font-size:12px;display:block}
+#casework .cs-ref p{font-size:12px;white-space:pre-wrap}
+#casework .cs-memory-entry{padding:12px 0;border-bottom:1px solid #e0e9ee}
+#casework .cs-memory-entry:last-child{border-bottom:0}
+#casework .cs-memory-entry h4{margin:0 0 5px}
+#casework #cs-plan-box{margin-top:15px;padding:13px;border:1px solid #b8dbd2;border-radius:9px;background:#f1f9f6}
+#casework .cs-plan-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #d8e7e2;font-size:13px}
+#casework .cs-caution{border-left:3px solid #cda663;border-radius:8px;background:#fff9ed;color:#795b27;padding:14px;margin:15px 0}
+#casework .cs-caution p{color:#795b27}
+#workflow .wf-case-link{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid #cde7e0;border-radius:8px;color:#146a65;background:#eaf7f4;font-weight:600;text-decoration:none;margin-top:10px;font-size:13px}
+@media(max-width:1000px){#casework .cs-layout{grid-template-columns:1fr}#casework .cs-fixed-grid{grid-template-columns:1fr}#casework .cs-card{padding:15px}}

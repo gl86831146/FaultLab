@@ -1,0 +1,392 @@
+{
+  "files": [
+    {
+      "id": 105,
+      "source": "https://engineering.case.edu/sites/default/files/105.mat",
+      "samples": 121265,
+      "windows": 59,
+      "sha256": "f80b0ea04fd06b372a0eaec7c056543ea37e4bb4727a5b173d2a5bacd2aa9cab"
+    },
+    {
+      "id": 106,
+      "source": "https://engineering.case.edu/sites/default/files/106.mat",
+      "samples": 121991,
+      "windows": 59,
+      "sha256": "e5cec7cdd138e6cd1deb9ed8634e5aaa9bc1bd7094ddc075bff606580eb6e883"
+    },
+    {
+      "id": 107,
+      "source": "https://engineering.case.edu/sites/default/files/107.mat",
+      "samples": 122136,
+      "windows": 59,
+      "sha256": "111ba8996a115684661a13c913bd74d8029a59294492f88aec7b03e175fdd388"
+    },
+    {
+      "id": 108,
+      "source": "https://engineering.case.edu/sites/default/files/108.mat",
+      "samples": 122917,
+      "windows": 60,
+      "sha256": "d415f0e65128bfa0b118c2051c988fb0dc6ce3e4c8aa45fdc5ad1d0967462e7d"
+    },
+    {
+      "id": 118,
+      "source": "https://engineering.case.edu/sites/default/files/118.mat",
+      "samples": 122571,
+      "windows": 59,
+      "sha256": "b00628f8dd8d1d930af77fa465d1e5cdb385fe259489053f91f3680bda7f640e"
+    },
+    {
+      "id": 119,
+      "source": "https://engineering.case.edu/sites/default/files/119.mat",
+      "samples": 121410,
+      "windows": 59,
+      "sha256": "bc72d9df7668219e004a0f711232b23ec0aed393eb9bd8f9f5483426f6b51330"
+    },
+    {
+      "id": 120,
+      "source": "https://engineering.case.edu/sites/default/files/120.mat",
+      "samples": 121556,
+      "windows": 59,
+      "sha256": "e0b7a584c49af52335ff0904a97d4afcf02d045625c582de63a7c85ce10b489c"
+    },
+    {
+      "id": 121,
+      "source": "https://engineering.case.edu/sites/default/files/121.mat",
+      "samples": 121556,
+      "windows": 59,
+      "sha256": "52f686e984ba8e9b04a047a57416271cdb322cee57ee105dce58926a24b966cb"
+    },
+    {
+      "id": 130,
+      "source": "https://engineering.case.edu/sites/default/files/130.mat",
+      "samples": 121991,
+      "windows": 59,
+      "sha256": "35a095307d0971477049b343a1b5981dde465a58fb7f233ad89b035068c1717d"
+    },
+    {
+      "id": 131,
+      "source": "https://engineering.case.edu/sites/default/files/131.mat",
+      "samples": 122426,
+      "windows": 59,
+      "sha256": "7883f7b83beadc54b2f301767f9145ce07055707182fb0278fdf0a6bb53ce3cb"
+    },
+    {
+      "id": 132,
+      "source": "https://engineering.case.edu/sites/default/files/132.mat",
+      "samples": 121410,
+      "windows": 59,
+      "sha256": "17a69ed5d2270b42532e678e35bbe2fa04a2cc413cf2bf9e88c7692de8662d18"
+    },
+    {
+      "id": 133,
+      "source": "https://engineering.case.edu/sites/default/files/133.mat",
+      "samples": 122571,
+      "windows": 59,
+      "sha256": "53f076cb0d905cf46bffaee7736abce8224ffed777deed03c0c863d762a90c71"
+    }
+  ],
+  "results": [
+    {
+      "labels": [
+        "内圈",
+        "滚动体",
+        "外圈（6 点）"
+      ],
+      "hold": 0,
+      "counts": [
+        [
+          178,
+          177,
+          177
+        ],
+        [
+          59,
+          59,
+          59
+        ]
+      ],
+      "train": [
+        106,
+        107,
+        108,
+        119,
+        120,
+        121,
+        131,
+        132,
+        133
+      ],
+      "test": [
+        105,
+        118,
+        130
+      ],
+      "matrix": [
+        [
+          59,
+          0,
+          0
+        ],
+        [
+          0,
+          59,
+          0
+        ],
+        [
+          0,
+          0,
+          59
+        ]
+      ],
+      "accuracy": 1.0,
+      "macro": 1.0,
+      "per_class": [
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 59.0
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 59.0
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 59.0
+        }
+      ]
+    },
+    {
+      "labels": [
+        "内圈",
+        "滚动体",
+        "外圈（6 点）"
+      ],
+      "hold": 1,
+      "counts": [
+        [
+          178,
+          177,
+          177
+        ],
+        [
+          59,
+          59,
+          59
+        ]
+      ],
+      "train": [
+        105,
+        107,
+        108,
+        118,
+        120,
+        121,
+        130,
+        132,
+        133
+      ],
+      "test": [
+        106,
+        119,
+        131
+      ],
+      "matrix": [
+        [
+          59,
+          0,
+          0
+        ],
+        [
+          0,
+          59,
+          0
+        ],
+        [
+          0,
+          0,
+          59
+        ]
+      ],
+      "accuracy": 1.0,
+      "macro": 1.0,
+      "per_class": [
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 59.0
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 59.0
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 59.0
+        }
+      ]
+    },
+    {
+      "labels": [
+        "内圈",
+        "滚动体",
+        "外圈（6 点）"
+      ],
+      "hold": 2,
+      "counts": [
+        [
+          178,
+          177,
+          177
+        ],
+        [
+          59,
+          59,
+          59
+        ]
+      ],
+      "train": [
+        105,
+        106,
+        108,
+        118,
+        119,
+        121,
+        130,
+        131,
+        133
+      ],
+      "test": [
+        107,
+        120,
+        132
+      ],
+      "matrix": [
+        [
+          59,
+          0,
+          0
+        ],
+        [
+          0,
+          59,
+          0
+        ],
+        [
+          0,
+          0,
+          59
+        ]
+      ],
+      "accuracy": 1.0,
+      "macro": 1.0,
+      "per_class": [
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 59.0
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 59.0
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 59.0
+        }
+      ]
+    },
+    {
+      "labels": [
+        "内圈",
+        "滚动体",
+        "外圈（6 点）"
+      ],
+      "hold": 3,
+      "counts": [
+        [
+          177,
+          177,
+          177
+        ],
+        [
+          60,
+          59,
+          59
+        ]
+      ],
+      "train": [
+        105,
+        106,
+        107,
+        118,
+        119,
+        120,
+        130,
+        131,
+        132
+      ],
+      "test": [
+        108,
+        121,
+        133
+      ],
+      "matrix": [
+        [
+          60,
+          0,
+          0
+        ],
+        [
+          0,
+          59,
+          0
+        ],
+        [
+          0,
+          0,
+          59
+        ]
+      ],
+      "accuracy": 1.0,
+      "macro": 1.0,
+      "per_class": [
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 60.0
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 59.0
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 59.0
+        }
+      ]
+    }
+  ],
+  "mean": 1.0,
+  "macro": 1.0
+}

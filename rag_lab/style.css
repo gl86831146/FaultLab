@@ -1,0 +1,49 @@
+#rageval{--rag-ink:#173b49;--rag-teal:#137c78;--rag-muted:#607784;--rag-border:#dce6eb;min-width:0;color:var(--rag-ink)}
+#rageval .rag-head,#rageval .rag-section-heading,#rageval .rag-status{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#rageval h2{margin:0;font-size:28px}#rageval h3{margin:0 0 6px;font-size:18px}
+#rageval p{margin:5px 0;line-height:1.65;color:var(--rag-muted);font-size:13px}
+#rageval .rag-tag{color:#166e69;background:#e4f3f0;border:1px solid #c6e6e1;border-radius:20px;padding:7px 12px;font-size:12px;white-space:nowrap}
+#rageval .rag-status{padding:22px;margin:20px 0 0;background:#173b49;color:white;border-radius:14px}
+#rageval .rag-status small,#rageval .rag-status p{color:#b9d1d9}
+#rageval .rag-status strong{display:block;font-size:22px;margin-top:6px}
+#rageval .rag-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#rageval button,#rageval input,#rageval select{font:inherit;border:1px solid #cbd9df;border-radius:8px;padding:10px 12px;min-width:0;font-size:13px}
+#rageval button{cursor:pointer;background:#137c78;color:white;border-color:#137c78;font-weight:600}
+#rageval .rag-secondary{background:white;color:#225463;border-color:#cbd9df}
+#rageval button:disabled{opacity:.45;cursor:not-allowed}
+#rageval .rag-card{padding:22px;background:#fff;border:1px solid var(--rag-border);border-radius:14px;margin:16px 0;min-width:0}
+#rageval .rag-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 12px}
+#rageval .rag-metric{border:1px solid var(--rag-border);border-radius:11px;padding:15px;min-width:0;background:#f8fbfc}
+#rageval .rag-metric h4{font-size:13px;margin:0 0 12px}
+#rageval .rag-values{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+#rageval .rag-values span{font-size:19px;color:#6a7e8a}#rageval .rag-values strong{font-size:25px;color:#087a70}
+#rageval .rag-bar{height:6px;border-radius:4px;background:#e2eaf0;margin-top:7px;overflow:hidden}#rageval .rag-bar i{display:block;height:100%;border-radius:4px}
+#rageval .old{background:#91a8b8}#rageval .new{background:#15988f}
+#rageval .rag-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--rag-muted)}
+#rageval .rag-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+#rageval .rag-note{font-size:12px;margin-top:10px}
+#rageval .rag-other{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+#rageval .rag-other>div{border:1px solid var(--rag-border);border-radius:9px;padding:12px}
+#rageval .rag-other strong{font-size:14px}
+#rageval .rag-table-wrap{overflow:auto;margin:14px 0}
+#rageval .rag-table{width:100%;border-collapse:collapse;font-size:13px}
+#rageval .rag-table th,#rageval .rag-table td{padding:11px 8px;border-bottom:1px solid #e2e9ed;text-align:left;vertical-align:middle}
+#rageval .rag-table th:not(:first-child),#rageval .rag-table td:not(:first-child){white-space:nowrap}
+#rageval .rag-table tr.selected{background:#eef8f6}
+#rageval .rag-question{background:none;color:#185e65;border:0;text-align:left;padding:3px;line-height:1.45;font-weight:500}
+#rageval .rag-question:hover{text-decoration:underline}
+#rageval .rag-good{color:#137c69;font-weight:600}#rageval .rag-miss{color:#a35e26}#rageval .rag-grey{color:#607784}
+#rageval .rag-detail-head{padding:14px;border-radius:9px;background:#f3f7fa;margin:12px 0}
+#rageval .rag-detail-head h4{margin:0 0 8px}
+#rageval .rag-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
+#rageval .rag-column{min-width:0}#rageval .rag-column h4{margin:12px 0 8px}
+#rageval .rag-hit{border:1px solid var(--rag-border);border-radius:8px;padding:11px;margin:8px 0;overflow-wrap:anywhere}
+#rageval .rag-hit.matched{border-color:#9acfc2;background:#f1faf7}
+#rageval .rag-hit summary{cursor:pointer;font-size:13px;font-weight:600;line-height:1.5}
+#rageval .rag-hit p{font-size:12px;white-space:pre-wrap}
+#rageval .rag-hit .rag-match-label{display:block;color:#147765;font-size:11px;font-weight:500;margin-top:5px}
+#rageval .rag-query{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#rageval .rag-query input{flex:1 1 250px;background:#fff}
+#rageval .rag-caution{border-left:3px solid #cda463;padding:14px 16px;background:#fff9ed;border-radius:8px;margin:16px 0;color:#745926}
+#rageval .rag-caution p{color:#745926}
+@media(max-width:850px){#rageval .rag-metrics{grid-template-columns:1fr}#rageval .rag-other,#rageval .rag-columns{grid-template-columns:1fr}#rageval .rag-card{padding:15px}}

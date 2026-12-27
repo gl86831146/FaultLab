@@ -1,0 +1,14 @@
+<section id="experiment" hidden>
+<div class="row"><strong>CWRU · 跨负载故障分类</strong><a class="end" href="https://engineering.case.edu/bearingdatacenter/12k-drive-end-bearing-fault-data" target="_blank" rel="noopener">官方数据表 ↗</a></div>
+<div class="row" style="margin:18px 0"><button class="primary" id="builtin">运行内置数据实验</button><span id="benchState">12 份 CWRU 记录 · 四轮留一负载验证</span></div>
+<div id="folds"></div>
+<details><summary>手动选择 MAT 文件</summary>
+<p>使用驱动端 12 kHz、0.007 英寸数据。至少选择两行完整记录，每个负载包含内圈、滚动体和 6 点方向外圈。</p>
+<div id="fileset" class="tablebox"></div>
+<div class="row"><input id="mats" type="file" multiple accept=".mat"><label>留出测试负载 <select id="hold"><option value="0">0 HP</option><option value="1">1 HP</option><option value="2">2 HP</option><option value="3">3 HP</option></select></label><button id="train" class="primary">训练并评估</button></div>
+<p>按负载划分后，用 2,048 点非重叠窗口提取 RMS、峰值、峰值因子、超额峭度和 8 段相对频带能量。留出组只用于测试。</p>
+<p>按窗口统计三类已知故障，不含健康样本，不能估计健康误报率。仅使用可信来源的原始 MAT 文件。</p>
+</details><div id="progress" role="status"></div><div id="scores"></div>
+</section>
+<section id="reports" hidden><strong>本机报告</strong><p>当前浏览器最多保留 40 份报告和 25 个对话，超过后淘汰最旧记录。报告只保存摘要、指标与所选回答及出处。共享设备使用后请清除记录。</p><div id="saved"></div></section>
+<div id="printout" hidden></div>

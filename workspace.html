@@ -1,0 +1,11 @@
+<section id="experiment" hidden>
+<div class="row"><strong>CWRU · 跨负载故障分类</strong><a class="end" href="https://engineering.case.edu/bearingdatacenter/12k-drive-end-bearing-fault-data" target="_blank" rel="noopener">打开官方数据表 ↗</a></div>
+<p>选择 12 kHz 驱动端、0.007 英寸故障数据。每个负载一行，依次下载内圈、滚动体与 6 点方向外圈。至少选择两行完整记录。</p>
+<div id="fileset" class="tablebox"></div>
+<div class="row"><input id="mats" type="file" multiple accept=".mat"><label>留出测试负载 <select id="hold"><option value="0">0 HP</option><option value="1">1 HP</option><option value="2">2 HP</option><option value="3">3 HP</option></select></label><button id="train" class="primary">训练并评估</button></div>
+<p>每 2,048 点一个不重叠窗口。随机森林使用 RMS、峰值、峰值因子、超额峭度与 8 段相对频带能量。按负载分组，留出组仅用于测试。</p>
+<p>此实验只比较三种已知故障，不含健康样本，不能评估正常设备误报率。结果按窗口统计，不代表独立设备的泛化性能。</p>
+<div id="progress" role="status"></div><div id="scores"></div>
+</section>
+<section id="reports" hidden><div class="row"><strong>本机报告</strong><button class="end" id="saveRun">保存当前检测</button></div><p>报告保存在本浏览器。包含检测指标或实验结果、所选回答与文献出处，不保存原始信号。</p><div id="saved"></div></section>
+<div id="printout" hidden></div>

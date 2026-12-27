@@ -1,0 +1,36 @@
+<section id="signalview" class="sl-view" hidden>
+ <div class="sl-top"><div><h1>信号处理工作台</h1><p>公开实测与本地数据 · 本地分析 · 无需训练模型</p></div><span class="sl-chip">Scientific toolbox</span></div>
+ <div class="sl-layout">
+  <aside class="sl-controls">
+   <h3>数据与参数</h3>
+   <label>数据来源<select id="sl-src"><option value="">正在读取数据目录…</option><option value="upload">上传 CSV / XLSX</option></select></label>
+   <label id="sl-channel-label">通道<select id="sl-channel"></select></label>
+   <div id="sl-upload" hidden><label>数据文件<input type="file" id="sl-file" accept=".csv,.xlsx"></label><label>数值列号（从 1 开始）<input type="number" id="sl-col" min="1" value="1"></label><label>实际采样率 (Hz)<input type="number" id="sl-fs" min="0.001" value="12000"></label><label class="sl-check"><input type="checkbox" id="sl-uniform">确认信号等间隔采样</label></div>
+   <div class="sl-pair"><label>起始点（从 0 开始）<input type="number" id="sl-start" value="0" min="0"></label><label>分析点数<input type="number" id="sl-count" value="4096" min="64" max="65536"></label></div>
+   <div id="sl-freq-params">
+   <label>STFT 窗长<select id="sl-window"><option>128</option><option>256</option><option selected>512</option><option>1024</option><option>2048</option></select></label>
+   <label class="sl-check"><input type="checkbox" id="sl-bp">包络谱带通预处理</label>
+   <div class="sl-pair" id="sl-band" hidden><label>下限 Hz<input type="number" id="sl-lo" value="1000"></label><label>上限 Hz<input type="number" id="sl-hi" value="4000"></label></div>
+   <label class="sl-check"><input type="checkbox" id="sl-vmd">VMD 分解（实验性）</label>
+   <div id="sl-vmd-params" class="sl-pair" hidden><label>模态 K<input type="number" id="sl-k" value="3" min="2" max="5"></label><label>惩罚 α<input type="number" id="sl-alpha" value="2000" min="100" max="10000"></label></div>
+   </div>
+   <button class="sl-run" id="sl-run">运行分析</button><p class="sl-note" id="sl-catalog-note"></p>
+   <details class="sl-fcalc" id="sl-marker-box"><summary>轴承特征频率计算</summary><label>转速 rpm<input id="sl-rpm" type="number" placeholder="实测转速"></label><div class="sl-pair"><label>滚动体数<input id="sl-n" type="number" placeholder="Z"></label><label>接触角 °<input id="sl-angle" type="number" value="0"></label><label>滚动体直径<input id="sl-d" type="number" placeholder="d"></label><label>节圆直径<input id="sl-D" type="number" placeholder="D"></label></div><button id="sl-marker-run">计算并标注包络谱</button><div id="sl-markers" class="sl-note"></div><p class="sl-note">使用真实轴承几何参数；理论频率不等于故障结论。</p></details>
+  </aside>
+  <div class="sl-results">
+   <div class="sl-status" id="sl-status" aria-live="polite">选择数据记录，运行科学信号分析。</div>
+   <div id="sl-output" hidden>
+    <div class="sl-meta"><h3 id="sl-title"></h3><p id="sl-description"></p><div class="sl-metrics" id="sl-metrics"></div></div>
+    <article class="sl-plot"><h3>时域波形</h3><canvas id="sl-wave" aria-label="时域波形"></canvas></article>
+    <div id="sl-spectral">
+     <div class="sl-tools"><label>谱图显示上限 Hz <input type="number" id="sl-max" min="1"></label><span id="sl-resolution"></span></div>
+     <article class="sl-plot"><h3>FFT 单边幅值谱</h3><canvas id="sl-fft" aria-label="FFT 幅值谱"></canvas><p id="sl-peaks" class="sl-note"></p></article>
+     <article class="sl-plot"><h3>Hilbert 包络谱</h3><canvas id="sl-env" aria-label="包络谱"></canvas><p id="sl-envpeaks" class="sl-note"></p></article>
+     <article class="sl-plot"><h3>STFT 时频图</h3><canvas id="sl-stft" aria-label="STFT 时频图"></canvas><p class="sl-note">相对幅值 -80 至 0 dB；显示聚合采用最大值保留，不用于重建。</p></article>
+     <article class="sl-plot" id="sl-modes" hidden><h3>VMD 分解</h3><p id="sl-vmd-meta"></p><div id="sl-mode-plots"></div></article>
+    </div>
+    <footer class="sl-actions"><button id="sl-save">保存分析摘要</button><button id="sl-ai">带入智能问答</button><span class="sl-note">只传递计算摘要；不自动调用 DeepSeek。</span></footer>
+   </div>
+  </div>
+ </div>
+</section>

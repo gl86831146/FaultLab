@@ -1,0 +1,44 @@
+<section id="answereval" class="aq-page" hidden>
+ <header class="aq-head"><div><h2>AI 回答质量评估</h2><p>引用编号验证、论文证据核对与人工评分。</p></div><span class="aq-pill" id="aq-service">读取模型配置…</span></header>
+ <article class="aq-banner">
+  <div><small>评估流程</small><h3>先准备证据，再生成与核对</h3><p id="aq-provenance">准备工作在本地运行，不消耗 API。</p></div>
+  <div class="aq-actions"><button id="aq-prepare" type="button">新建本地评估</button><button class="aq-secondary" id="aq-export" type="button" disabled>导出评估 JSON</button></div>
+ </article>
+ <div id="aq-notice" class="aq-notice" role="status" aria-live="polite"></div>
+ <div class="aq-kpis">
+   <article><small>已准备测试题</small><strong id="aq-total">—</strong><p id="aq-pending">等待创建评估</p></article>
+   <article><small>真实模型结果</small><strong id="aq-generated">—</strong><p id="aq-local">不包含本地无结果拒答</p></article>
+   <article><small>引用编号通过</small><strong id="aq-valid">—</strong><p>仅检查格式与编号范围</p></article>
+   <article><small>已人工核对</small><strong id="aq-reviewed">—</strong><p id="aq-usage">实际用量待生成</p></article>
+ </div>
+ <article class="aq-card">
+  <div class="aq-head"><div><h3>评估任务</h3><p>6 道论文方法题 + 3 道库外对照题，复用原有页码标签。</p></div><select id="aq-history" aria-label="评估记录"><option>暂无评估记录</option></select></div>
+  <div class="aq-progress" aria-label="真实模型生成进度"><i id="aq-progress-fill"></i></div>
+  <div class="aq-table-wrap"><table class="aq-table"><thead><tr><th>测试问题</th><th>检索情况</th><th>生成状态</th><th>人工复核</th></tr></thead><tbody id="aq-rows"></tbody></table></div>
+ </article>
+ <article class="aq-card" id="aq-detail" hidden>
+  <div class="aq-head"><div><small id="aq-case-id"></small><h3 id="aq-case-title"></h3><p id="aq-question"></p></div><span id="aq-case-status" class="aq-pill"></span></div>
+  <div class="aq-rubric"><h4>人工参考要点</h4><p id="aq-criteria"></p><p id="aq-review-note"></p><p id="aq-gold"></p></div>
+  <div class="aq-columns">
+   <div class="aq-evidence"><h4>本题固定文献证据 <span id="aq-hit-count"></span></h4><p>展开片段查看全文；已标注页仅表示原页面已知相关，不等同于该片段足以支持结论。</p><div id="aq-hits"></div></div>
+   <div class="aq-response"><h4>回答与引用核验</h4>
+    <div id="aq-result"></div>
+    <div id="aq-generate-box">
+     <p id="aq-send-info"></p>
+     <label class="aq-consent"><input type="checkbox" id="aq-consent"> 我同意发送本题和上述论文片段至 DeepSeek（可能产生 API 费用）。</label>
+     <button id="aq-generate" type="button" disabled>生成本题回答</button>
+    </div>
+    <form id="aq-review-form" hidden>
+     <h4>人工复核</h4><p>0 = 未达到；1 = 部分达到；2 = 达到。以实际证据为准；合理拒答也可以得分。</p>
+     <div id="aq-scores"></div>
+     <label for="aq-review-text">核对说明</label><textarea id="aq-review-text" maxlength="1500" rows="3" placeholder="记录支持或不支持的结论，以及对应引用编号。"></textarea>
+     <button type="submit" id="aq-save-review">保存人工评分</button>
+    </form>
+   </div>
+  </div>
+ </article>
+ <article class="aq-card">
+  <h3>人工复核统计</h3><p id="aq-human-note">尚未人工评分，不显示质量分数。</p><div id="aq-human" class="aq-human"></div><div id="aq-audit-summary"></div>
+ </article>
+ <aside class="aq-caution"><strong>评估边界</strong><p>编号存在不代表引用支持结论，自动检查不等于正确率。真实生成、模型自报证据不足、本地未检索到片段和请求失败分别记录；仅对真实模型输出进行人工评分。此题库规模较小，复用上一步的检索评估题，不属于独立公开生成基准。</p></aside>
+</section>

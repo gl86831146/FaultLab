@@ -1,0 +1,22 @@
+# Credentials / local research data
+.env
+.env.*
+!.env.example
+private/
+*.mat
+diesel_lab/marine.zip
+*.joblib
+*.pkl
+*.npz
+*.pdf
+acceptance_lab/result.json
+release_lab/final_check.json
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.log
+*.html.new
+.DS_Store
+Thumbs.db

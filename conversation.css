@@ -1,0 +1,86 @@
+body{background:#f9fbfc;color:#192e39;font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;padding-left:234px}
+header{width:234px;display:flex;flex-direction:column;background:#102934;color:#d4e3e4;padding:26px 15px;z-index:3;overflow:auto}
+header b{display:flex;gap:10px;align-items:center;color:#fff;letter-spacing:-.6px;padding:0 10px 30px}
+header b i{background:#59ddc1;border-radius:10px;padding:6px;color:#0d3840}
+header b svg{width:23px;height:23px}
+i[data-icon],.controls,.attach,.scope,header a,#new,#recent button,.meta,.actions{display:flex;align-items:center;gap:10px}
+svg{width:19px;height:19px;flex:none}
+button,a{transition:background .15s,border-color .15s}
+#new{justify-content:center;font-weight:600;color:#063937;background:#71e0c6;border:none;border-radius:10px;margin-bottom:20px;padding:11px}
+#new:hover{background:#a2f3df}
+header a{font-size:14px;margin:3px 0;padding:11px 13px;gap:14px;border-radius:9px}
+header a.active{color:#87edd5;background:#20434c}
+#recent{border-top:1px solid #ffffff20;margin-top:18px;padding:10px 0;flex:1}
+#recent button{color:#bed0d6;background:none;border:0;width:100%;display:block;overflow:hidden;white-space:nowrap;text-align:left;text-overflow:ellipsis}
+#recent button:hover{background:#20434c}
+#health{font-size:12px;color:#91cabc}
+main{padding:25px 4%}body.chatting main{display:flex;flex-direction:column;max-width:none;height:100dvh;padding:0;background:radial-gradient(ellipse at 50% 34%,#e8f8f680,transparent 62%),#fcfdfd}
+.chatting main>div:first-child{padding:18px 30px;border-bottom:1px solid #e7edef;margin:0;background:#ffffffae}
+.chatting h1{font-size:17px}#model{font-size:13px;color:#617680}
+#chat{min-height:0;flex:1;display:flex;flex-direction:column}
+#stream{overflow:auto;min-height:0;flex:1;padding:24px 5% 12px;scrollbar-width:thin}
+#chat.empty{overflow:auto;justify-content:center;padding:22px 0 6vh;display:block;align-content:center}
+.empty #stream{overflow:visible;padding:0 5%}
+#welcome{text-align:center;margin:0 auto 30px}
+#wave{margin:auto;width:min(100%,760px);height:auto}
+h2{font-size:clamp(24px,2.5vw,36px);letter-spacing:-1px;margin:12px 0 5px;font-weight:650}
+#welcome p{font-size:15px;margin:0;color:#6c808a}
+#dock,#messages{width:min(90%,820px);margin:0 auto}
+#messages{width:min(100%,820px)}
+#dock{padding:10px 0 15px}
+#composer{background:white;border:1px solid #c7dcdb;border-radius:21px;box-shadow:0 10px 38px #15494f0d,0 2px 5px #172f3808;padding:17px}
+#composer:focus-within{border-color:#36ab9b;box-shadow:0 0 0 3px #0a99880c,0 10px 36px #15494f0b}
+textarea{width:100%;display:block;resize:none;font-family:inherit;font-size:16px;line-height:1.7;min-height:60px;max-height:150px;background:none;border:0;padding:0 4px;color:inherit;outline:none}
+textarea::placeholder{color:#8799a3}
+.controls{margin-top:10px;gap:8px}.scope,.attach{font-size:13px;gap:5px;border:1px solid #e2ebec;color:#49626d;cursor:pointer;border-radius:9px;padding:6px 9px}
+.scope select{color:inherit;padding:0;border:none;background:none;cursor:pointer}.attach input{margin:0;accent-color:#068675}.attach:has(:checked){color:#06786e;background:#ecf9f6}
+.controls svg,.actions svg{width:16px;height:16px}
+#attached{font-size:12px;color:#147a70;margin:6px 0 0}
+#send{display:grid;place-items:center;margin-left:auto;border:none;border-radius:13px;padding:10px;color:white;background:#008576}
+#send svg{width:22px;height:22px}#send:hover{background:#00695f}
+#suggestions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 6px}
+#suggestions button{text-align:left;border-radius:14px;padding:16px;background:#ffffffb5;border-color:#e0e9ea;font-size:13px;color:#516670}
+#suggestions button:hover{border-color:#6bc7bb;background:#f3fffc}
+#suggestions b{display:flex;gap:9px;align-items:center;font-size:14px;color:#213e49;margin-bottom:7px}
+#suggestions i{color:#008878}#suggestions button:nth-child(2) i{color:#476fd7}#suggestions button:last-child i{color:#a06b22}
+#suggestions b:after{content:'↗';margin-left:auto;color:#899ca3}
+.foot{text-align:center;color:#778a93;font-size:12px;margin-top:12px}
+.foot button,.actions button{font-size:inherit;color:inherit;background:none;padding:2px 4px;border:none}
+.foot button{text-decoration:underline;text-underline-offset:3px}
+.bubble{margin:4px 0 22px auto;padding:12px 18px;background:#e2f4f0;border-radius:17px 17px 4px 17px;width:fit-content;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.turn{padding:6px 0 27px}.meta{font-weight:650;font-size:15px}.meta i{padding:6px;background:#0e8376;color:white;border-radius:10px}
+.reply{margin-left:41px;overflow-wrap:anywhere;line-height:1.88;font-size:15px}.reply p,.reply li{color:#263d46;font-size:15px;margin:8px 0}.reply ul,.reply ol{padding-left:22px}.reply h3{margin:16px 0 4px;font-size:16px}.reply code{background:#e5efef;padding:2px 5px;border-radius:4px}
+.cite{border:none;background:#e0f3ef;color:#006e64;font-size:12px;vertical-align:super;padding:0 6px;margin:0 2px;border-radius:5px}
+.actions{color:#57717c;font-size:13px;flex-wrap:wrap;margin-top:13px}.actions button{display:flex;align-items:center;gap:5px}.actions button:hover{color:#008576}
+dialog{margin:0 0 0 auto;width:min(540px,100%);max-width:100%;height:100dvh;max-height:100dvh;border:0;color:inherit;padding:26px;box-shadow:-6px 0 32px #0e333516}dialog::backdrop{background:#142f3940}
+#evidenceBody details{margin-top:14px;border:1px solid #dbe9e8;padding:14px;border-radius:12px;overflow-wrap:anywhere}#evidenceBody summary{color:#116c62;font-weight:600}#evidenceBody p{font-size:14px;line-height:1.85;color:#354c56}
+#kb #examples{margin-top:14px}#kb details{padding:16px;background:#f8fbfb;border-radius:10px}#kb p{font-size:14px}
+@media(max-width:820px){body{padding:0}header{position:static;width:auto;display:grid;grid-template-columns:1fr auto;padding:9px 14px}header b{padding:0;font-size:20px}header nav{grid-column:1/-1}header a{gap:6px;padding:7px 10px}#recent,#health{display:none}#new{padding:6px 12px;margin:0}body.chatting main{height:calc(100dvh - 103px)}.chatting main>div:first-child{padding:8px 5%}#suggestions{grid-template-columns:1fr;gap:6px}#suggestions button{padding:10px}#suggestions b{margin:0}#suggestions span{display:none}#welcome{margin-bottom:14px}#welcome p{font-size:13px}#composer{padding:12px}.reply{margin:0}.scope,.attach{padding:5px;font-size:12px}.controls{gap:4px}#chat.empty{padding:18px 0}#wave{max-width:450px}}
+@media print{body{padding:0}header{display:none}}
+
+#stream{overflow-anchor:none}.turn{scroll-margin-top:20px}#prompt::placeholder{color:#708189}#kb #q{min-width:140px}
+header #recent button{margin:0;line-height:1.6}#chat:not(.empty) textarea{min-height:42px}#chat:not(.empty) #composer{padding:12px 16px}#chat:not(.empty) .controls{margin-top:3px}
+@media(max-width:500px){.scope i,.attach i{display:none}#send{padding:7px}#heading{white-space:nowrap}#model{max-width:56%;font-size:11px}.chatting main>div:first-child{gap:4px}#dock{padding-bottom:7px}.foot{font-size:11px}}
+
+
+/* Sidebar owns its own layout and cannot be covered by a workspace heading. */
+body > #appSidebar{position:fixed;inset:0 auto 0 0;width:234px;height:100dvh;display:flex;flex-direction:column;gap:0;overflow:hidden;padding:18px 13px 10px;z-index:10;box-sizing:border-box}
+body > #appSidebar > b{flex:0 0 auto;padding:0 8px 18px}
+#appSidebar > #new{flex:0 0 auto;margin:0 0 12px;padding:10px 11px}
+#appSidebar > nav{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#406570 transparent}
+#appSidebar > nav > a{margin:2px 0;padding:9px 11px;white-space:nowrap}
+#appSidebar > #recent{display:flex;flex:0 0 auto;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:2px;min-height:0;max-height:min(152px,22dvh);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#406570 transparent;width:100%;margin:10px 0 0;padding:6px 0 4px;border-top:1px solid #ffffff20}
+#appSidebar > #recent:empty{display:none}
+#appSidebar > #recent > small{flex:none;padding:5px 10px;color:#b4d2d4;font-size:12px}
+#appSidebar > #recent > button{flex:none;width:100%;max-width:100%;margin:0;padding:8px 10px;line-height:1.45;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appSidebar > #health{flex:0 0 auto;position:static;display:block;margin:6px 0 0;padding:9px 9px 2px;line-height:1.45;overflow-wrap:anywhere;border-top:1px solid #ffffff1a;color:#91cabc}
+@media(max-width:820px){
+ body > #appSidebar{position:sticky;inset:0 0 auto 0;width:100%;height:auto;display:grid;grid-template-columns:1fr auto;gap:5px 8px;padding:8px 12px;overflow:hidden}
+ body > #appSidebar > b{padding:0}
+ #appSidebar > #new{margin:0;padding:6px 12px}
+ #appSidebar > nav{grid-column:1/-1;display:flex;min-height:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin}
+ #appSidebar > nav > a{flex:none;padding:7px 9px;margin:0 2px}
+ #appSidebar > #recent,#appSidebar > #health{display:none}
+ body.chatting main{height:calc(100dvh - 100px)}
+}
+@media print{body > #appSidebar{display:none!important}}

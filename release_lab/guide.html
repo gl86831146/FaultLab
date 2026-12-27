@@ -1,0 +1,61 @@
+<section id="releaseguide" hidden>
+  <div class="guide-hero">
+    <div><span class="guide-version">FaultLab 1.0 · 初阶科研版</span><h2>平台使用手册</h2><p>面向轴承与柴油机故障检测研究，从公开数据出发，建立可复核的科研实验与文献证据链。</p></div>
+    <a class="guide-primary" href="#workbench">进入科研工作台</a>
+  </div>
+  <article class="guide-card">
+    <h3>第一版验收记录</h3><p class="guide-muted">以下是验收时记录的快照，不是实时统计；新增实验后数字会变化。</p>
+    <div class="guide-metrics"><div><strong>31</strong><span>公开实测记录</span></div><div><strong>10</strong><span>文献 · 1108 文本块</span></div><div><strong>3</strong><span>已保存模型</span></div><div><strong>6</strong><span>诊断实验</span></div></div>
+    <p>轴承与柴油机各完成信号处理、独立留出预测、RAG 检索及科研报告校验；项目引用、备份完整性和隔离恢复通过。首次完整备份含 55 个文件，约 50.9 MB。</p>
+    <div class="guide-caution"><b>需要区分：</b>第一版是科研演示与证据管理平台，不是现场故障报警产品。在线 DeepSeek 问答密钥已配置，最终验收未重新发起 API 请求；回答质量评估仍需真实生成与人工复核，不能称其已完成性能验证。</div>
+  </article>
+  <article class="guide-card">
+    <h3>一、第一次使用：十分钟体验流程</h3>
+    <ol class="guide-steps">
+      <li><b>启动平台</b><p>双击现有 FaultLab 文件夹中的 <code>Start.cmd</code>，保持服务窗口开启。在浏览器访问 <code>http://127.0.0.1:8766</code>。若本地服务已在运行，可直接打开。</p></li>
+      <li><b>打开科研工作台</b><p>在 <a href="#workbench">科研工作台</a> 的「第一版全流程验收」中选择轴承或柴油机示例，点击「打开完整会话」。已有示例无需重新训练或执行。</p></li>
+      <li><b>查看实验与证据</b><p>先看数据记录、通道、固定模型，再看信号处理、模型诊断和 RAG 原文。轴承示例的驱动端振动是 12 kHz；柴油机是进气滤清器压差的真实时间戳。</p></li>
+      <li><b>生成科研报告</b><p>选择「查看科研报告」或进入 <a href="#researchreport">科研报告</a>，核对实验编号后点击「生成报告」。可以保存 HTML、打印为 PDF，或下载 PNG/SVG/CSV 图表数据 ZIP。</p></li>
+      <li><b>开始自己的任务</b><p>回到工作台点击「新建任务」，选择公开数据、具体通道和对应的已保存模型，填研究问题，先生成计划，确认内容后再执行。需要时关联科研项目。回顾已核验的历史证据不产生新的独立实验。</p></li>
+    </ol>
+  </article>
+<article class="guide-card"><h3>逐项菜单操作指南（23 项）</h3><p>没有自有数据或模型也可以从公开数据入门。每个菜单均注明输入、操作、产出与当前限制。训练、检测、检索都是本地实际计算；已有实验结果展示、人工评估和 API 请求须分别理解。</p></article><article class="guide-card"><h3>科研入口与智能体</h3><div class="guide-menu-item"><h4><a href="#workbench">科研工作台</a><span class="guide-status">实际运行</span></h4><p><b>需要准备：</b>公开记录、通道、兼容的已保存模型、研究问题；项目可选。</p><p><b>操作顺序：</b>选轴承/柴油机示例，或新建任务 → 生成计划 → 确认 → 执行 → 打开科研报告。</p><p><b>输出与边界：</b>一站式调用数据、信号、模型、文献工具并保存证据；不需 API，也不要求自己有模型。</p></div><div class="guide-menu-item"><h4><a href="#chat">智能问答</a><span class="guide-status">实际接口；需联网</span></h4><p><b>需要准备：</b>中文问题、领域；可选附上当前检测摘要。</p><p><b>操作顺序：</b>输入如“轴承内圈与外圈故障有什么区别” → 发送 → 阅读回答 → 点击文献编号核对原文。</p><p><b>输出与边界：</b>本地检索加 DeepSeek 生成；可能产生 API 费用，答案需人工核对。</p></div><div class="guide-menu-item"><h4><a href="#workflow">科研 Agent</a><span class="guide-status">实际工具编排</span></h4><p><b>需要准备：</b>问题、公开数据、通道、匹配模型；可选 DeepSeek 规划（需确认）。</p><p><b>操作顺序：</b>填研究问题 → 生成计划 → 检查工具清单 → 执行 → 查看各步证据/归档。</p><p><b>输出与边界：</b>可调用实际计算；本地规则规划不需联网，不能自由操作任意设备或数据。</p></div><div class="guide-menu-item"><h4><a href="#casework">多轮任务</a><span class="guide-status">实际归档与跟进</span></h4><p><b>需要准备：</b>已有工作流、同一来源和模型、后续研究问题。</p><p><b>操作顺序：</b>创建或接续任务 → 提出追问 → 选择复用证据/新增工具 → 生成计划并执行 → 回顾历史。</p><p><b>输出与边界：</b>支持逐轮证据链；复用已有证据不是重新计算。</p></div><div class="guide-menu-item"><h4><a href="#agent">自动诊断</a><span class="guide-status">实际基线预测</span></h4><p><b>需要准备：</b>内置轴承 CWRU 或柴油机试验记录；也可上传合规 CSV/XLSX（16 MB 内）。</p><p><b>操作顺序：</b>选择对象与来源 → 选记录/通道及参数 → 执行诊断 → 查看分布、异常段、依据 → 保存报告。</p><p><b>输出与边界：</b>轴承外部振动数据需真实采样率（内置基线为 12 kHz）、至少 2048 点，兼容加速度 g；MAT 仅识别内置的 16 个记录。柴油机需模板的 25 个同名字段、至少 32 行有限数值；不是通用现场诊断模型。</p></div></article><article class="guide-card"><h3>数据、信号与模型</h3><div class="guide-menu-item"><h4><a href="#datasets">数据集管理</a><span class="guide-status">实际导入与归档</span></h4><p><b>需要准备：</b>31 条内置公开记录；自有数据为 CSV/XLSX，16 MB、64–200000 行、1–100 个唯一列名。</p><p><b>操作顺序：</b>选择公开数据查看；或上传 → 检查表头 → 填设备类型、采样方式、真实采样率/时间列、通道单位 → 预览 → 保存。</p><p><b>输出与边界：</b>支持质量检查、归档和恢复。时间列须以秒计且严格递增；自有记录可用于信号分析，当前内置训练与科研 Agent 仍以公开记录为主。</p></div><div class="guide-menu-item"><h4><a href="#signalview">信号处理</a><span class="guide-status">实际数值计算</span></h4><p><b>需要准备：</b>公开或已导入的信号，选通道、起点、点数；真实均匀采样率。</p><p><b>操作顺序：</b>选数据 → 查看时域 → FFT、包络谱、STFT、可选 VMD → 读取特征；需要时填写真实转速和轴承几何参数比对故障频率。</p><p><b>输出与边界：</b>非均匀采样仅作趋势分析，不能直接做 FFT；柴油机台架工况不是高频振动采样。</p></div><div class="guide-menu-item"><h4><a href="#detect">故障检测</a><span class="guide-status">实际阈值检测</span></h4><p><b>需要准备：</b>模拟或自有 CSV/XLSX，10 MB 内、256–200000 行、最多 32 列；采样率和通道。</p><p><b>操作顺序：</b>下载示例或选择模拟数据 → 选择通道 → 设置阈值/采样 → 运行 → 看异常窗口 → 保存。</p><p><b>输出与边界：</b>以最前面窗口作假设健康基线并比较统计特征；不能单凭异常判定故障类别，也不能保证基线真健康。</p></div><div class="guide-menu-item"><h4><a href="#training">模型训练</a><span class="guide-status">实际 CPU 训练</span></h4><p><b>需要准备：</b>内置公开数据，无需上传；算法（随机森林/线性 SVM）、独立测试组、窗口等参数、随机种子。</p><p><b>操作顺序：</b>选择轴承 CWRU 或柴油机 → 选留出负载/试验 → 先保留默认参数 → 开始训练 → 查看指标 → 下载模型与预测 CSV → 可重载验证。</p><p><b>输出与边界：</b>CWRU 16 条按负载留出，柴油机 15 条按试验留出；保存 joblib、训练参数和预测。不是深度网络训练框架，也不支持任意自有数据直接训练。</p></div><div class="guide-menu-item"><h4><a href="#experiment">分类实验</a><span class="guide-status">实际分类实验</span></h4><p><b>需要准备：</b>内置 12 条故障 MAT；手动实验可选择识别的 CWRU 三类故障文件，至少两个负载组，每组完整三类。</p><p><b>操作顺序：</b>先运行内置实验 → 检查四折留一负载结果 → 如需自选文件按要求上传并运行。</p><p><b>输出与边界：</b>随机森林基线与混淆矩阵；三类故障实验不含正常类别，另有四类结果可参考；需要持久模型请用模型训练。</p></div><div class="guide-menu-item"><h4><a href="#marine">柴油机实验</a><span class="guide-status">真实预计算结果</span></h4><p><b>需要准备：</b>不需上传；选择内置柴油机试验。</p><p><b>操作顺序：</b>打开留一试验结果 → 选择试验 → 比较指标、查看图表 → 保存分析报告，可选 AI 解读。</p><p><b>输出与边界：</b>这里查看预先算好的基线而非每次训练；现场泛化尚未验证，重新训练请用模型训练。</p></div></article><article class="guide-card"><h3>知识库与科研成果</h3><div class="guide-menu-item"><h4><a href="#kb">文献检索</a><span class="guide-status">实际本地检索</span></h4><p><b>需要准备：</b>主题关键词与领域。</p><p><b>操作顺序：</b>输入“柴油机微弱故障检测” → 检索 → 展开命中文本 → 记录文献与页码。</p><p><b>输出与边界：</b>TF-IDF/LSA 与 BM25 混合策略等本地检索；不等于全文联网搜索。</p></div><div class="guide-menu-item"><h4><a href="#papers">文献管理</a><span class="guide-status">实际索引更新</span></h4><p><b>需要准备：</b>有文本层的 PDF 或 UTF-8 文本，20 MB 内，选领域；文本长度有限制。</p><p><b>操作顺序：</b>上传 → 抽取文本 → 建立/更新索引 → 文献检索验证。</p><p><b>输出与边界：</b>扫描件无 OCR，需先自行识别文字；不会自动获取收费论文。</p></div><div class="guide-menu-item"><h4><a href="#graphview">文献关联图</a><span class="guide-status">实际文本关联</span></h4><p><b>需要准备：</b>选择主题或术语。</p><p><b>操作顺序：</b>选择节点/主题 → 查看连接 → 打开对应文献原文。</p><p><b>输出与边界：</b>依据术语与文献出现关系，不是经专家验证的因果知识图谱。</p></div><div class="guide-menu-item"><h4><a href="#researchcenter">科研实验管理</a><span class="guide-status">实际科研归档</span></h4><p><b>需要准备：</b>项目名称、研究问题、状态、备注，选择现有模型、工作流、任务等记录。</p><p><b>操作顺序：</b>新建项目 → 关联实验 → 选择同条件的训练记录（2–6 项）横向比较 → 导出项目索引 ZIP。</p><p><b>输出与边界：</b>建立可追溯目录；项目 ZIP 不等同完整数据与模型备份。</p></div><div class="guide-menu-item"><h4><a href="#researchreport">科研报告</a><span class="guide-status">实际证据报告</span></h4><p><b>需要准备：</b>已归档的科研工作流；比较时选择 2–6 个可比记录。</p><p><b>操作顺序：</b>选记录 → 核对/生成报告 → 查看数据、图表、模型和文献证据 → 下载 HTML、图表 ZIP 或浏览器打印 PDF。</p><p><b>输出与边界：</b>按实际计算证据生成报告，不是 AI 编造实验结果；须自行核对研究结论。</p></div><div class="guide-menu-item"><h4><a href="#reports">分析报告</a><span class="guide-status">实际浏览器报告</span></h4><p><b>需要准备：</b>先在故障检测、分类实验或自动诊断等页面保存报告。</p><p><b>操作顺序：</b>打开报告列表 → 选择已有报告 → 查看、打印或导出相应格式。</p><p><b>输出与边界：</b>轻量报告保存在当前浏览器；不会进入后端 ZIP，建议重要报告及时导出。</p></div></article><article class="guide-card"><h3>评估、记录与维护</h3><div class="guide-menu-item"><h4><a href="#rageval">检索评估</a><span class="guide-status">实际本地评估</span></h4><p><b>需要准备：</b>内置开发、留出和负例问题；选择检索策略。</p><p><b>操作顺序：</b>运行评估 → 对比 Hit@5、MRR@5 等 → 查看失败例 → 满足条件时可启用策略。</p><p><b>输出与边界：</b>评价证据检索排名，不保证学术结论正确。</p></div><div class="guide-menu-item"><h4><a href="#answereval">回答评估</a><span class="guide-status">实际评估流程；生成需 API</span></h4><p><b>需要准备：</b>内置问题（含证据不足例），人工评分；生成前确认。</p><p><b>操作顺序：</b>准备证据 → 选择问题 → 明确同意生成 → 核对引用、答案及拒答 → 人工评分、保存。</p><p><b>输出与边界：</b>本地证据准备可用；实际生成需 DeepSeek 和网络，平台尚无完整人工回答质量验证。</p></div><div class="guide-menu-item"><h4><a href="#history">问答记录</a><span class="guide-status">实际浏览器记录</span></h4><p><b>需要准备：</b>先使用智能问答保存对话。</p><p><b>操作顺序：</b>选已有会话打开 → 继续问答；重要记录到系统维护导出 JSON。</p><p><b>输出与边界：</b>当前浏览器同一地址保留最近 25 条会话；换浏览器或清除站点数据可能丢失。</p></div><div class="guide-menu-item"><h4><a href="#settings">模型与服务</a><span class="guide-status">实际配置与连接</span></h4><p><b>需要准备：</b>自己的 DeepSeek API Key（不要发到聊天），通过 ConfigureKey.cmd 写入本地配置。</p><p><b>操作顺序：</b>打开模型与服务 → 检查配置 → 测试连接 → 想实际问答再发送问题。</p><p><b>输出与边界：</b>连接测试不代表所有生成请求都会成功；本地算法不使用 API。</p></div><div class="guide-menu-item"><h4><a href="#maintenance">系统维护</a><span class="guide-status">实际审计、备份与恢复</span></h4><p><b>需要准备：</b>不需其他资料；恢复时需自己的可信备份 ZIP/对话 JSON。</p><p><b>操作顺序：</b>运行完整性检查 → 创建并校验备份 → 下载并另存；恢复关闭服务后运行 RestoreBackup.cmd；对话单独导出/合并 JSON。</p><p><b>输出与边界：</b>后端备份不含密钥、原 PDF、环境、程序源码及浏览器数据；恢复只补缺失文件，遇冲突停止。</p></div><div class="guide-menu-item"><h4><a href="#releaseguide">使用手册</a><span class="guide-status">实际操作文档</span></h4><p><b>需要准备：</b>无。</p><p><b>操作顺序：</b>从工作台入门，或按此目录打开对应菜单。</p><p><b>输出与边界：</b>说明可离线查看，同目录 FaultLab-使用手册.html 可单独打开。</p></div></article><article class="guide-card"><h3>平台在哪里运行，为什么双击即可打开？</h3><p>FaultLab 是 Windows 本地 Web 应用：<code>Start.cmd</code> 调用已经安装的 Miniconda 环境 <code>D:\Miniconda\envs\all-in-rag\python.exe</code>，运行启动脚本与 Python FastAPI/Uvicorn 服务；浏览器访问 <code>http://127.0.0.1:8766</code>。界面是 HTML/CSS/JavaScript，信号计算和训练由 NumPy、SciPy、scikit-learn 等库在本机执行。浏览器是界面，不是计算服务器。</p><p>你已经配置好 Python 3.12.7 和依赖，因此不需要重新打开 VS Code、PyCharm、Anaconda Prompt、Docker 或另一个网页开发工具。关闭服务会使网页接口停止，但已归档文件仍然在项目目录。仅 DeepSeek 请求需要公网/API 密钥。换机器时需要重新安装环境依赖，不是免安装软件。</p></article>
+  <article class="guide-card">
+    <h3>二、研究路径与对应功能</h3>
+    <div class="guide-paths">
+      <div><h4>轴承故障检测</h4><p>使用 CWRU 公开台架记录，区分正常、内圈、外圈、滚动体等标签；选择相应数据和独立留出模型。</p><p>可观察均值、RMS、峭度、时域、FFT、包络谱、STFT；VMD 是可选分析，不保证每个数据都收敛。</p><a href="#datasets">数据集管理</a> · <a href="#signalview">信号处理</a> · <a href="#experiment">分类实验</a></div>
+      <div><h4>柴油机状态检测</h4><p>使用公开台架多变量记录，按原始时间戳看压差、温度、转速等趋势及统计特征。非等间隔采样不直接计算 FFT、包络谱或 VMD。</p><p>已有随机森林基线仅检测正常/异常，不能定位具体部件。</p><a href="#marine">柴油机实验</a> · <a href="#training">模型训练</a> · <a href="#workbench">科研工作台</a></div>
+    </div>
+    <p class="guide-muted">示例轴承 59/59 个留出窗口正确，不等同于跨设备准确率；柴油机异常召回率 72.24%、误报率 18.40%，仍有漏报与误报。</p>
+  </article>
+  <article class="guide-card">
+    <h3>三、知识库与智能问答</h3>
+    <p>在 <a href="#papers">文献管理</a> 导入允许使用的文本型 PDF 或 UTF-8 文本；单文件不超过 20 MB。已有论文无需再次上传。导入后平台在本地更新文本块和检索索引，扫描版 PDF 需先 OCR。</p>
+    <p>先使用 <a href="#kb">文献检索</a> 查看原文和页码，再进入 <a href="#chat">智能问答</a> 提出研究问题，可结合已有诊断摘要。点击问答发送时才可能把问题、检索片段、摘要和历史问答摘要发送给 DeepSeek。</p>
+    <p>在 <a href="#rageval">检索评估</a> 中比较本地检索策略、Hit@5 和 MRR@5 等指标；在 <a href="#answereval">回答评估</a> 中准备证据、按需真实生成后进行人工核对。引用编号正确不表示科学推断正确。</p>
+    <p><b>配置 API：</b>双击 <code>ConfigureKey.cmd</code>，在本地填写自己的密钥，不要把密钥复制到聊天、报告或公开仓库。<a href="#settings">模型与服务</a> 提供测试连接；本地检索、信号和已保存模型不需要 API。</p>
+  </article>
+  <article class="guide-card">
+    <h3>四、以后如何接入自己的数据和模型</h3>
+    <p>在 <a href="#datasets">数据集管理</a> 导入 CSV 或 XLSX，明确设备类别、采样形式、信号通道、单位及采样率或真实时间列。当前本地导入上限为 16 MB、64–200000 行、1–100 列。预览确认数据质量后才能开展分析。</p>
+    <p><a href="#training">模型训练</a> 目前使用公开数据基线，轴承支持随机森林与线性 SVM，柴油机依据已有训练配置开展独立留出评估。研究 Agent 只调用与所选独立测试记录匹配的已保存模型，不允许直接用训练记录冒充测试记录。</p>
+    <p>后续有自己的故障标签和实测数据、实验划分及训练模型后，再扩展自定义训练和模型接入。当前导入数据可做信号分析，不等于已具备其故障自动分类能力。不要随意加载第三方 joblib/pickle 文件。</p>
+  </article>
+  <article class="guide-card">
+    <h3>五、归档、备份与恢复</h3>
+    <p><a href="#researchcenter">科研实验管理</a> 可按照研究问题建立项目、关联原始记录、模型、实验和多轮任务；导出项目索引 ZIP 用于复核，而不是完整备份。</p>
+    <p>打开 <a href="#maintenance">系统维护</a>，先检查完整性，再选择是否包含公开数据，点击「创建并校验备份」。ZIP 保存在 <code>FaultLab/private/safety_backups</code>，建议把通过校验的备份复制到另一块磁盘。</p>
+    <p>普通智能问答是当前浏览器的本地会话，先导出对话 JSON，后续可合并导入。科研档案另行保存。备份不包含 API 密钥、Python 环境、程序代码或原始 PDF。</p>
+    <p>恢复可信本机备份时先停止服务，双击 <code>RestoreBackup.cmd</code>，选择本机备份编号，仔细查看缺失与冲突，确认后只补回缺失文件；内容冲突则停止，不覆盖现有数据。</p>
+  </article>
+  <article class="guide-card">
+    <h3>六、常见问题</h3>
+    <dl class="guide-faq">
+      <dt>浏览器打不开 / Failed to fetch</dt><dd>检查本地服务是否仍在运行，双击 Start.cmd 启动，刷新浏览器；不要另外重复克隆项目。</dd>
+      <dt>显示 Permission denied 或找不到 app.py</dt><dd>检查是否进入当前 FaultLab 文件夹、文件是否可读、是否已有程序占用。优先双击 Start.cmd 而非自行输入旧路径；不要擅自更改系统权限或删除项目。</dd>
+      <dt>DeepSeek 请求失败或额度不足</dt><dd>先检查模型与服务页面和本地密钥配置。额度不足时仍可使用公开数据、信号处理、基线诊断、文献检索和报告。</dd>
+      <dt>诊断结果与真实情况不同怎么办？</dt><dd>检查原始数据、通道、采样参数、模型划分和标签来源；用实验与文献复核，不直接把模型预测当真实故障。保留错误结果供后续科研改进。</dd>
+      <dt>服务中断时会不会丢数据？</dt><dd>已完成的科研归档保留；未取得完整证据的任务标记为中断，需重新规划后执行。浏览器普通问答另行导出。不要在备份或训练过程中关闭服务。</dd>
+    </dl>
+  </article>
+<article class="guide-card"><h3>浏览器数据提醒</h3><p>问答及轻量分析报告位于浏览器本地存储（同一浏览器和地址/端口）。对话可通过系统维护导出 JSON，轻量报告需逐个保存 HTML 或打印 PDF；服务器备份 ZIP 不包含这些浏览器记录。</p></article></section>

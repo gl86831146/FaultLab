@@ -1,0 +1,23 @@
+<div class="dsSwitch" role="group" aria-label="数据来源"><button id="dsPublic" aria-pressed="true">公开数据集</button><button id="dsUpload" aria-pressed="false">上传自己的数据</button></div>
+<div id="dsLibrary">
+<p class="dsIntro">第一次做实验？保留默认选项，点击“运行轴承实验”。平台会自动训练模型，再用选中的数据测试。</p>
+<div class="dsGrid">
+<div class="dsCard">
+<div class="dsHeading"><span>01　轴承振动</span><small>16 份记录</small></div>
+<p>CWRU 驱动端 · 12 kHz</p>
+<div class="dsInputs">
+<label>样本状态<select id="dsFault"><option value="97">正常</option><option value="105" selected>内圈故障</option><option value="118">滚动体故障</option><option value="130">外圈故障（6 点）</option></select></label>
+<label>电机负载<select id="dsHp"><option value="0">0 HP</option><option value="1">1 HP</option><option value="2">2 HP</option><option value="3">3 HP</option></select></label>
+</div>
+<div id="dsBearingInfo" class="dsHelp"></div>
+<div class="dsActions"><button class="primary" id="agbear">运行轴承实验</button><a href="https://engineering.case.edu/bearingdatacenter/download-data-file" target="_blank" rel="noopener">数据来源 ↗</a></div>
+</div>
+<div class="dsCard">
+<div class="dsHeading"><span>02　船用柴油机</span><small>15 份试验</small></div>
+<p>MU323DGSC · 25 个测量通道</p>
+<label>试验工况<select id="dsTrial"></select></label>
+<div id="dsMarineInfo" class="dsHelp"></div>
+<div class="dsActions"><button class="primary" id="agdiesel">运行柴油机实验</button><a href="https://doi.org/10.5281/zenodo.19857425" target="_blank" rel="noopener">数据来源 ↗</a></div>
+</div>
+</div>
+</div>

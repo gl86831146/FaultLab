@@ -1,0 +1,45 @@
+<section id="workbench" hidden>
+ <div class="wb-intro"><div><h2>从数据到诊断证据</h2><p>选择研究任务，在固定实验记录下规划分析、执行本地工具并查看证据，最终形成可复核的科研报告。</p></div><span class="wb-pill">本地执行 · 无需 API</span></div>
+ <div id="wb-counts" class="wb-counts"></div>
+ <article class="wb-card">
+  <div class="wb-head"><div><h3>研究任务</h3><p>续接已经保存的多轮科研会话，或按公开数据和独立测试模型创建新任务。</p></div><button id="wb-refresh" class="wb-alt" type="button">刷新状态</button></div>
+  <div class="wb-picker"><div><label for="wb-case-select">科研会话</label><select id="wb-case-select"><option value="">正在读取…</option></select></div><button id="wb-new" type="button">新建任务</button></div>
+  <div class="wb-project"><div><label for="wb-project">关联科研项目（可选）</label><select id="wb-project"><option value="">暂不关联</option></select><p id="wb-project-note"></p></div><div class="wb-actions"><button id="wb-link" type="button" class="wb-alt" disabled>关联当前任务</button><button id="wb-open-project" type="button" class="wb-alt" disabled>打开项目</button></div></div>
+  <form id="wb-create-form" class="wb-create" hidden>
+   <div class="wb-head"><h3>配置新任务</h3><button id="wb-cancel-create" type="button" class="wb-alt">取消</button></div>
+   <div class="wb-formgrid"><div><label for="wb-title">任务名称</label><input id="wb-title" required maxlength="100" placeholder="例如：轴承内圈故障复核"></div><div><label for="wb-domain">研究方向</label><select id="wb-domain"><option value="bearing">轴承振动 · CWRU</option><option value="diesel">柴油机 · 公开台架记录</option></select></div><div><label for="wb-source">公开实验记录</label><select id="wb-source"></select></div><div><label for="wb-channel">信号通道</label><select id="wb-channel"></select></div><div class="wb-wide"><label for="wb-model">模型配置（独立留出记录）</label><select id="wb-model"><option value="">原有基线模型</option></select><p id="wb-model-note"></p></div></div>
+   <div class="wb-actions"><button type="submit" id="wb-create">创建科研任务</button></div>
+   <p>创建后固定数据、通道与模型。创建任务本身不执行分析、不重新训练模型。</p>
+  </form>
+ </article>
+ <p id="wb-status" role="status" aria-live="polite"></p>
+ <div id="wb-empty" class="wb-card" hidden><h3>尚未选定科研任务</h3><p>请创建一个新任务，或从上方选择已有会话。</p></div>
+ <div id="wb-main" hidden>
+  <article class="wb-context">
+   <div class="wb-head"><div><p>当前固定实验</p><h3 id="wb-task-name"></h3></div><span class="wb-pill" id="wb-source-state"></span></div>
+   <div id="wb-context-grid" class="wb-context-grid"></div>
+   <div class="wb-actions"><button id="wb-open-data" type="button" class="wb-light">查看原始数据</button><button id="wb-open-signal" type="button" class="wb-light">进入信号处理</button><button id="wb-open-model" type="button" class="wb-light">打开训练档案</button><button id="wb-open-case" type="button" class="wb-light">完整多轮时间线</button></div>
+  </article>
+  <div id="wb-pipeline" class="wb-pipeline" aria-label="科研流程状态"></div>
+  <div class="wb-layout">
+   <div>
+    <article class="wb-card" id="wb-task-card">
+     <div class="wb-head"><div><h3>规划并执行本轮任务</h3><p>先生成计划，确认哪些工具实际调用、哪些复用，再执行。</p></div><span id="wb-turn-count" class="wb-pill"></span></div>
+     <label for="wb-question">研究问题</label><textarea id="wb-question" maxlength="220" rows="3" placeholder="例如：综合比较该记录的信号特征、模型诊断与论文证据。"></textarea>
+     <div class="wb-examples" id="wb-examples"></div>
+     <label for="wb-mode">执行范围</label><select id="wb-mode"><option value="all">完整流程 · 信号 + 模型 + 文献</option><option value="auto">根据问题自动规划</option><option value="signal">只处理信号</option><option value="model">只复核模型</option><option value="refs">只检索文献</option><option value="review">仅回顾历史证据</option></select>
+     <label class="wb-check"><input type="checkbox" id="wb-reuse" checked>优先复用配置一致的信号和模型证据</label>
+     <p>新文献问题会重新检索；“仅回顾历史证据”不新调用工具。</p>
+     <div class="wb-actions"><button id="wb-plan" type="button" disabled>生成本轮计划</button><button id="wb-execute" type="button" disabled>确认执行计划</button></div>
+     <div id="wb-plan-view" class="wb-plan" hidden></div>
+    </article>
+    <article class="wb-card"><div class="wb-head"><div><h3>最新一轮结果</h3><p>实际执行记录与复用状态；失败或中断如实显示。</p></div><button id="wb-timeline" class="wb-alt" type="button">查看完整会话</button></div><div id="wb-latest"></div></article>
+   </div>
+   <div>
+    <article class="wb-card"><div class="wb-head"><div><h3>已核验的科研证据</h3><p>按工具显示最新可核验归档，不把历史证据误称为新计算。</p></div><span class="wb-pill" id="wb-evidence-count"></span></div><div id="wb-evidence"></div></article>
+    <article class="wb-card"><h3>生成报告与延伸问答</h3><p>每份报告对应原始独立实验，而不是把重复引用当作新实验。</p><label for="wb-report-select">可复核的原始实验</label><select id="wb-report-select"></select><div class="wb-actions"><button id="wb-report" type="button" disabled>进入科研报告</button><button id="wb-ask" type="button" class="wb-alt" disabled>带证据去智能问答</button></div><p>仅将摘要放入问答输入框；由你确认并发送后才可能产生 API 费用。</p></article>
+   </div>
+  </div>
+ </div>
+ <aside class="wb-boundary"><strong>科研与诊断边界</strong><p>当前支持已入库的公开实测记录。公开标签不作为模型预测，基线或已保存模型的独立留出结果不等于现场设备准确率。柴油机过程数据按原始时间戳分析，不假设等间隔采样。报告与项目索引为归档和复核使用。</p></aside>
+</section>

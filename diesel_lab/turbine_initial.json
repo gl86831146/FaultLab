@@ -1,0 +1,63 @@
+{
+  "rows": [
+    {
+      "name": "涡轮性能下降 · 40%",
+      "file": "Turbine_Degradation_40_Load.csv",
+      "tn": 3847,
+      "fp": 0,
+      "fn": 2550,
+      "tp": 0
+    },
+    {
+      "name": "涡轮性能下降 · 60%",
+      "file": "Turbine_Degradation_60_Load.csv",
+      "tn": 2230,
+      "fp": 4,
+      "fn": 2670,
+      "tp": 1
+    },
+    {
+      "name": "涡轮性能下降 · 85%",
+      "file": "Turbine_Degradation_85_Load.csv",
+      "tn": 0,
+      "fp": 2664,
+      "fn": 0,
+      "tp": 2625
+    }
+  ],
+  "total": {
+    "tn": 6077,
+    "fp": 2668,
+    "fn": 5220,
+    "tp": 2626
+  },
+  "features": [
+    "Engine Speed",
+    "Max. In-Cylinder Press. No.1",
+    "Max. In-Cylinder Press. No.2",
+    "Max. In-Cylinder Press. No.3",
+    "Charge Air Press.",
+    "Fuel Flow",
+    "No.1 Exh.Gas Temp.",
+    "No.2 Exh.Gas Temp.",
+    "No.3 Exh.Gas Temp.",
+    "Exh.Gas Temp. Turbine In",
+    "Exh.Gas Temp. Turbine Out",
+    "Cooling Water Temp. Engine In",
+    "Cooling Water Temp. Engine Out I",
+    "Cooling Water Temp. Engine Out II",
+    "Cooling Water Temp. Engine Out III",
+    "LO Temp. Engine In",
+    "LO Temp. Engine Out",
+    "Charge Air IC Air Temp. In",
+    "Charge Air IC Air Temp. Out",
+    "LO Circulating Pump Press.",
+    "Fuel transfer pump Press.",
+    "Fresh Cooling Water Press.",
+    "Sea Cooling Water Press.",
+    "Engine Cooling water flow",
+    "Charge Air IC Cooling water flow"
+  ],
+  "note": "分批验证 · 使用 3 份带标签的试验记录，共 16,591 个采样点。指标按测试点汇总，每次留出一整份文件。未覆盖的样本类别显示为“无对应样本”。",
+  "method": "每轮用其余 2 份记录每隔 10 点取 1 点训练，留出记录全部测试。使用转速、缸压、排气温度、冷却水压力等 25 项测量值，去除时间、文件名、故障标签和派生功率。缺失值按训练集各列中位数填充。随机森林 80 棵树，最小叶节点 5，类别平衡，随机种子 42。正常指故障引入前，未使用无标签参考文件。同一台架与相似负载可能同时出现在训练和测试中。"
+}

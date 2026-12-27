@@ -1,0 +1,40 @@
+<section id="agent" hidden>
+<div class="aghead"><div><small>本机分析　/　研究用途</small><h2>选择实验数据</h2></div><span>原始文件仅在本机处理</span></div>
+<!--DS_PICKER-->
+<div id="dsOwn" hidden><div class="aglayout">
+<div class="agupload">
+<label for="agfile"><b>选择测量文件</b>　CSV、XLSX 或 CWRU 原始 MAT · 16 MB 以内</label>
+<input type="file" id="agfile" accept=".csv,.xlsx,.mat">
+<div class="aginputs">
+<label>设备类型<select id="agkind"><option value="auto">按表头识别</option><option value="bearing">轴承</option><option value="diesel">柴油机</option></select></label>
+<label>轴承采样率（Hz）<input type="number" id="agfs" min="1" placeholder="请核实实际采样率"></label>
+<label>加速度列名（g）<input id="agcol" placeholder="单一标准列可自动识别"></label>
+</div>
+<button id="agstart" class="primary">运行本地诊断</button>
+</div>
+<div class="agdemos"><b>下载格式样例</b><small>以下样例来自固定试验，不随公开数据集选项改变。</small>
+<div>轴承 · 105.mat<a href="/agent/sample/bearing" download>样例 CSV</a></div>
+<div>柴油机 · 滤清器堵塞 40%<a href="/agent/sample/diesel" download>样例 CSV</a></div>
+</div>
+</div>
+<details><summary>查看数据要求与适用范围</summary><p>轴承使用驱动端 12,000 Hz、单位 g 的连续振动数据，至少 2,048 点。建议列名 acceleration_g。仅支持项目收录的 16 份原始 MAT，按文件校验自动处理采样率。</p><p>柴油机使用 MU323DGSC 的 25 项通道，至少 32 行，列名及单位需与训练数据一致。试验标签不会作为模型输入。CSV 和 XLSX 均限 20 万行、100 列；字段不匹配时可使用<a href="#detect">通用故障检测</a>。</p><details><summary>柴油机通道与单位</summary><div class="tablebox" id="agunits"></div></details></details>
+</div>
+<p id="agstatus" role="status">样本和模型均在本机使用，无需下载或配置。</p>
+<div id="agout" hidden>
+<div class="agresult"><small id="agmethod"></small><h2 id="agtitle"></h2><div id="agstats"></div><p id="agsplit"></p></div>
+<div id="dsTruth" hidden></div>
+<div class="tablebox" id="agtable"></div><p id="agdetail"></p><p id="agnote"></p>
+<div class="caseBox">
+<h3>故障知识图谱</h3>
+<small>从当前结果选择复核线索。数字表示命中该术语的原文片段数，不代表故障概率。</small>
+<div class="caseTree"><div id="caseSource"></div><div id="caseLinks"></div><div id="caseEvidence"></div></div>
+</div>
+<details class="caseBox"><summary>人工复核与备注</summary><p id="caseChecks"></p>
+<label>复核备注（仅保存在本机）<textarea maxlength="1200" id="caseNotes" rows="3" placeholder="记录工况、复测结果或待核实的问题"></textarea></label>
+<small>点击保存分析报告后保留当前记录。再次运行前请先保存。</small></details>
+<div class="row"><button id="agsave">保存分析报告</button><button id="agchat" class="primary">带摘要去智能问答</button></div>
+<small>同一份诊断可连续追问，点击发送才会将问题、诊断摘要、近期对话与匹配文献片段提交给 DeepSeek，可能产生 API 费用。</small>
+<h3>相关文献原文</h3><div id="agrefs"></div>
+</div>
+</section>
+

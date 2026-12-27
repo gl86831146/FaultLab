@@ -1,0 +1,51 @@
+<section id="casework" class="case-page" hidden>
+ <header class="cs-head"><div><h2>多轮科研任务</h2><p>在同一公开数据、通道和模型配置下，持续运行任务、复用证据并追问文献。</p></div><span class="cs-pill">本地会话 · 不调用外部模型</span></header>
+ <div class="cs-toolbar">
+  <div><label for="cs-history">科研会话</label><select id="cs-history"><option value="">尚无会话</option></select></div>
+  <div class="cs-actions"><button id="cs-new" type="button">新建会话</button><button class="cs-secondary" id="cs-import" type="button">续接已有实验</button><button class="cs-secondary" id="cs-refresh" type="button">刷新</button><button class="cs-secondary" id="cs-export" type="button" disabled>导出会话</button><button class="cs-secondary" id="cs-workbench" type="button" disabled>在工作台继续</button></div>
+ </div>
+ <p id="cs-status" role="status" aria-live="polite"></p>
+ <article id="cs-setup" class="cs-card" hidden>
+  <div class="cs-head"><h3 id="cs-setup-title">新建科研会话</h3><button id="cs-close" type="button" class="cs-secondary">关闭</button></div>
+  <label for="cs-title">会话名称</label><input id="cs-title" maxlength="100" placeholder="例如：轴承内圈故障验证">
+  <div id="cs-new-fields" class="cs-form-grid">
+   <div><label for="cs-source">公开数据记录</label><select id="cs-source"><option>加载中…</option></select></div>
+   <div><label for="cs-channel">信号通道</label><select id="cs-channel"></select></div>
+   <div><label for="cs-model">诊断模型</label><select id="cs-model"><option value="">原有基线模型</option></select></div>
+  </div>
+  <div id="cs-import-fields" hidden><label for="cs-run-select">选择已归档的科研 Agent 实验</label><select id="cs-run-select"><option>加载中…</option></select><p>只导入已完成且通过证据摘要校验的工具结果，不重新运行工具，也不更改原实验。</p></div>
+  <div class="cs-actions"><button id="cs-create" type="button">创建会话</button></div>
+ </article>
+ <div id="cs-empty" class="cs-card"><h3>开始一次持续科研任务</h3><p>可以新建会话，或导入之前运行过的科研 Agent 实验。</p></div>
+ <div id="cs-main" hidden>
+  <article class="cs-fixed">
+   <div class="cs-head"><div><small>会话固定配置</small><h3 id="cs-name"></h3><p id="cs-fixed-info"></p></div><span id="cs-source-state" class="cs-pill"></span></div>
+   <div class="cs-fixed-grid"><div><small>公开数据</small><strong id="cs-fixed-source"></strong></div><div><small>信号通道</small><strong id="cs-fixed-channel"></strong></div><div><small>模型</small><strong id="cs-fixed-model"></strong></div></div>
+  </article>
+  <div class="cs-layout">
+   <div class="cs-left">
+    <article class="cs-card">
+     <div class="cs-head"><div><h3>任务时间线</h3><p>每轮显示实际运行还是复用历史，以及对应的原始实验。</p></div><span id="cs-turn-count" class="cs-pill"></span></div>
+     <div id="cs-turns"></div>
+    </article>
+    <article class="cs-card">
+     <h3>下一轮科研任务</h3>
+     <label for="cs-question">本轮研究问题</label><textarea id="cs-question" rows="3" maxlength="220" placeholder="例如：结合上次模型结果，查找文献并说明还需要怎样验证？"></textarea>
+     <div class="cs-examples"><button class="cs-secondary" id="cs-example1" type="button">结合结果查文献</button><button class="cs-secondary" id="cs-example2" type="button">重新分析信号</button><button class="cs-secondary" id="cs-example3" type="button">回顾历史证据</button></div>
+     <div class="cs-form-grid">
+      <div><label for="cs-mode">工具规划</label><select id="cs-mode"><option value="auto">根据本轮问题自动规划</option><option value="all">信号 + 模型 + 文献</option><option value="signal">信号处理</option><option value="model">诊断模型</option><option value="refs">文献检索</option><option value="review">仅回顾历史证据</option></select></div>
+      <label class="cs-check"><input id="cs-reuse" type="checkbox" checked> 优先复用配置一致的信号与模型证据</label>
+     </div>
+     <p>文献检索默认依据本轮问题重新运行；选择“仅回顾历史证据”时不会执行新工具。</p>
+     <div class="cs-actions"><button id="cs-plan" type="button">生成本轮计划</button></div>
+     <div id="cs-plan-box" hidden><h4>待确认计划</h4><p id="cs-context"></p><div id="cs-plan-steps"></div><p id="cs-plan-notes"></p><button id="cs-execute" type="button">执行本轮 Agent</button></div>
+    </article>
+   </div>
+   <aside class="cs-right">
+    <article class="cs-card"><h3>当前证据记忆</h3><p>只读取已核验的证据摘要，显示来源轮次及实际计算记录。不表示模型已获得正确诊断。</p><div id="cs-memory"></div></article>
+    <article class="cs-card"><h3>延伸问答</h3><p>将已核验的工具摘要带入智能问答的输入框。由你查看并点击发送，才会调用 DeepSeek；该问答会重新检索文献。</p><button id="cs-chat" class="cs-secondary" type="button" disabled>带证据去智能问答</button></article>
+   </aside>
+  </div>
+ </div>
+ <aside class="cs-caution"><strong>科研边界</strong><p>当前会话仅支持平台中的公开实测记录。历史复用是归档摘要一致性检查，不是重新计算或防篡改认证。更换设备、通道或模型应新建会话；原始数据变更时阻止继续运行。</p></aside>
+</section>

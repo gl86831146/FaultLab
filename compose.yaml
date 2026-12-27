@@ -1,0 +1,21 @@
+services:
+  faultlab:
+    build: .
+    restart: unless-stopped
+    user: "${FAULTLAB_UID:-1000}:${FAULTLAB_GID:-1000}"
+    ports:
+      - "127.0.0.1:8766:8766"
+    environment:
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:-}"
+      FAULTLAB_OFFLINE: "${FAULTLAB_OFFLINE:-1}"
+    volumes:
+      - ./private:/app/private
+      - ./cwru_lab/data:/app/cwru_lab/data:ro
+      - ./four/normal:/app/four/normal:ro
+      - ./diesel_lab:/app/diesel_lab:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8766/library',timeout=10)"]
+      interval: 30s
+      timeout: 12s
+      retries: 3
+      start_period: 45s

@@ -1,0 +1,14 @@
+.gridtable{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;text-align:left;margin:16px 0}
+.gridtable td,.gridtable th{padding:11px 12px;border-bottom:1px solid #e4ecec;max-width:350px;overflow-wrap:anywhere}
+.gridtable th{background:#f0f6f6;color:#44636a;white-space:nowrap}
+.gridtable tr:hover td{background:#f7fafb}
+.tablebox,.resultBlock{overflow:auto}.tablebox table{min-width:530px}
+#progress,#saved{margin-top:20px;color:#20515b}
+.savedCard,.snapshot{padding:15px;border:1px solid #dce7e8;border-radius:14px;margin:12px 0;overflow-wrap:anywhere}
+.savedCard summary{font-weight:600;cursor:pointer}.savedCard .row{margin:16px 0}
+.reportBody p{margin:8px 0 14px;line-height:1.8}.reportBody h2{font-size:23px}.answerText{white-space:pre-wrap}
+.snapshot{font-size:14px;background:#f9fcfc}
+#compare{max-height:275px}.reply details summary{color:#12776b;cursor:pointer;font-size:14px}
+header nav{flex-shrink:0}#recent{min-height:100px}
+@media(max-width:820px){header nav{min-width:0}.resultBlock table{min-width:440px}}
+@media print{body.printing header,body.printing main>*:not(#printout){display:none!important}body.printing #printout[hidden]{display:block!important}body.printing main{padding:0}.reportBody{color:black}.reportBody .tablebox,.resultBlock,#compare{overflow:visible;max-height:none}.reportBody .gridtable{min-width:0;font-size:10px}.gridtable td,.gridtable th{padding:5px}.reportBody h3,.reportBody b{break-after:avoid}.reportBody p,tr{break-inside:avoid}#labtools{display:none}}

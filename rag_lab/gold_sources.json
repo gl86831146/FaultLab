@@ -1,0 +1,72 @@
+[
+  {
+    "slot": 0,
+    "file": "doc0.json",
+    "name": "processes-11-01972.pdf",
+    "pages": 27,
+    "sha256": "8446d6be8b9957872cda87140d12c2b898464b6715fa7e7844b81bd5ff25f388"
+  },
+  {
+    "slot": 1,
+    "file": "doc1.json",
+    "name": "processes-10-02162.pdf",
+    "pages": 20,
+    "sha256": "dc57dcb494811a50e4a55f6920499441d55e561bdf1f448c3dffe4d3f52d7981"
+  },
+  {
+    "slot": 2,
+    "file": "doc2.json",
+    "name": "sensors-19-03280 (1).pdf",
+    "pages": 17,
+    "sha256": "d8e65daaebbe289be6b6faa45b5ec094da352c03ec3015abd54ae4dd8c26c640"
+  },
+  {
+    "slot": 3,
+    "file": "doc3.json",
+    "name": "energies-13-00873.pdf",
+    "pages": 14,
+    "sha256": "010ce72b95f7d73dce6e8bd4ea8595ab8b3aac4c8a634014c1d32819fe55924a"
+  },
+  {
+    "slot": 4,
+    "file": "doc4.json",
+    "name": "machines-12-00484-v2.pdf",
+    "pages": 33,
+    "sha256": "2e478bae9aded4447f158f2de4efbf991fe2654beece16975f155380c91d028c"
+  },
+  {
+    "slot": 5,
+    "file": "doc5.json",
+    "name": "applsci-10-07302-v2.pdf",
+    "pages": 23,
+    "sha256": "ecd34d93e4d02b341ca0f0f6328ce6b2dbc5d35f4b0641985119def897d05e67"
+  },
+  {
+    "slot": 6,
+    "file": "doc6.json",
+    "name": "1-s2.0-S0888327015002034-main.pdf",
+    "pages": 32,
+    "sha256": "7402e5e2788022c48341e597fc83cb84c90475ae8f43f4c8af2d4002e81f0b70"
+  },
+  {
+    "slot": 7,
+    "file": "doc7.json",
+    "name": "基于SDP-DenseNet算法的滚动轴承故障诊断_刘鑫宇.pdf",
+    "pages": 6,
+    "sha256": "83a88eacb758980d788190d6c9cbe0f2fcba40f16809f86bb0b10af7eed96137"
+  },
+  {
+    "slot": 8,
+    "file": "doc8.json",
+    "name": "基于可变形卷积的轴承剩余寿命预测_周立俭.pdf",
+    "pages": 10,
+    "sha256": "67d3f15beeeafe41cf1585a6e7503327071551863ad4a22253144f9eab2f7618"
+  },
+  {
+    "slot": 9,
+    "file": "doc9.json",
+    "name": "基于数据动态增强的滚动轴承全寿命演化过程监测方法_孔德同.pdf",
+    "pages": 9,
+    "sha256": "7fc5b2bd303677bb7fe266bac67ac5081cd915ada03a221a38e31443a6eaf25f"
+  }
+]

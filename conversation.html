@@ -1,0 +1,32 @@
+<div id="chat">
+<div id="stream">
+<div id="welcome">
+<canvas id="wave" width="1500" height="212"></canvas>
+<h2>今天想分析什么问题？</h2>
+<p>从振动信号到故障机理，结合你的 <span id="total"></span> 篇文献回答。</p>
+</div>
+<div id="messages" aria-live="polite"></div>
+</div>
+<div id="dock">
+<div id="caseDock" hidden>
+<div id="caseLabel"></div>
+<div class="row"><button id="caseSee">查看随附摘要</button><button id="caseSave">保存整份报告</button><button id="caseExit">切换至普通对话</button></div>
+<small>每轮发送都附带这份诊断摘要，不包含本地备注。</small>
+</div>
+<div id="composer">
+<textarea rows="2" id="prompt" maxlength="500" placeholder="描述故障现象，或提出你的研究问题…" aria-label="输入问题"></textarea>
+<div class="controls">
+<label class="scope"><i data-icon="book"></i><select id="scope" aria-label="参考文献范围"><option value="全部">全部文献</option><option>轴承</option><option>柴油机</option><option>通用</option></select></label>
+<label class="attach"><input id="include" type="checkbox"><i data-icon="pulse"></i>检测摘要</label>
+<button id="send" aria-label="发送问题" title="发送问题"><i data-icon="up"></i></button>
+</div>
+<div id="attached" hidden><span id="context"></span></div>
+</div>
+<div id="suggestions"></div>
+<div class="foot">Enter 发送 · Shift + Enter 换行　<button id="privacy">数据与费用说明</button></div>
+</div>
+</div>
+<dialog id="evidence"><div class="row"><strong id="caption">参考文献</strong><button class="end" onclick="$('evidence').close()" aria-label="关闭">✕</button></div><div id="evidenceBody"></div></dialog>
+<section id="kb" hidden><div class="row"><select id="filter" aria-label="检索范围"><option>全部</option><option>轴承</option><option>柴油机</option><option>通用</option></select><input id="q" maxlength="500" placeholder="输入故障特征、算法或论文关键词"><button class="primary" id="ask">检索原文</button></div>
+<p>仅在本地文献库检索，不调用大模型。</p>
+<div class="row" id="examples"></div><div id="answer" role="status"></div><div id="results"></div></section>

@@ -1,0 +1,21 @@
+<section id="maintenance" hidden>
+ <div class="mt-intro"><div><h2>系统维护</h2><p>检查本地实验档案、模型和数据，创建可校验的备份；恢复操作不会覆盖现有文件。</p></div><span class="mt-chip">仅本地 · 不调用 API</span></div>
+ <div id="mt-summary" class="mt-summary"></div>
+ <article class="mt-card">
+  <div class="mt-head"><div><h3>完整性检查</h3><p>核验原始数据、模型文件、工具摘要和项目引用，不重新训练。</p></div><button id="mt-audit" type="button">检查完整性</button></div>
+  <div id="mt-audit-result" class="mt-audit-result"><p>尚未执行检查。</p></div>
+ </article>
+ <article class="mt-card">
+  <div class="mt-head"><div><h3>科研档案备份</h3><p>包括科研会话、诊断实验、项目、RAG 评估、模型文件、已导入数据及文献文本。</p></div><button id="mt-refresh" class="mt-secondary" type="button">刷新列表</button></div>
+  <label class="mt-check"><input id="mt-public" type="checkbox" checked>同时备份当前轴承、柴油机公开数据原始文件（完整备份，体积较大）</label>
+  <div class="mt-actions"><button id="mt-create" type="button">创建并校验备份</button></div><p id="mt-status" role="status" aria-live="polite"></p>
+  <div id="mt-backups"></div>
+  <div class="mt-note"><b>备份位置：</b> FaultLab/private/safety_backups。建议将通过校验的 ZIP 复制到其他磁盘。密钥、程序环境、原始 PDF 和浏览器会话不包含在此 ZIP 内。</div>
+ </article>
+ <article class="mt-card">
+  <div class="mt-head"><div><h3>当前浏览器智能问答</h3><p>普通 AI 对话保存在当前浏览器，独立于科研档案；换浏览器或清除站点数据前请保存 JSON。</p></div><span id="mt-chat-count" class="mt-chip"></span></div>
+  <div class="mt-actions"><button id="mt-chat-export" type="button" class="mt-secondary">导出当前对话 JSON</button><label class="mt-file" for="mt-chat-file">选择对话备份</label><input type="file" id="mt-chat-file" accept=".json,application/json" hidden><button id="mt-chat-import" type="button" disabled>合并导入</button></div>
+  <p id="mt-chat-status" role="status"></p>
+ </article>
+ <article class="mt-card"><h3>安全恢复与中断处理</h3><p>服务中断后，原有科研任务中的已保存记录仍可回看；未取得完整结果的步骤标记为中断，不会自动重新调用 DeepSeek。</p><div class="mt-note">恢复请先关闭服务窗口，再双击 <b>RestoreBackup.cmd</b>，输入备份编号并预览。工具只补回缺失文件；遇到不同内容的现有文件会停止，不删除、不覆盖。务必只使用自己创建并保管的可信备份。</div></article>
+</section>

@@ -1,0 +1,52 @@
+<section id="datasets" class="ds-center" hidden>
+ <div class="dc-intro"><div><h2>数据集管理中心</h2><p>查看公开试验、检查信号质量并管理自己的实测文件。</p></div><button class="dc-primary" id="dc-import-open">导入本地数据</button></div>
+ <div class="dc-stats">
+  <article><span>CWRU 轴承记录</span><strong id="dc-bearing">—</strong><small>驱动端振动 · 4 类状态</small></article>
+  <article><span>柴油机试验</span><strong id="dc-diesel">—</strong><small>原始时间戳 · 多传感器</small></article>
+  <article><span>本地数据记录</span><strong id="dc-local">—</strong><small id="dc-space">仅保存在本机</small></article>
+ </div>
+ <div id="dc-import" class="dc-card dc-import" hidden>
+  <div class="dc-card-heading"><div><h3>批量导入数据文件</h3><p>选择多个文件，逐个检查、设置通道并入库。CSV / XLSX 带单行表头（Excel 首个工作表）。</p></div><button id="dc-import-close">关闭</button></div>
+  <label class="dc-upload-area"><input type="file" id="dc-files" multiple accept=".csv,.xlsx"><strong>选择 CSV 或 XLSX 文件</strong><span>每个文件 ≤ 16 MB · 64–200000 行 · 最多 100 列</span></label>
+  <div id="dc-queue" class="dc-queue"></div>
+  <div id="dc-inspect" hidden>
+   <div class="dc-card-heading"><div><h3 id="dc-filetitle">文件检查</h3><p id="dc-filemeta"></p></div><button id="dc-skip">处理下一个</button></div>
+   <div class="dc-import-grid">
+    <div class="dc-fields">
+     <label>记录名称<input id="dc-title" maxlength="100" placeholder="例：轴承 A 运行实验"></label>
+     <div class="dc-pair"><label>设备类型<select id="dc-kind"><option value="bearing">轴承</option><option value="diesel">柴油机</option></select></label><label>故障标签（选填）<input id="dc-label" maxlength="80" placeholder="未知则留空"></label></div>
+     <label>独立试验组（选填）<input id="dc-group" maxlength="100" placeholder="同一设备/同次试验使用同一组"></label>
+     <label>来源与工况（选填）<input id="dc-provenance" maxlength="250" placeholder="数据来源、设备型号、负载等"></label>
+     <label>采样方式<select id="dc-mode"><option value="uniform">等间隔采样（填写真实采样率）</option><option value="timestamp">按秒时间戳（只做趋势分析）</option></select></label>
+     <div id="dc-uniform"><label>实际采样率 Hz<input id="dc-fs" type="number" min="0.001" max="100000000" step="any" placeholder="由采集设备或数据说明获得"></label><label class="dc-check"><input id="dc-confirm" type="checkbox">确认所选信号为该采样率下的等间隔数据</label></div>
+     <div id="dc-timestamp" hidden><label>严格递增的秒时间戳列<select id="dc-timecol"></select></label><p class="dc-help">请选择实际秒时间戳，不是样本序号，也不是日期字符串。</p></div>
+    </div>
+    <div><h4>选择可分析的信号通道</h4><p class="dc-help">仅允许完整有限数值列。选中后填写实际单位，未知可填写“未知”。标签或时间列不要选择为信号。</p><div id="dc-columns" class="dc-columns"></div></div>
+   </div>
+   <details class="dc-raw"><summary>原始表格前 6 行</summary><div id="dc-raw-preview" class="dc-scroll"></div></details>
+   <div class="dc-import-actions"><button id="dc-save" class="dc-primary">确认并保存此文件</button><span class="dc-help" id="dc-import-status" role="status"></span></div>
+  </div>
+  <p id="dc-file-status" class="dc-help" aria-live="polite"></p>
+ </div>
+ <div class="dc-workspace">
+  <article class="dc-card dc-list-card">
+   <div class="dc-card-heading"><h3>数据记录</h3><button id="dc-refresh">刷新</button></div>
+   <div class="dc-filters"><input id="dc-search" placeholder="搜索记录、故障、工况…" aria-label="搜索数据"><select id="dc-filter" aria-label="数据集范围"><option value="all">全部数据</option><option value="bearing">CWRU 轴承</option><option value="diesel">柴油机公开数据</option><option value="local">本地导入</option><option value="archived">已归档</option></select></div>
+   <div id="dc-records" class="dc-list" role="list" aria-label="数据记录列表"></div><div class="dc-paging"><span id="dc-count" class="dc-help"></span><button id="dc-prev">上一页</button><button id="dc-next">下一页</button></div>
+   <p id="dc-status" class="dc-help" role="status">加载目录中…</p>
+  </article>
+  <article class="dc-card dc-detail">
+   <div id="dc-placeholder"><h3>选择数据记录</h3><p>查看数据来源、采样参数、通道和信号预览。</p></div>
+   <div id="dc-detail" hidden>
+    <div class="dc-card-heading"><div><p id="dc-collection" class="dc-eyebrow"></p><h3 id="dc-name"></h3><p id="dc-origin"></p></div><span id="dc-record-type" class="dc-tag"></span></div>
+    <div id="dc-detail-facts" class="dc-facts"></div>
+    <div class="dc-preview-heading"><h4>原始信号预览</h4><label>通道<select id="dc-channel"></select></label></div>
+    <canvas id="dc-wave" aria-label="选定通道前 512 个样本的信号曲线"></canvas>
+    <div id="dc-quality" class="dc-quality"></div><p class="dc-help" id="dc-note"></p>
+    <div id="dc-details-meta"></div>
+    <div class="dc-actions"><button id="dc-signal" class="dc-primary">进入信号处理</button><button id="dc-agent">进入科研 Agent</button><button id="dc-workbench">在工作台创建任务</button><button id="dc-train">作为入门测试组</button><button id="dc-archive" hidden>归档记录</button></div>
+    <p id="dc-action-note" class="dc-help"></p>
+   </div>
+  </article>
+ </div>
+</section>

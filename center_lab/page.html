@@ -1,0 +1,21 @@
+<section id="researchcenter" hidden>
+ <div class="rc-head rc-intro"><div><p>按研究问题组织公开数据、训练档案、诊断实验和文献评估，保留可追溯的证据链。</p></div><span class="rc-tag">本地归档 · 不调用 API</span></div>
+ <div id="rc-counts" class="rc-counts"></div>
+ <article class="rc-card">
+  <div class="rc-toolbar"><div class="rc-grow"><label for="rc-project">科研项目</label><select id="rc-project"><option value="">全部实验记录</option></select></div><div class="rc-actions"><button id="rc-new">新建项目</button><button id="rc-edit" class="rc-alt" disabled>编辑项目</button><button id="rc-export" class="rc-alt" disabled>导出索引 ZIP</button><button id="rc-refresh" class="rc-alt">刷新</button></div></div>
+  <div id="rc-summary" class="rc-summary" hidden></div>
+  <form id="rc-form" hidden class="rc-form"><h3 id="rc-formtitle"></h3><label for="rc-title">项目名称</label><input id="rc-title" maxlength="100" required><label for="rc-question">研究问题</label><textarea id="rc-question" rows="2" maxlength="500"></textarea><label for="rc-note">研究说明 / 局限</label><textarea id="rc-note" rows="3" maxlength="3000"></textarea><label for="rc-status">状态</label><select id="rc-status"><option value="planned">计划中</option><option value="active">进行中</option><option value="completed">已完成</option></select><div class="rc-actions"><button type="submit">保存项目</button><button type="button" class="rc-alt" id="rc-cancel">取消</button></div></form>
+ </article>
+ <p id="rc-message" role="status" aria-live="polite"></p>
+ <article class="rc-card">
+  <div class="rc-head"><div><h3>实验记录</h3><p>选中记录后可归入项目；选中 2–6 份训练档案可核验同条件对比。</p></div><span id="rc-found" class="rc-tag"></span></div>
+  <div class="rc-filters"><select id="rc-scope" aria-label="记录范围"><option value="all">全部记录</option><option value="project">当前项目及关联</option></select><select id="rc-kind" aria-label="记录类别"><option value="all">全部类别</option><option value="data">公开数据</option><option value="training">模型训练</option><option value="workflow">诊断实验</option><option value="case">多轮任务</option><option value="rag">检索评估</option><option value="answer">回答评估</option></select><select id="rc-domain" aria-label="研究方向"><option value="all">全部方向</option><option value="bearing">轴承</option><option value="diesel">柴油机</option><option value="general">平台评估</option></select><input id="rc-search" placeholder="搜索记录名称、编号、工况" aria-label="搜索记录"></div>
+  <div class="rc-toolbar rc-selectbar"><span id="rc-selected">已选 0 条</span><div class="rc-actions"><button id="rc-add" disabled>加入当前项目</button><button id="rc-compare" class="rc-alt" disabled>比较所选模型</button><button id="rc-clear" class="rc-alt" disabled>清空选择</button></div></div>
+  <div class="rc-tablewrap"><table class="rc-table"><thead><tr><th>选择</th><th>记录 / 类型</th><th>实验条件</th><th>状态 / 归属</th><th>详情</th></tr></thead><tbody id="rc-rows"></tbody></table></div>
+  <div class="rc-toolbar rc-pages"><span id="rc-page"></span><div class="rc-actions"><button id="rc-prev" class="rc-alt">上一页</button><button id="rc-next" class="rc-alt">下一页</button></div></div>
+ </article>
+ <article class="rc-card" id="rc-detail" hidden></article>
+ <article class="rc-card" id="rc-comparison" hidden></article>
+ <aside class="rc-note"><strong>科研记录边界</strong><p>此处管理已有公开数据实验，不会重新训练模型或消耗 DeepSeek 额度。索引 ZIP 包含归档 JSON、CSV、关联关系及哈希清单，不包含原始数据文件或模型二进制。公开数据集实验的指标不能直接视为真实设备部署准确率。</p></aside>
+</section>
+

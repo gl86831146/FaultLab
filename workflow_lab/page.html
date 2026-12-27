@@ -1,0 +1,32 @@
+<section id="workflow" class="wf-view" hidden>
+ <div class="wf-intro"><h2>科研诊断 Agent</h2><p>描述分析任务，选择实测记录，由本地规则或 DeepSeek 规划器选择诊断工具。每一步均展示实际调用结果。</p><a class="wf-case-link" href="#casework">打开多轮科研任务工作区</a></div>
+ <div class="wf-layout">
+  <article class="wf-config">
+   <h3>任务配置</h3>
+   <label for="wf-question">你希望分析什么？</label>
+   <textarea id="wf-question" maxlength="500" rows="4" placeholder="例如：分析这份振动数据，结合包络谱、故障模型和论文给出复核建议。"></textarea>
+   <div class="wf-examples"><button id="wf-example1">综合诊断</button><button id="wf-example2">信号特征</button><button id="wf-example3">文献线索</button></div>
+   <label>公开数据<select id="wf-source"><option value="">加载中…</option></select></label>
+   <label>信号分析通道<select id="wf-channel"></select></label>
+   <label>诊断模型<select id="wf-model-select"><option value="">原有基线模型（按独立记录留出）</option></select></label>
+   <p class="wf-help" id="wf-model-note">仅显示可用于所选独立测试记录的已训练模型。</p>
+   <div class="wf-buttons"><button id="wf-model-refresh" type="button">刷新已训练模型</button><a href="#training">前往训练工作台</a></div>
+   <label>任务规划器<select id="wf-planner"><option value="local">本地规则（免费）</option><option value="deepseek">DeepSeek 智能规划</option></select></label>
+   <label id="wf-consent-box" class="wf-consent" hidden><input type="checkbox" id="wf-consent">同意仅将任务文字和设备类别发送给 DeepSeek（可能产生 API 费用）</label>
+   <p id="wf-planner-status" class="wf-help"></p>
+   <label>工具选择<select id="wf-mode"><option value="auto">根据任务自动规划</option><option value="all">信号 + 模型 + 文献</option><option value="signal">仅信号分析</option><option value="model">仅诊断模型</option><option value="refs">仅文献检索</option></select></label>
+   <p class="wf-help">数据标签仅用于实验对照，不能作为模型结论。原始文件不发送给 DeepSeek。</p>
+   <div class="wf-buttons"><button id="wf-plan">生成计划</button><button id="wf-run" class="primary">执行 Agent</button></div>
+   <div id="wf-status" role="status" class="wf-help">等待任务。</div>
+  </article>
+  <div class="wf-right">
+   <article class="wf-card"><h3>执行计划</h3><p id="wf-plan-note" class="wf-help">先输入任务或选择示例。</p><div id="wf-steps"></div></article>
+   <article class="wf-card" id="wf-evidence" hidden><h3>诊断依据</h3><div id="wf-results"></div><div id="wf-summary" class="wf-summary"></div><div class="wf-buttons"><button id="wf-save">保存分析报告</button><button id="wf-ask" class="primary">带证据去智能问答</button></div><small class="wf-help">智能问答只填充提问框；点击发送才会调用 DeepSeek。</small></article>
+  </div>
+ </div>
+ <article class="wf-card wf-history">
+  <div class="wf-history-head"><div><h3>实验记录与证据链</h3><p class="wf-help">实际执行过程自动保存于本机，支持回查参数、输出、文献及校验值。</p></div><button id="wf-refresh-history">刷新记录</button></div>
+  <div class="wf-history-controls"><select id="wf-history-select" aria-label="选择实验记录"><option value="">暂无记录</option></select><button id="wf-history-view">查看证据链</button><button id="wf-history-export" disabled>导出 JSON</button></div>
+  <p id="wf-history-status" class="wf-help"></p><div id="wf-history-detail"></div>
+ </article>
+</section>

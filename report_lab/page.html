@@ -1,0 +1,20 @@
+<section id="researchreport" class="rp-view" hidden>
+ <div class="rp-head"><div><h2>科研报告</h2><p>从科研 Agent 的真实实验档案生成可追溯报告，或比较多次实验。</p></div><span class="rp-local">本地生成 · 无 API 调用</span></div>
+ <div class="rp-grid">
+  <article class="rp-controls">
+   <h3>报告配置</h3>
+   <div class="rp-tabs" role="group" aria-label="报告类型"><button id="rp-single" class="rp-tab active">单次报告</button><button id="rp-multi" class="rp-tab">实验对比</button></div>
+   <div id="rp-single-fields"><label for="rp-record">选择科研 Agent 实验</label><select id="rp-record"><option>加载中…</option></select><p id="rp-meta" class="rp-muted"></p></div>
+   <div id="rp-multi-fields" hidden><label>选择 2–6 条实验</label><div id="rp-list"></div><p class="rp-muted" id="rp-count">已选 0 条</p></div>
+   <div class="rp-buttons"><button id="rp-generate" class="rp-primary">生成报告</button><button id="rp-refresh">刷新档案</button></div>
+   <p id="rp-status" role="status" aria-live="polite" class="rp-muted">请选择实验。</p>
+   <div class="rp-note"><strong>可复现性校验</strong><p>依据归档参数复算信号图表；原始数据和完整结果校验值必须一致。报告保留模型结果及检索文献，不将实验预测当作现场诊断。</p></div>
+   <a href="#workflow" class="rp-link">前往科研 Agent 创建实验</a>
+  </article>
+  <article class="rp-preview-card">
+   <div class="rp-toolbar"><div><h3>报告预览</h3><p class="rp-muted" id="rp-info">尚未生成</p></div><div class="rp-actions"><button id="rp-html" disabled>HTML</button><button id="rp-pdf" disabled>打印 / PDF</button><button id="rp-zip" disabled>图表与数据 ZIP</button></div></div>
+   <div id="rp-empty"><div class="rp-paper" aria-hidden="true"><i></i><i></i><i></i><div></div><i></i><i></i></div><h3>等待生成科研报告</h3><p>选择已经执行的实验，查看完整证据和高分辨率图表。</p></div>
+   <iframe id="rp-preview" sandbox="allow-same-origin allow-modals" title="科研报告预览" hidden></iframe>
+  </article>
+ </div>
+</section>

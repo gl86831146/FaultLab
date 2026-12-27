@@ -1,0 +1,42 @@
+<section id="training" class="tr-workbench" hidden>
+ <div class="tr-intro"><div><h2>入门模型训练工作台</h2><p>使用公开实测数据，完成一个可复现的机器学习分类实验。</p></div><span class="tr-local">CPU 本地训练 · 不调用 API</span></div>
+ <div class="tr-flow" aria-label="实验流程"><span>选择数据</span><i>›</i><span>整组留出</span><i>›</i><span>训练模型</span><i>›</i><span>独立测试</span><i>›</i><span>保存模型</span></div>
+ <div class="tr-grid">
+  <article class="tr-card tr-config">
+   <h3>实验配置</h3>
+   <label for="tr-kind">数据集</label><select id="tr-kind"><option value="bearing">CWRU 轴承四分类</option><option value="diesel">柴油机异常二分类</option></select>
+   <label for="tr-algorithm">基线模型</label><select id="tr-algorithm"><option value="rf">随机森林（推荐入门）</option><option value="svm">线性 SVM</option></select>
+   <p id="tr-model-note" class="tr-help"></p>
+   <label for="tr-hold" id="tr-hold-label">独立测试负载</label><select id="tr-hold"></select>
+   <div class="tr-split" id="tr-split"><div><small>训练记录</small><strong id="tr-train-n">—</strong></div><div><small>测试记录</small><strong id="tr-test-n">—</strong></div></div>
+   <details class="tr-partition"><summary>查看实际训练/测试记录</summary><div id="tr-partition"></div></details>
+   <div id="tr-window-box"><label for="tr-window">窗口长度（不重叠）</label><select id="tr-window"><option>1024</option><option selected>2048</option><option>4096</option></select></div>
+   <div id="tr-trees-box"><label for="tr-trees">随机森林树数</label><select id="tr-trees"><option>60</option><option selected>120</option><option>180</option></select></div>
+   <div id="tr-c-box" hidden><label for="tr-c">SVM 正则化参数 C</label><select id="tr-c"><option value=".1">0.1</option><option selected>1</option><option>10</option></select></div>
+   <details class="tr-partition"><summary>可复现参数</summary><label for="tr-seed">随机种子</label><select id="tr-seed"><option selected>42</option><option>0</option><option>2026</option></select></details>
+   <button id="tr-run" class="tr-primary" disabled>开始实际训练</button><p id="tr-status" role="status" aria-live="polite" class="tr-help">正在读取公开数据目录…</p>
+   <div class="tr-callout"><strong>入门提示</strong><p>先使用默认参数，切换不同测试负载或试验，观察模型结果变化。测试结果只用于评估，不能反复调整参数来追求最高分。</p></div>
+   <a href="#datasets" class="tr-link">查看数据集及原始信号</a>
+  </article>
+  <article class="tr-card tr-result-card">
+   <div class="tr-header"><div><h3>训练结果</h3><p class="tr-help" id="tr-result-info">请选择实验并开始训练</p></div><span class="tr-tag" id="tr-result-tag">暂无模型</span></div>
+   <div id="tr-empty" class="tr-empty"><div class="tr-empty-chart"><i></i><i></i><i></i><i></i></div><h3>等待实际训练</h3><p>训练完成后展示独立测试指标、混淆矩阵和模型文件。</p></div>
+   <div id="tr-result" hidden>
+    <div class="tr-kpis"><div><small>测试准确率</small><b id="tr-accuracy">—</b></div><div><small>宏平均 F1</small><b id="tr-f1">—</b></div><div><small>平衡准确率</small><b id="tr-balanced">—</b></div><div><small>训练耗时</small><b id="tr-time">—</b></div></div>
+    <p id="tr-limit" class="tr-warning"></p>
+    <div class="tr-tables">
+     <div><h4>混淆矩阵</h4><p class="tr-help">行：真实标签；列：模型预测。数值为测试样本数。</p><div id="tr-matrix" class="tr-scroll"></div></div>
+     <div><h4>分类评价</h4><p id="tr-class-note" class="tr-help">宏平均按测试集有真实样本的类别计算。</p><div id="tr-classes" class="tr-scroll"></div></div>
+    </div>
+    <h4>独立测试记录</h4><div id="tr-records" class="tr-scroll"></div>
+    <details class="tr-partition"><summary>数据划分与输入特征</summary><p class="tr-help" id="tr-method"></p><div id="tr-detail-split" class="tr-scroll"></div><p class="tr-help" id="tr-features"></p></details>
+    <h4>保存的模型</h4><div class="tr-artifact"><div><b id="tr-model-name">model.joblib</b><p id="tr-hash" class="tr-hash"></p><p id="tr-versions" class="tr-help"></p></div><span class="tr-tag" id="tr-model-state">已保存</span></div>
+    <div class="tr-actions"><label>独立测试记录 <select id="tr-agent-source" aria-label="用于科研 Agent 的独立测试记录"></select></label><button id="tr-agent-use">在科研 Agent 中复核</button><button id="tr-workbench-use">在工作台复核</button><button id="tr-recheck">重新加载模型并复核</button><button id="tr-export" class="tr-primary">导出模型与测试预测 ZIP</button></div><p class="tr-help" id="tr-artifact-status" role="status"></p>
+   </div>
+  </article>
+ </div>
+ <article class="tr-card tr-history">
+  <div class="tr-header"><div><h3>模型训练档案</h3><p class="tr-help">所有训练候选单独保存；不替换原有自动诊断模型。</p></div><button id="tr-refresh">刷新档案</button></div>
+  <div id="tr-history" class="tr-history-list"></div>
+ </article>
+</section>
