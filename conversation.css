@@ -84,3 +84,8 @@ body > #appSidebar > b{flex:0 0 auto;padding:0 8px 18px}
  body.chatting main{height:calc(100dvh - 100px)}
 }
 @media print{body > #appSidebar{display:none!important}}
+
+.fl-progress,#fl-status{font-size:12px;color:#93601b}.fl-draft{white-space:pre-wrap;overflow-wrap:anywhere}.fl-draft:not(:empty):after{content:'';display:inline-block;width:6px;height:1em;background:#118479;margin-left:4px;vertical-align:middle}
+.reply .fl-code{background:#102c35;color:#f3f8fb;overflow:hidden;border-radius:10px;margin:12px 0}.fl-code-bar{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:#1b404a;font-size:12px}.fl-code-bar button{color:white;background:transparent;border:1px solid #67818a;padding:4px 8px;border-radius:5px}
+.reply .fl-code pre{overflow:auto;padding:14px;margin:0}.reply .fl-code code{background:none;color:inherit;padding:0;font:13px/1.7 Consolas,monospace}.fl-code .comment{color:#adc4ce}.fl-code .keyword{color:#81e0d5}.fl-code .num{color:#ffcc96}.fl-code .str{color:#d5e8a4}
+.reply .fl-table,.reply .fl-formula{max-width:100%;overflow:auto;margin:12px 0}.reply .fl-formula{text-align:center;font-size:19px;padding:8px}.reply math{font-family:'Cambria Math',math}.reply .fl-table table{width:100%;border-collapse:collapse;font-size:14px}.fl-table th,.fl-table td{padding:8px 12px;border:1px solid #dae6e9;text-align:left}.fl-table th{background:#eff6f6}.reply blockquote{border-left:3px solid #198c83;padding-left:12px;margin:10px 0}.foot label{white-space:nowrap}

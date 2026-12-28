@@ -9,3 +9,15 @@ diesel_lab/marine.zip
 **/*.joblib
 **/*.pdf
 .venv
+
+# Local and isolated test output
+.deployment
+adaptive_lab/v20-*/
+adaptive_lab/v19_backup/
+perf_lab/results/
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.zip

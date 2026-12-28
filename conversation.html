@@ -23,10 +23,10 @@
 <div id="attached" hidden><span id="context"></span></div>
 </div>
 <div id="suggestions"></div>
-<div class="foot">Enter 发送 · Shift + Enter 换行　<button id="privacy">数据与费用说明</button></div>
+<div class="foot"><label><input type="checkbox" id="fl-stream" checked style="width:auto"> 流式输出</label> <span id="fl-status" role="status"></span>　<label><input id="chat-fusion" type="checkbox" style="width:auto"> V1.3 多路融合重排</label>　Enter 发送 · Shift + Enter 换行　<button id="privacy">数据与费用说明</button></div>
 </div>
 </div>
 <dialog id="evidence"><div class="row"><strong id="caption">参考文献</strong><button class="end" onclick="$('evidence').close()" aria-label="关闭">✕</button></div><div id="evidenceBody"></div></dialog>
 <section id="kb" hidden><div class="row"><select id="filter" aria-label="检索范围"><option>全部</option><option>轴承</option><option>柴油机</option><option>通用</option></select><input id="q" maxlength="500" placeholder="输入故障特征、算法或论文关键词"><button class="primary" id="ask">检索原文</button></div>
-<p>仅在本地文献库检索，不调用大模型。</p>
+<p><label><input type="checkbox" id="kb-fusion" style="width:auto"> V1.3 多路融合重排</label>　仅在本地检索。开启后优先扩大前五条的证据覆盖，弱匹配可能无结果。</p>
 <div class="row" id="examples"></div><div id="answer" role="status"></div><div id="results"></div></section>

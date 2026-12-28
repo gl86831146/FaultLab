@@ -35,7 +35,7 @@
 #rageval .rag-good{color:#137c69;font-weight:600}#rageval .rag-miss{color:#a35e26}#rageval .rag-grey{color:#607784}
 #rageval .rag-detail-head{padding:14px;border-radius:9px;background:#f3f7fa;margin:12px 0}
 #rageval .rag-detail-head h4{margin:0 0 8px}
-#rageval .rag-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
+#rageval .rag-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;min-width:0}
 #rageval .rag-column{min-width:0}#rageval .rag-column h4{margin:12px 0 8px}
 #rageval .rag-hit{border:1px solid var(--rag-border);border-radius:8px;padding:11px;margin:8px 0;overflow-wrap:anywhere}
 #rageval .rag-hit.matched{border-color:#9acfc2;background:#f1faf7}

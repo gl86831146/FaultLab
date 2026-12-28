@@ -178,6 +178,7 @@ def step(run_id:str=Form(...),tool:str=Form(...),x_local:str=Header('')):
     local(x_local)
     with LOCK:
         r=load(run_id)
+        if r.get("adaptive"):raise HTTPException(409,"Use adaptive advance for this run.")
         if run_id in ACTIVE:raise HTTPException(409,'This workflow is already executing.')
         s=next((x for x in r['steps'] if x['state'] in ('waiting','running')),None)
         if s is None or s['tool']!=tool or s['state']!='waiting':raise HTTPException(409,'Tool is not the next pending step, or the prior run was interrupted. Start a new workflow.')

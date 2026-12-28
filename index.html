@@ -92,6 +92,11 @@ body > #appSidebar > b{flex:0 0 auto;padding:0 8px 18px}
  body.chatting main{height:calc(100dvh - 100px)}
 }
 @media print{body > #appSidebar{display:none!important}}
+
+.fl-progress,#fl-status{font-size:12px;color:#93601b}.fl-draft{white-space:pre-wrap;overflow-wrap:anywhere}.fl-draft:not(:empty):after{content:'';display:inline-block;width:6px;height:1em;background:#118479;margin-left:4px;vertical-align:middle}
+.reply .fl-code{background:#102c35;color:#f3f8fb;overflow:hidden;border-radius:10px;margin:12px 0}.fl-code-bar{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:#1b404a;font-size:12px}.fl-code-bar button{color:white;background:transparent;border:1px solid #67818a;padding:4px 8px;border-radius:5px}
+.reply .fl-code pre{overflow:auto;padding:14px;margin:0}.reply .fl-code code{background:none;color:inherit;padding:0;font:13px/1.7 Consolas,monospace}.fl-code .comment{color:#adc4ce}.fl-code .keyword{color:#81e0d5}.fl-code .num{color:#ffcc96}.fl-code .str{color:#d5e8a4}
+.reply .fl-table,.reply .fl-formula{max-width:100%;overflow:auto;margin:12px 0}.reply .fl-formula{text-align:center;font-size:19px;padding:8px}.reply math{font-family:'Cambria Math',math}.reply .fl-table table{width:100%;border-collapse:collapse;font-size:14px}.fl-table th,.fl-table td{padding:8px 12px;border:1px solid #dae6e9;text-align:left}.fl-table th{background:#eff6f6}.reply blockquote{border-left:3px solid #198c83;padding-left:12px;margin:10px 0}.foot label{white-space:nowrap}
 .gridtable{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;text-align:left;margin:16px 0}
 .gridtable td,.gridtable th{padding:11px 12px;border-bottom:1px solid #e4ecec;max-width:350px;overflow-wrap:anywhere}
 .gridtable th{background:#f0f6f6;color:#44636a;white-space:nowrap}
@@ -280,7 +285,7 @@ body > #appSidebar > b{flex:0 0 auto;padding:0 8px 18px}
 #rageval .rag-good{color:#137c69;font-weight:600}#rageval .rag-miss{color:#a35e26}#rageval .rag-grey{color:#607784}
 #rageval .rag-detail-head{padding:14px;border-radius:9px;background:#f3f7fa;margin:12px 0}
 #rageval .rag-detail-head h4{margin:0 0 8px}
-#rageval .rag-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
+#rageval .rag-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;min-width:0}
 #rageval .rag-column{min-width:0}#rageval .rag-column h4{margin:12px 0 8px}
 #rageval .rag-hit{border:1px solid var(--rag-border);border-radius:8px;padding:11px;margin:8px 0;overflow-wrap:anywhere}
 #rageval .rag-hit.matched{border-color:#9acfc2;background:#f1faf7}
@@ -530,6 +535,31 @@ body > #appSidebar > b{flex:0 0 auto;padding:0 8px 18px}
 @media(max-width:620px){#workbench .wb-formgrid,#workbench .wb-context-grid{grid-template-columns:1fr}#workbench .wb-pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}#workbench .wb-pipeline .wb-stage:last-child{grid-column:1/-1}#workbench .wb-project .wb-actions{padding-top:0}#workbench .wb-card{padding:12px}#workbench .wb-counts{gap:6px}#workbench .wb-metric{padding:9px}#workbench .wb-metric b{font-size:22px}}
 
 #maintenance{max-width:1100px}.mt-intro,.mt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.mt-intro h2{margin:0 0 4px;font-size:23px;color:#203941}.mt-intro p,.mt-head p,.mt-card p{font-size:13px;color:#536c77;line-height:1.65;margin:5px 0}.mt-chip{display:inline-flex;align-items:center;background:#e6f4ee;color:#18684e;border-radius:7px;padding:6px 9px;font-size:12px;white-space:normal}.mt-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.mt-metric,.mt-card{background:#fff;border:1px solid #dce6e9;border-radius:12px;padding:16px;min-width:0}.mt-metric span{display:block;color:#5c7480;font-size:12px}.mt-metric b{display:block;font-size:20px;color:#126c65;margin-top:6px;overflow-wrap:anywhere}.mt-card{margin-bottom:14px}.mt-card h3{font-size:16px;margin:0 0 6px;color:#1d3b44}.mt-card button,.mt-file{font-size:13px;border-radius:7px;padding:9px 12px;cursor:pointer}.mt-card .mt-secondary,.mt-file{border:1px solid #cadadd;color:#17565a;background:#fff;display:inline-flex;align-items:center}.mt-card button:disabled{opacity:.55;cursor:not-allowed}.mt-check{display:flex;align-items:flex-start;gap:8px;color:#3e5962;font-size:13px;margin:16px 0}.mt-check input{width:auto;margin:3px 0 0}.mt-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:9px 0}.mt-audit-result{padding:12px;background:#f4f8f8;border-radius:8px;margin-top:12px;overflow-wrap:anywhere}.mt-note{font-size:12px;line-height:1.65;color:#5a6c77;border-left:3px solid #b8d4d4;padding:10px 12px;margin-top:12px;background:#f3f7f7;overflow-wrap:anywhere}.mt-backup{border:1px solid #e0e9eb;border-radius:9px;padding:12px;margin:9px 0;min-width:0}.mt-backup .mt-head>div{min-width:0}.mt-backup p{overflow-wrap:anywhere}.mt-backup .mt-id{font-family:Consolas,monospace;font-size:11px}.mt-bad{color:#a33e32!important}.mt-good{color:#176c54!important}@media(max-width:650px){.mt-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mt-metric,.mt-card{padding:12px}.mt-card button,.mt-file{padding:8px 10px}}
+#ad-panel{border:1px solid #cbdfe0;background:#fff;border-radius:14px;padding:22px;margin:0 0 18px;min-width:0;color:#23444e;box-shadow:0 5px 20px #102d3508}
+#ad-panel #ad-dialog{display:block;min-width:0;margin-top:18px;border-top:1px solid #dce7e9;padding:16px 0 0;overflow-wrap:anywhere}
+#ad-dialog .ad-head{margin-bottom:10px}#ad-dialog .ad-head button{flex-shrink:0}#ad-dialog h3{font-size:18px}
+#ad-turns{max-height:420px;overflow:auto;background:#f5f9fa;border:1px solid #dfebee;border-radius:12px;padding:14px;overscroll-behavior:contain}
+.ad-turn{font-size:14px;line-height:1.75;color:#24444b}.ad-user,.ad-reply{white-space:pre-wrap;width:fit-content;max-width:90%;border-radius:12px;padding:10px 14px;box-sizing:border-box}
+.ad-user{margin:10px 0 14px auto;background:#d9f2eb}.ad-reply{margin:4px 0 8px;background:white;border:1px solid #e2ebee}
+.ad-turn small,#ad-dialog .ad-check{color:#56727d;font-size:12px;line-height:1.6}.ad-turn details{font-size:13px;color:#116e69}.ad-turn summary{cursor:pointer}
+#ad-follow{width:100%;resize:vertical;box-sizing:border-box;font-family:inherit;font-size:14px;line-height:1.6;border-radius:9px;border:1px solid #bcd2d7;padding:10px;background:white;color:#25434b}
+#ad-dialog .ad-check{display:flex;gap:6px;align-items:flex-start}#ad-online{width:auto;margin-top:3px}#ad-send{margin-left:auto}
+#ad-panel [hidden]{display:none!important}.ad-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}.ad-head h3{font-size:23px;margin:5px 0 5px;color:#153b43}.ad-head p,.ad-muted{font-size:12px;line-height:1.6;color:#5d7480;margin:5px 0;overflow-wrap:anywhere}.ad-kicker{font-size:11px;font-weight:750;letter-spacing:.1em;color:#0b8177}.ad-tag{flex-shrink:0;font-size:12px;background:#e5f3f0;border-radius:7px;color:#16695e;padding:7px 11px;font-weight:650}
+.ad-grid{display:grid;grid-template-columns:minmax(255px,.86fr) minmax(330px,1.4fr);gap:17px}.ad-config{display:flex;flex-direction:column;gap:5px;background:#f6f9fa;border:1px solid #e2ecee;border-radius:10px;padding:15px;min-width:0}.ad-config label{font-size:12px;font-weight:650;margin-top:4px;color:#355661}.ad-config textarea,.ad-config select,.ad-history select{border:1px solid #cadadd;border-radius:7px;background:white;font:13px "Segoe UI","Microsoft YaHei",sans-serif;color:#294956;width:100%;max-width:100%;padding:9px;box-sizing:border-box}.ad-config textarea{resize:vertical;min-height:90px}.ad-config .ad-check{display:flex;align-items:flex-start;gap:7px;font-weight:450;line-height:1.6;padding:3px 0}.ad-check input{width:auto;margin-top:3px}.ad-consent{background:#fff5df;padding:8px!important;border-radius:6px}.ad-actions,.ad-examples{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:7px 0}.ad-primary,.ad-secondary{padding:9px 12px;border-radius:7px;font-size:12px;font-weight:650;cursor:pointer;border:1px solid #cbdde0;background:#fff;color:#27515a}.ad-primary{border-color:#087975;background:#087975;color:white}.ad-primary:disabled,.ad-secondary:disabled{opacity:.42;cursor:not-allowed}.ad-run{border:1px solid #dce7e9;border-radius:10px;padding:15px;min-width:0}.ad-progress{display:flex;justify-content:space-between;align-items:center;gap:8px}.ad-progress strong{display:block;font-size:15px;color:#25454e}.ad-progress span{display:block;font-size:11px;color:#67808a;overflow-wrap:anywhere}.ad-progress b{color:#087975;white-space:nowrap;font-size:15px}.ad-track{height:6px;background:#e8eff0;border-radius:6px;overflow:hidden;margin:11px 0 17px}.ad-track div{height:100%;width:0;background:#13958a;transition:width .2s}
+.ad-timeline{display:grid;gap:10px;min-height:115px}.ad-empty{border:1px dashed #dbe5e7;border-radius:8px;padding:22px;text-align:center;color:#5b7380;font-size:13px}.ad-empty p{line-height:1.6;margin:6px 0}.ad-step{border:1px solid #dfebed;border-left:3px solid #0c9082;padding:10px 12px;border-radius:8px;min-width:0;background:#fbfdfd}.ad-step[data-state="error"],.ad-step[data-state="interrupted"]{border-left-color:#ba8245}.ad-step-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}.ad-step-head b{font-size:14px;color:#244b54}.ad-step small{font-size:11px;color:#627882}.ad-step p{font-size:13px;line-height:1.6;margin:5px 0;overflow-wrap:anywhere}.ad-step details{font-size:12px;color:#536f79;margin-top:7px}.ad-step summary{cursor:pointer;color:#0b746c}.ad-final{border:1px solid #c9e5dc;background:#edf8f4;border-radius:9px;padding:14px;margin-top:15px;font-size:13px;line-height:1.6}.ad-final[data-state="needs_review"],.ad-final[data-state="interrupted"]{border-color:#ead2a6;background:#fff9ed}.ad-final h4{font-size:15px;margin:0 0 6px}.ad-final ul{padding-left:20px;margin:6px 0}.ad-history{display:grid;grid-template-columns:minmax(150px,1fr) minmax(180px,1.3fr) auto auto;align-items:center;gap:8px;border-top:1px solid #e3ecee;margin-top:17px;padding-top:14px}.ad-history b{font-size:13px}.ad-history p{margin:0}.ad-error{color:#ab593a!important}.ad-link{display:inline-block;color:#087975;font-size:13px;font-weight:650;margin:0 0 10px}.ad-config select:disabled,.ad-config textarea:disabled{opacity:.7}
+@media(max-width:1000px){.ad-grid{grid-template-columns:1fr}.ad-history{grid-template-columns:1fr 1fr}.ad-history>div,.ad-history select{grid-column:1/-1}}@media(max-width:600px){#ad-panel{padding:12px}.ad-head{flex-direction:column}.ad-config,.ad-run{padding:10px}}
+#ad-eval{border-top:1px solid #dce7e9;margin-top:15px;padding-top:15px;font-size:13px}
+#ad-eval summary{cursor:pointer;color:#176c67;font-weight:650;padding:5px 0}
+#ad-eval select{font:inherit;border:1px solid #cfdddf;background:white;color:#294956;border-radius:7px;padding:7px}
+#ad-eval-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+#ad-eval-cards>div{background:#f3f8f8;border-radius:9px;padding:12px;display:grid;gap:5px}
+#ad-eval-cards strong{font-size:23px;color:#106d66;font-variant-numeric:tabular-nums}
+#ad-eval-cards small{font-size:12px;color:#526f78}
+#ad-check-report{border-top:1px solid #dce7e9;margin-top:12px;padding-top:10px}#ad-check-rows,#ad-eval-rows{max-height:260px;overflow:auto}
+.ad-eval-line{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:8px;padding:10px 0;border-top:1px solid #e4eded;overflow-wrap:anywhere}
+#ad-forecast{margin:0 0 14px}#ad-forecast p{margin:4px 0}
+@media(max-width:750px){.ad-eval-line{grid-template-columns:1fr 1fr;font-size:12px}}
+
 #releaseguide{max-width:1050px}.guide-hero{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin:0 0 16px;padding:22px;border:1px solid #d6e6e8;border-radius:13px;background:#f3f9f8}.guide-version{font-size:12px;font-weight:650;color:#087b77}.guide-hero h2{font-size:26px;margin:8px 0;color:#16373e}.guide-hero p{max-width:690px;margin:0;line-height:1.7;color:#516a72}.guide-primary{background:#097a75;border-radius:8px;padding:10px 15px;color:white!important;font-weight:600;text-decoration:none;display:inline-block}.guide-card{background:white;border:1px solid #dce7e9;padding:20px;border-radius:12px;margin:0 0 14px;min-width:0;line-height:1.75;color:#324f59}.guide-card h3{font-size:18px;color:#173c44;font-weight:650;margin:0 0 8px}.guide-card h4{font-size:15px;color:#224c56;margin:0 0 5px}.guide-card p{font-size:14px;line-height:1.75;margin:8px 0;overflow-wrap:anywhere}.guide-card a{color:#08756f;text-decoration:underline;text-underline-offset:3px}.guide-card code,.guide-hero code{font-size:12px;background:#edf3f4;border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}.guide-muted{color:#5f7581!important;font-size:12px!important}.guide-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}.guide-metrics div{background:#f4f8f8;border-radius:8px;padding:11px;min-width:0}.guide-metrics strong{display:block;color:#08736a;font-size:24px}.guide-metrics span{display:block;font-size:12px;color:#5b737b}.guide-caution{background:#fffbf0;border-left:3px solid #cfad65;padding:11px 13px;line-height:1.7;font-size:13px;color:#735a29;margin:12px 0}.guide-steps{padding-left:24px;margin:8px 0}.guide-steps li{padding:8px 0;border-bottom:1px solid #e8efef}.guide-steps li:last-child{border-bottom:0}.guide-steps b{color:#20505a}.guide-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.guide-paths>div{background:#f8fbfb;border:1px solid #e1ebec;border-radius:10px;padding:15px;min-width:0}.guide-faq dt{font-weight:650;color:#23515a;margin-top:11px}.guide-faq dd{margin:4px 0 10px;font-size:14px;color:#526971;line-height:1.7}@media(max-width:750px){.guide-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-paths{grid-template-columns:1fr}.guide-card,.guide-hero{padding:14px}}
 
 .guide-menu-item{padding:14px 0;border-top:1px solid #e3ecee}.guide-menu-item h4{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.guide-status{font-size:12px;font-weight:500;color:#3b6667;background:#edf5f4;padding:2px 7px;border-radius:5px}.guide-menu-item p{margin:4px 0}
@@ -611,8 +641,10 @@ main :is(#ragEval,#rageval,#answereval,#casework) > header{position:static;inset
 }
 @media print{body{padding:0!important}body>#appSidebar,#flNavBackdrop{display:none!important}body>main{max-width:none;padding:0}body>main>.fl-pagebar{border:0}}
 
+#account-entry{color:#08766e;border:1px solid #c9dddc;padding:5px 10px;border-radius:7px;text-decoration:none;white-space:nowrap;font-size:13px;flex-shrink:0}#account-entry:hover{background:#ebf7f5}
+@media(max-width:650px){body>main>.fl-pagebar{flex-wrap:wrap}#account-entry{font-size:12px;padding:4px 6px}.fl-pagebar #model{max-width:42%;overflow-wrap:anywhere}}
 </style>
-<header id="appSidebar"><b><i data-icon="pulse"></i>FaultLab</b><button id="new"><i data-icon="plus"></i>新建对话</button><button id="flNavToggle" type="button" aria-controls="flNav" aria-expanded="false"><i data-icon="menu"></i><span>菜单</span></button><nav id="flNav" aria-label="FaultLab 功能导航"><details class="fl-navgroup" data-group="智能科研" open><summary>智能科研<span aria-hidden="true"></span></summary><div class="fl-navlinks"><a href="#workbench">科研工作台</a><a href="#chat">智能问答</a><a href="#workflow">科研 Agent</a><a href="#casework">多轮任务</a><a href="#agent">自动诊断</a></div></details><details class="fl-navgroup" data-group="数据与诊断"><summary>数据与诊断<span aria-hidden="true"></span></summary><div class="fl-navlinks"><a href="#datasets">数据集管理</a><a href="#signalview">信号处理</a><a href="#detect">故障检测</a><a href="#training">模型训练</a><a href="#experiment">分类实验</a><a href="#marine">柴油机实验</a></div></details><details class="fl-navgroup" data-group="文献知识库"><summary>文献知识库<span aria-hidden="true"></span></summary><div class="fl-navlinks"><a href="#kb">文献检索</a><a href="#papers">文献管理</a><a href="#graphview">文献关联图</a></div></details><details class="fl-navgroup" data-group="科研成果"><summary>科研成果<span aria-hidden="true"></span></summary><div class="fl-navlinks"><a href="#researchcenter">科研实验管理</a><a href="#researchreport">科研报告</a><a href="#reports">分析报告</a></div></details><details class="fl-navgroup" data-group="质量评估"><summary>质量评估<span aria-hidden="true"></span></summary><div class="fl-navlinks"><a href="#rageval">检索评估</a><a href="#answereval">回答评估</a></div></details><details class="fl-navgroup" data-group="系统管理"><summary>系统管理<span aria-hidden="true"></span></summary><div class="fl-navlinks"><a href="#history">问答记录</a><a href="#settings">模型与服务</a><a href="#maintenance">系统维护</a><a href="#releaseguide">使用手册</a></div></details></nav><details id="flRecent" hidden><summary>最近对话<span aria-hidden="true"></span></summary><div id="recent"></div></details><small id="health">正在连接本地服务</small></header><button type="button" id="flNavBackdrop" aria-label="关闭功能菜单" hidden></button><main><div class="row fl-pagebar"><div class="fl-pagetitle"><span id="flCrumb"></span><h1 id="heading" tabindex="-1">智能问答</h1></div><span class="end" id="model"></span></div>
+<header id="appSidebar"><b><i data-icon="pulse"></i>FaultLab</b><button id="new"><i data-icon="plus"></i>新建对话</button><button id="flNavToggle" type="button" aria-controls="flNav" aria-expanded="false"><i data-icon="menu"></i><span>菜单</span></button><nav id="flNav" aria-label="FaultLab 功能导航"><details class="fl-navgroup" data-group="智能科研" open><summary>智能科研<span aria-hidden="true"></span></summary><div class="fl-navlinks"><a href="#workbench">科研工作台</a><a href="#chat">智能问答</a><a href="#workflow">科研 Agent</a><a href="#casework">多轮任务</a><a href="#agent">自动诊断</a></div></details><details class="fl-navgroup" data-group="数据与诊断"><summary>数据与诊断<span aria-hidden="true"></span></summary><div class="fl-navlinks"><a href="#datasets">数据集管理</a><a href="#signalview">信号处理</a><a href="#detect">故障检测</a><a href="#training">模型训练</a><a href="#experiment">分类实验</a><a href="#marine">柴油机实验</a></div></details><details class="fl-navgroup" data-group="文献知识库"><summary>文献知识库<span aria-hidden="true"></span></summary><div class="fl-navlinks"><a href="#kb">文献检索</a><a href="#papers">文献管理</a><a href="#graphview">文献关联图</a></div></details><details class="fl-navgroup" data-group="科研成果"><summary>科研成果<span aria-hidden="true"></span></summary><div class="fl-navlinks"><a href="#researchcenter">科研实验管理</a><a href="#researchreport">科研报告</a><a href="#reports">分析报告</a></div></details><details class="fl-navgroup" data-group="质量评估"><summary>质量评估<span aria-hidden="true"></span></summary><div class="fl-navlinks"><a href="#rageval">检索评估</a><a href="#answereval">回答评估</a></div></details><details class="fl-navgroup" data-group="系统管理"><summary>系统管理<span aria-hidden="true"></span></summary><div class="fl-navlinks"><a href="#history">问答记录</a><a href="#settings">模型与服务</a><a href="#maintenance">系统维护</a><a href="#releaseguide">使用手册</a></div></details></nav><details id="flRecent" hidden><summary>最近对话<span aria-hidden="true"></span></summary><div id="recent"></div></details><small id="health">正在连接本地服务</small></header><button type="button" id="flNavBackdrop" aria-label="关闭功能菜单" hidden></button><main><div class="row fl-pagebar"><div class="fl-pagetitle"><span id="flCrumb"></span><h1 id="heading" tabindex="-1">智能问答</h1></div><span class="end" id="model"></span><a id="account-entry" href="/account">个人空间</a></div>
 <div id="alert" hidden></div>
 <div id="detect" hidden><div class="row" style="margin-bottom:15px"><button onclick="newChat();$('include').checked=true;$('attached').hidden=false">带检测摘要去问答</button><button onclick="window.print()">打印 / 保存 PDF</button></div>
 <section class="row" id="labtools"><button id="inspect" class="primary">生成本地分析</button><button id="saveRun">保存检测报告</button><small>仅在本机处理 · 可继续向 AI 提问</small></section><section id="params"><div class="row">
@@ -661,12 +693,12 @@ main :is(#ragEval,#rageval,#answereval,#casework) > header{position:static;inset
 <div id="attached" hidden><span id="context"></span></div>
 </div>
 <div id="suggestions"></div>
-<div class="foot">Enter 发送 · Shift + Enter 换行　<button id="privacy">数据与费用说明</button></div>
+<div class="foot"><label><input type="checkbox" id="fl-stream" checked style="width:auto"> 流式输出</label> <span id="fl-status" role="status"></span>　<label><input id="chat-fusion" type="checkbox" style="width:auto"> V1.3 多路融合重排</label>　Enter 发送 · Shift + Enter 换行　<button id="privacy">数据与费用说明</button></div>
 </div>
 </div>
 <dialog id="evidence"><div class="row"><strong id="caption">参考文献</strong><button class="end" onclick="$('evidence').close()" aria-label="关闭">✕</button></div><div id="evidenceBody"></div></dialog>
 <section id="kb" hidden><div class="row"><select id="filter" aria-label="检索范围"><option>全部</option><option>轴承</option><option>柴油机</option><option>通用</option></select><input id="q" maxlength="500" placeholder="输入故障特征、算法或论文关键词"><button class="primary" id="ask">检索原文</button></div>
-<p>仅在本地文献库检索，不调用大模型。</p>
+<p><label><input type="checkbox" id="kb-fusion" style="width:auto"> V1.3 多路融合重排</label>　仅在本地检索。开启后优先扩大前五条的证据覆盖，弱匹配可能无结果。</p>
 <div class="row" id="examples"></div><div id="answer" role="status"></div><div id="results"></div></section>
 <section id="experiment" hidden>
 <div class="row"><strong>CWRU · 跨负载故障分类</strong><a class="end" href="https://engineering.case.edu/bearingdatacenter/12k-drive-end-bearing-fault-data" target="_blank" rel="noopener">官方数据表 ↗</a></div>
@@ -794,7 +826,7 @@ main :is(#ragEval,#rageval,#answereval,#casework) > header{position:static;inset
 
 <section id="workflow" class="wf-view" hidden>
  <div class="wf-intro"><h2>科研诊断 Agent</h2><p>描述分析任务，选择实测记录，由本地规则或 DeepSeek 规划器选择诊断工具。每一步均展示实际调用结果。</p><a class="wf-case-link" href="#casework">打开多轮科研任务工作区</a></div>
- <div class="wf-layout">
+ <a class="ad-link" href="#workbench">打开自主研究 Agent（V2.0）</a><div class="wf-layout">
   <article class="wf-config">
    <h3>任务配置</h3>
    <label for="wf-question">你希望分析什么？</label>
@@ -937,28 +969,36 @@ main :is(#ragEval,#rageval,#answereval,#casework) > header{position:static;inset
   </article>
  </div>
  <article class="tr-card tr-history">
+   <div class="tr-header"><div><h3>批量对比实验</h3><p class="tr-help">每组依次训练随机森林和线性 SVM，使用相同的留出记录和随机种子。每次训练单独保存。</p></div></div>
+   <div class="tr-actions">
+    <label>范围 <select id="tr-scope"><option value="current">当前测试组 · 2 次</option><option value="both">轴承与柴油机 · 4 次</option></select></label>
+    <button id="tr-batch" class="tr-primary" disabled>开始对比</button><button id="tr-stop" disabled>本次训练后停止</button><button id="tr-download" disabled>导出对比 JSON</button>
+   </div>
+   <p id="tr-plan" class="tr-help"></p><p id="tr-progress" class="tr-help" role="status"></p><div class="tr-scroll" id="tr-comparisons"></div>
+ </article>
+ <article class="tr-card tr-history">
   <div class="tr-header"><div><h3>模型训练档案</h3><p class="tr-help">所有训练候选单独保存；不替换原有自动诊断模型。</p></div><button id="tr-refresh">刷新档案</button></div>
   <div id="tr-history" class="tr-history-list"></div>
  </article>
 </section>
 
 <section id="rageval" class="rag-page" hidden>
-  <header class="rag-head"><div><h2>RAG 检索评估</h2><p>比较检索算法，验证论文证据能否被准确找到。</p></div><span class="rag-tag">本地评估 · 无需 API</span></header>
+  <header class="rag-head"><div><h2>RAG 检索评估 · V1.3</h2><p>比较检索算法，验证论文证据能否被准确找到。</p></div><span class="rag-tag">本地评估 · 无需 API</span></header>
   <div class="rag-status"><div><small>当前问答与 Agent 检索策略</small><strong id="rag-active">正在读取…</strong><p id="rag-corpus"></p></div><div class="rag-actions"><button id="rag-run" type="button">运行本地评估</button><button id="rag-apply" type="button" class="rag-secondary" disabled>启用混合检索</button><button id="rag-rollback" type="button" class="rag-secondary" disabled>切回原方案</button></div></div>
   <p id="rag-message" role="status" aria-live="polite"></p>
   <article class="rag-card">
    <div class="rag-section-heading"><div><h3>留出测试集对比</h3><p>12 道未用于方案开发的问题 · 标注已知相关 PDF 页码</p></div><div class="rag-actions"><select id="rag-history" aria-label="评估历史"><option value="">暂无评估记录</option></select><button id="rag-export" class="rag-secondary" type="button" disabled>导出 JSON</button></div></div>
-   <div id="rag-metrics" class="rag-metrics"></div>
+   <div id="rag-fusion"></div><div id="rag-metrics" class="rag-metrics"></div>
    <div class="rag-legend"><span><i class="rag-dot old"></i>原方案 · TF-IDF + LSA</span><span><i class="rag-dot new"></i>混合方案 · BM25 + TF-IDF + LSA + 领域术语</span></div>
    <p class="rag-note">Hit@5：前 5 条命中任一已标注页的问题比例；MRR@5：首个命中名次的倒数平均值（未命中为 0）。页码命中不等于答案正确。</p>
    <div id="rag-other" class="rag-other"></div>
   </article>
   <article class="rag-card">
-   <div class="rag-section-heading"><div><h3>逐题证据检查</h3><p>点击问题查看真实检索片段、参考页与两种结果排序。</p></div><select id="rag-split" aria-label="问题分组"><option value="test">留出测试 · 12 题</option><option value="dev">开发集 · 8 题</option><option value="negative">库外对照 · 3 题</option></select></div>
-   <div class="rag-table-wrap"><table class="rag-table"><thead><tr><th>问题</th><th>原方案</th><th>混合方案</th><th>变化</th></tr></thead><tbody id="rag-cases"></tbody></table></div>
+   <div class="rag-section-heading"><div><h3>逐题证据检查</h3><p>点击问题查看真实检索片段、参考页与各方案排序。</p></div><select id="rag-split" aria-label="问题分组"><option value="test">留出测试 · 12 题</option><option value="dev">开发集 · 8 题</option><option value="negative">库外对照 · 3 题</option></select></div>
+   <div class="rag-table-wrap"><table class="rag-table"><thead><tr><th>问题</th><th>原方案</th><th>混合方案</th><th>V1.3 融合</th><th>融合对比混合</th></tr></thead><tbody id="rag-cases"></tbody></table></div>
    <div id="rag-detail"></div>
   </article>
-  <article class="rag-card"><h3>自定义检索对比</h3><p>输入研究问题，实时比较两种检索结果。该操作不生成 AI 回答，也不计入评估指标。</p>
+  <article class="rag-card"><h3>自定义检索对比</h3><p>输入研究问题，实时比较三种检索结果。该操作不生成 AI 回答，也不计入评估指标。</p>
    <form id="rag-compare-form" class="rag-query"><select id="rag-kind" aria-label="文献范围"><option>全部</option><option>轴承</option><option>柴油机</option><option>通用</option></select><input id="rag-query" maxlength="500" required placeholder="例如：轴承外圈故障有哪些包络谱特征？"><button>对比检索</button></form>
    <div id="rag-compare" class="rag-columns"></div>
   </article>
@@ -1086,7 +1126,73 @@ main :is(#ragEval,#rageval,#answereval,#casework) > header{position:static;inset
 
 <section id="workbench" hidden>
  <div class="wb-intro"><div><h2>从数据到诊断证据</h2><p>选择研究任务，在固定实验记录下规划分析、执行本地工具并查看证据，最终形成可复核的科研报告。</p></div><span class="wb-pill">本地执行 · 无需 API</span></div>
- <div id="wb-counts" class="wb-counts"></div>
+ <article class="ad-card" id="ad-panel">
+  <div class="ad-head"><div><div class="ad-kicker">FAULTLAB · V2.0</div><h3>自主研究 Agent</h3><p>选择公开记录、提出研究问题。智能体从实际工具结果出发，检查证据并决定下一步，最多执行 5 次工具。</p></div><span class="ad-tag" id="ad-agent-state">本地自主策略</span></div>
+  <div class="ad-grid">
+    <div class="ad-config">
+      <div class="ad-examples"><button type="button" id="ad-bearing" class="ad-secondary">轴承诊断示例</button><button type="button" id="ad-diesel" class="ad-secondary">柴油机诊断示例</button></div>
+      <label for="ad-question">研究任务</label><textarea id="ad-question" rows="4" maxlength="500" placeholder="例如：分析轴承振动，判断可能故障并核对文献证据。"></textarea>
+      <label for="ad-goal">允许的任务范围</label><select id="ad-goal"><option value="diagnosis">综合诊断（信号、模型、文献）</option><option value="signal">信号分析与复核</option><option value="literature">文献检索与补充</option></select>
+      <label for="ad-source">公开数据记录</label><select id="ad-source"><option value="">读取中…</option></select>
+      <label for="ad-channel">信号通道</label><select id="ad-channel"></select>
+      <label for="ad-model">兼容诊断模型</label><select id="ad-model"><option value="">原有基线 · 排除所选记录组</option></select>
+      <label class="ad-check"><input type="checkbox" id="ad-vmd">轴承信号执行 VMD</label>
+      <div class="ad-actions"><button type="button" class="ad-secondary" id="ad-probe">检查 DeepSeek 连接</button></div>
+      <p id="ad-network" class="ad-muted" role="status">仅读取模型列表以验证连接，不发送研究问题。</p>
+      <label for="ad-mode">工具决策方式</label>
+      <select id="ad-mode"><option value="local">本地规则 · 无 API 费用</option><option value="single" disabled>DeepSeek 单次建议 · 最多 1 次</option><option value="tools" disabled>DeepSeek 多轮工具调用 · 最多 2 次</option></select>
+      <label for="ad-memory">历史经验 · 仅本地复用</label>
+      <select id="ad-memory" disabled><option value="">独立执行</option></select>
+      <p class="ad-muted" id="ad-memory-note">按数据记录、通道和任务范围匹配。所有证据重新计算。</p>
+      <label class="ad-check ad-consent" id="ad-consent-box" hidden><input type="checkbox" id="ad-consent">同意本任务将问题、设备类型、候选工具、调用记录及有限指标摘要发给 DeepSeek，可能产生 API 费用。不会附带信号原始数组或论文原文。</label>
+      <p id="ad-config-note" class="ad-muted">默认仅本地处理。模型分布的复核阈值是启发式，不是故障置信度。</p>
+      <div class="ad-actions"><button id="ad-start" type="button" class="ad-primary" disabled>启动自主研究</button><button id="ad-pause" type="button" class="ad-secondary" disabled>本步后暂停</button></div>
+      <p id="ad-message" role="status" aria-live="polite" class="ad-muted">加载工具与数据…</p>
+    </div>
+    <div class="ad-run">
+      <div class="ad-progress"><div><strong id="ad-run-title">等待研究任务</strong><span id="ad-run-id"></span></div><b id="ad-count">0 / 5</b></div>
+      <div class="ad-track"><div id="ad-bar"></div></div>
+      <div id="ad-outcome" class="ad-final" style="margin:0 0 14px" role="status" hidden></div>
+      <div id="ad-forecast" class="ad-final" hidden></div>
+      <div id="ad-timeline" class="ad-timeline"><div class="ad-empty"><b>执行路径将根据结果生成</b><p>每次调用后显示观测、决策依据与下一动作；不填充虚假的推理记录。</p></div></div>
+      <div id="ad-final" hidden class="ad-final"></div>
+      <div class="ad-actions"><button id="ad-resume" type="button" class="ad-primary" disabled>继续执行</button><button type="button" class="ad-secondary" id="ad-local-resume" hidden>仅本地继续</button><button id="ad-recover" type="button" class="ad-secondary" hidden>校验并本地恢复</button><button id="ad-report" type="button" class="ad-secondary" disabled>生成科研报告</button><button id="ad-export" type="button" class="ad-secondary" disabled>导出证据 JSON</button></div>
+    </div>
+  </div>
+  <div class="ad-history"><div><b>自主任务记录</b><p class="ad-muted">可继续暂停任务；服务中断后可校验并仅本地续跑一次，不重复已有动作。</p></div><select id="ad-history"><option value="">暂无记录</option></select><button id="ad-load" type="button" class="ad-secondary">查看</button><button id="ad-refresh" type="button" class="ad-secondary">刷新</button></div>
+  <details id="ad-eval">
+    <summary>Agent 运行评测</summary>
+    <div class="ad-actions">
+      <select id="ad-eval-kind" aria-label="评测对象"><option value="all">全部设备</option><option value="bearing">轴承</option><option value="diesel">柴油机</option></select>
+      <select id="ad-eval-mode" aria-label="决策模式"><option value="all">全部模式</option><option value="local">本地</option><option value="remote">授权远程（含回退）</option></select>
+      <button type="button" class="ad-secondary" id="ad-eval-refresh">刷新评测</button>
+      <button type="button" class="ad-secondary" id="ad-eval-export" disabled>导出评测 JSON</button>
+    </div>
+    <div id="ad-eval-cards"></div>
+    <p id="ad-eval-note" role="status" class="ad-muted"></p>
+    <div id="ad-eval-rows"></div>
+    <details id="ad-check-report"><summary>本地流程验收 · 固定任务集</summary>
+      <p class="ad-muted" id="ad-check-summary"></p>
+      <div id="ad-check-rows"></div>
+      <p class="ad-muted">独立于上方历史统计。源项目中双击 AgentCheck.cmd 可重新运行，完成后点击「刷新评测」。</p>
+    </details>
+  </details>
+  <section id="ad-dialog" hidden aria-label="任务追问">
+    <div class="ad-head"><div><h3>围绕结果追问</h3><p id="ad-binding"></p></div><button type="button" class="ad-secondary" id="ad-notes">导出对话</button></div>
+    <div id="ad-turns" role="log" aria-live="polite"></div>
+    <div class="ad-actions">
+      <button type="button" class="ad-secondary" data-question="模型预测了什么？">模型预测</button>
+      <button type="button" class="ad-secondary" data-question="信号的 RMS 和异段差异如何？">信号对比</button>
+      <button type="button" class="ad-secondary" data-question="为什么需要复核？">复核依据</button>
+      <button type="button" class="ad-secondary" data-question="有哪些相关文献？">补查文献</button>
+      <button type="button" class="ad-secondary" data-question="下一步怎么验证？">下一步</button>
+    </div>
+    <textarea id="ad-follow" rows="2" aria-label="追问当前任务" maxlength="500" placeholder="针对本次结果提问，Ctrl + Enter 发送"></textarea>
+    <label class="ad-check"><input type="checkbox" id="ad-online">仅本轮使用 DeepSeek 文献解读。同意发送问题、任务与指标摘要、最近两轮节选及命中文献片段，可能产生 API 费用。</label>
+    <div class="ad-actions"><span class="ad-muted" id="ad-notice" role="status"></span><button type="button" id="ad-send" class="ad-primary">发送追问</button></div>
+  </section>
+</article>
+<div id="wb-counts" class="wb-counts"></div>
  <article class="wb-card">
   <div class="wb-head"><div><h3>研究任务</h3><p>续接已经保存的多轮科研会话，或按公开数据和独立测试模型创建新任务。</p></div><button id="wb-refresh" class="wb-alt" type="button">刷新状态</button></div>
   <div class="wb-picker"><div><label for="wb-case-select">科研会话</label><select id="wb-case-select"><option value="">正在读取…</option></select></div><button id="wb-new" type="button">新建任务</button></div>
@@ -1153,9 +1259,15 @@ main :is(#ragEval,#rageval,#answereval,#casework) > header{position:static;inset
 </section>
 <section id="releaseguide" hidden>
   <div class="guide-hero">
-    <div><span class="guide-version">FaultLab 1.0 · 初阶科研版</span><h2>平台使用手册</h2><p>面向轴承与柴油机故障检测研究，从公开数据出发，建立可复核的科研实验与文献证据链。</p></div>
+    <div><span class="guide-version">FaultLab V2.0 · 科研工作台</span><h2>平台使用手册</h2><p>面向轴承与柴油机故障检测研究，从公开数据出发，建立可复核的科研实验与文献证据链。</p></div>
     <a class="guide-primary" href="#workbench">进入科研工作台</a>
   </div>
+  <article class="guide-card">
+    <h3>复用研究步骤与评测</h3>
+    <p>在<a href="#workbench">自主研究 Agent</a>完成一次任务。保持数据、通道和范围相同，在本地模式选择历史经验后再运行。报告会标出参考任务。若模型结果需要复核，Agent 会优先检查实际信号。</p>
+    <p>展开「Agent 运行评测」查看档案统计。待复核的任务也可能取得所有工具结果。空检索只计入工具摘要校验通过。证据覆盖率要求范围内的工具都有非空结果，仅描述流程，不能说明诊断正确或论文充分支持结论。</p>
+    <p>在<a href="#training">模型训练</a>选择留出组，使用「批量对比实验」比较两种模型。双数据集模式为另一组默认选择轴承 1 HP 或柴油机 marine-4。训练完成后可导出对比数据。</p>
+  </article>
   <article class="guide-card">
     <h3>第一版验收记录</h3><p class="guide-muted">以下是验收时记录的快照，不是实时统计；新增实验后数字会变化。</p>
     <div class="guide-metrics"><div><strong>31</strong><span>公开实测记录</span></div><div><strong>10</strong><span>文献 · 1108 文本块</span></div><div><strong>3</strong><span>已保存模型</span></div><div><strong>6</strong><span>诊断实验</span></div></div>
@@ -1172,7 +1284,7 @@ main :is(#ragEval,#rageval,#answereval,#casework) > header{position:static;inset
       <li><b>开始自己的任务</b><p>回到工作台点击「新建任务」，选择公开数据、具体通道和对应的已保存模型，填研究问题，先生成计划，确认内容后再执行。需要时关联科研项目。回顾已核验的历史证据不产生新的独立实验。</p></li>
     </ol>
   </article>
-<article class="guide-card"><h3>逐项菜单操作指南（23 项）</h3><p>没有自有数据或模型也可以从公开数据入门。每个菜单均注明输入、操作、产出与当前限制。训练、检测、检索都是本地实际计算；已有实验结果展示、人工评估和 API 请求须分别理解。</p></article><article class="guide-card"><h3>科研入口与智能体</h3><div class="guide-menu-item"><h4><a href="#workbench">科研工作台</a><span class="guide-status">实际运行</span></h4><p><b>需要准备：</b>公开记录、通道、兼容的已保存模型、研究问题；项目可选。</p><p><b>操作顺序：</b>选轴承/柴油机示例，或新建任务 → 生成计划 → 确认 → 执行 → 打开科研报告。</p><p><b>输出与边界：</b>一站式调用数据、信号、模型、文献工具并保存证据；不需 API，也不要求自己有模型。</p></div><div class="guide-menu-item"><h4><a href="#chat">智能问答</a><span class="guide-status">实际接口；需联网</span></h4><p><b>需要准备：</b>中文问题、领域；可选附上当前检测摘要。</p><p><b>操作顺序：</b>输入如“轴承内圈与外圈故障有什么区别” → 发送 → 阅读回答 → 点击文献编号核对原文。</p><p><b>输出与边界：</b>本地检索加 DeepSeek 生成；可能产生 API 费用，答案需人工核对。</p></div><div class="guide-menu-item"><h4><a href="#workflow">科研 Agent</a><span class="guide-status">实际工具编排</span></h4><p><b>需要准备：</b>问题、公开数据、通道、匹配模型；可选 DeepSeek 规划（需确认）。</p><p><b>操作顺序：</b>填研究问题 → 生成计划 → 检查工具清单 → 执行 → 查看各步证据/归档。</p><p><b>输出与边界：</b>可调用实际计算；本地规则规划不需联网，不能自由操作任意设备或数据。</p></div><div class="guide-menu-item"><h4><a href="#casework">多轮任务</a><span class="guide-status">实际归档与跟进</span></h4><p><b>需要准备：</b>已有工作流、同一来源和模型、后续研究问题。</p><p><b>操作顺序：</b>创建或接续任务 → 提出追问 → 选择复用证据/新增工具 → 生成计划并执行 → 回顾历史。</p><p><b>输出与边界：</b>支持逐轮证据链；复用已有证据不是重新计算。</p></div><div class="guide-menu-item"><h4><a href="#agent">自动诊断</a><span class="guide-status">实际基线预测</span></h4><p><b>需要准备：</b>内置轴承 CWRU 或柴油机试验记录；也可上传合规 CSV/XLSX（16 MB 内）。</p><p><b>操作顺序：</b>选择对象与来源 → 选记录/通道及参数 → 执行诊断 → 查看分布、异常段、依据 → 保存报告。</p><p><b>输出与边界：</b>轴承外部振动数据需真实采样率（内置基线为 12 kHz）、至少 2048 点，兼容加速度 g；MAT 仅识别内置的 16 个记录。柴油机需模板的 25 个同名字段、至少 32 行有限数值；不是通用现场诊断模型。</p></div></article><article class="guide-card"><h3>数据、信号与模型</h3><div class="guide-menu-item"><h4><a href="#datasets">数据集管理</a><span class="guide-status">实际导入与归档</span></h4><p><b>需要准备：</b>31 条内置公开记录；自有数据为 CSV/XLSX，16 MB、64–200000 行、1–100 个唯一列名。</p><p><b>操作顺序：</b>选择公开数据查看；或上传 → 检查表头 → 填设备类型、采样方式、真实采样率/时间列、通道单位 → 预览 → 保存。</p><p><b>输出与边界：</b>支持质量检查、归档和恢复。时间列须以秒计且严格递增；自有记录可用于信号分析，当前内置训练与科研 Agent 仍以公开记录为主。</p></div><div class="guide-menu-item"><h4><a href="#signalview">信号处理</a><span class="guide-status">实际数值计算</span></h4><p><b>需要准备：</b>公开或已导入的信号，选通道、起点、点数；真实均匀采样率。</p><p><b>操作顺序：</b>选数据 → 查看时域 → FFT、包络谱、STFT、可选 VMD → 读取特征；需要时填写真实转速和轴承几何参数比对故障频率。</p><p><b>输出与边界：</b>非均匀采样仅作趋势分析，不能直接做 FFT；柴油机台架工况不是高频振动采样。</p></div><div class="guide-menu-item"><h4><a href="#detect">故障检测</a><span class="guide-status">实际阈值检测</span></h4><p><b>需要准备：</b>模拟或自有 CSV/XLSX，10 MB 内、256–200000 行、最多 32 列；采样率和通道。</p><p><b>操作顺序：</b>下载示例或选择模拟数据 → 选择通道 → 设置阈值/采样 → 运行 → 看异常窗口 → 保存。</p><p><b>输出与边界：</b>以最前面窗口作假设健康基线并比较统计特征；不能单凭异常判定故障类别，也不能保证基线真健康。</p></div><div class="guide-menu-item"><h4><a href="#training">模型训练</a><span class="guide-status">实际 CPU 训练</span></h4><p><b>需要准备：</b>内置公开数据，无需上传；算法（随机森林/线性 SVM）、独立测试组、窗口等参数、随机种子。</p><p><b>操作顺序：</b>选择轴承 CWRU 或柴油机 → 选留出负载/试验 → 先保留默认参数 → 开始训练 → 查看指标 → 下载模型与预测 CSV → 可重载验证。</p><p><b>输出与边界：</b>CWRU 16 条按负载留出，柴油机 15 条按试验留出；保存 joblib、训练参数和预测。不是深度网络训练框架，也不支持任意自有数据直接训练。</p></div><div class="guide-menu-item"><h4><a href="#experiment">分类实验</a><span class="guide-status">实际分类实验</span></h4><p><b>需要准备：</b>内置 12 条故障 MAT；手动实验可选择识别的 CWRU 三类故障文件，至少两个负载组，每组完整三类。</p><p><b>操作顺序：</b>先运行内置实验 → 检查四折留一负载结果 → 如需自选文件按要求上传并运行。</p><p><b>输出与边界：</b>随机森林基线与混淆矩阵；三类故障实验不含正常类别，另有四类结果可参考；需要持久模型请用模型训练。</p></div><div class="guide-menu-item"><h4><a href="#marine">柴油机实验</a><span class="guide-status">真实预计算结果</span></h4><p><b>需要准备：</b>不需上传；选择内置柴油机试验。</p><p><b>操作顺序：</b>打开留一试验结果 → 选择试验 → 比较指标、查看图表 → 保存分析报告，可选 AI 解读。</p><p><b>输出与边界：</b>这里查看预先算好的基线而非每次训练；现场泛化尚未验证，重新训练请用模型训练。</p></div></article><article class="guide-card"><h3>知识库与科研成果</h3><div class="guide-menu-item"><h4><a href="#kb">文献检索</a><span class="guide-status">实际本地检索</span></h4><p><b>需要准备：</b>主题关键词与领域。</p><p><b>操作顺序：</b>输入“柴油机微弱故障检测” → 检索 → 展开命中文本 → 记录文献与页码。</p><p><b>输出与边界：</b>TF-IDF/LSA 与 BM25 混合策略等本地检索；不等于全文联网搜索。</p></div><div class="guide-menu-item"><h4><a href="#papers">文献管理</a><span class="guide-status">实际索引更新</span></h4><p><b>需要准备：</b>有文本层的 PDF 或 UTF-8 文本，20 MB 内，选领域；文本长度有限制。</p><p><b>操作顺序：</b>上传 → 抽取文本 → 建立/更新索引 → 文献检索验证。</p><p><b>输出与边界：</b>扫描件无 OCR，需先自行识别文字；不会自动获取收费论文。</p></div><div class="guide-menu-item"><h4><a href="#graphview">文献关联图</a><span class="guide-status">实际文本关联</span></h4><p><b>需要准备：</b>选择主题或术语。</p><p><b>操作顺序：</b>选择节点/主题 → 查看连接 → 打开对应文献原文。</p><p><b>输出与边界：</b>依据术语与文献出现关系，不是经专家验证的因果知识图谱。</p></div><div class="guide-menu-item"><h4><a href="#researchcenter">科研实验管理</a><span class="guide-status">实际科研归档</span></h4><p><b>需要准备：</b>项目名称、研究问题、状态、备注，选择现有模型、工作流、任务等记录。</p><p><b>操作顺序：</b>新建项目 → 关联实验 → 选择同条件的训练记录（2–6 项）横向比较 → 导出项目索引 ZIP。</p><p><b>输出与边界：</b>建立可追溯目录；项目 ZIP 不等同完整数据与模型备份。</p></div><div class="guide-menu-item"><h4><a href="#researchreport">科研报告</a><span class="guide-status">实际证据报告</span></h4><p><b>需要准备：</b>已归档的科研工作流；比较时选择 2–6 个可比记录。</p><p><b>操作顺序：</b>选记录 → 核对/生成报告 → 查看数据、图表、模型和文献证据 → 下载 HTML、图表 ZIP 或浏览器打印 PDF。</p><p><b>输出与边界：</b>按实际计算证据生成报告，不是 AI 编造实验结果；须自行核对研究结论。</p></div><div class="guide-menu-item"><h4><a href="#reports">分析报告</a><span class="guide-status">实际浏览器报告</span></h4><p><b>需要准备：</b>先在故障检测、分类实验或自动诊断等页面保存报告。</p><p><b>操作顺序：</b>打开报告列表 → 选择已有报告 → 查看、打印或导出相应格式。</p><p><b>输出与边界：</b>轻量报告保存在当前浏览器；不会进入后端 ZIP，建议重要报告及时导出。</p></div></article><article class="guide-card"><h3>评估、记录与维护</h3><div class="guide-menu-item"><h4><a href="#rageval">检索评估</a><span class="guide-status">实际本地评估</span></h4><p><b>需要准备：</b>内置开发、留出和负例问题；选择检索策略。</p><p><b>操作顺序：</b>运行评估 → 对比 Hit@5、MRR@5 等 → 查看失败例 → 满足条件时可启用策略。</p><p><b>输出与边界：</b>评价证据检索排名，不保证学术结论正确。</p></div><div class="guide-menu-item"><h4><a href="#answereval">回答评估</a><span class="guide-status">实际评估流程；生成需 API</span></h4><p><b>需要准备：</b>内置问题（含证据不足例），人工评分；生成前确认。</p><p><b>操作顺序：</b>准备证据 → 选择问题 → 明确同意生成 → 核对引用、答案及拒答 → 人工评分、保存。</p><p><b>输出与边界：</b>本地证据准备可用；实际生成需 DeepSeek 和网络，平台尚无完整人工回答质量验证。</p></div><div class="guide-menu-item"><h4><a href="#history">问答记录</a><span class="guide-status">实际浏览器记录</span></h4><p><b>需要准备：</b>先使用智能问答保存对话。</p><p><b>操作顺序：</b>选已有会话打开 → 继续问答；重要记录到系统维护导出 JSON。</p><p><b>输出与边界：</b>当前浏览器同一地址保留最近 25 条会话；换浏览器或清除站点数据可能丢失。</p></div><div class="guide-menu-item"><h4><a href="#settings">模型与服务</a><span class="guide-status">实际配置与连接</span></h4><p><b>需要准备：</b>自己的 DeepSeek API Key（不要发到聊天），通过 ConfigureKey.cmd 写入本地配置。</p><p><b>操作顺序：</b>打开模型与服务 → 检查配置 → 测试连接 → 想实际问答再发送问题。</p><p><b>输出与边界：</b>连接测试不代表所有生成请求都会成功；本地算法不使用 API。</p></div><div class="guide-menu-item"><h4><a href="#maintenance">系统维护</a><span class="guide-status">实际审计、备份与恢复</span></h4><p><b>需要准备：</b>不需其他资料；恢复时需自己的可信备份 ZIP/对话 JSON。</p><p><b>操作顺序：</b>运行完整性检查 → 创建并校验备份 → 下载并另存；恢复关闭服务后运行 RestoreBackup.cmd；对话单独导出/合并 JSON。</p><p><b>输出与边界：</b>后端备份不含密钥、原 PDF、环境、程序源码及浏览器数据；恢复只补缺失文件，遇冲突停止。</p></div><div class="guide-menu-item"><h4><a href="#releaseguide">使用手册</a><span class="guide-status">实际操作文档</span></h4><p><b>需要准备：</b>无。</p><p><b>操作顺序：</b>从工作台入门，或按此目录打开对应菜单。</p><p><b>输出与边界：</b>说明可离线查看，同目录 FaultLab-使用手册.html 可单独打开。</p></div></article><article class="guide-card"><h3>平台在哪里运行，为什么双击即可打开？</h3><p>FaultLab 是 Windows 本地 Web 应用：<code>Start.cmd</code> 调用已经安装的 Miniconda 环境 <code>D:\Miniconda\envs\all-in-rag\python.exe</code>，运行启动脚本与 Python FastAPI/Uvicorn 服务；浏览器访问 <code>http://127.0.0.1:8766</code>。界面是 HTML/CSS/JavaScript，信号计算和训练由 NumPy、SciPy、scikit-learn 等库在本机执行。浏览器是界面，不是计算服务器。</p><p>你已经配置好 Python 3.12.7 和依赖，因此不需要重新打开 VS Code、PyCharm、Anaconda Prompt、Docker 或另一个网页开发工具。关闭服务会使网页接口停止，但已归档文件仍然在项目目录。仅 DeepSeek 请求需要公网/API 密钥。换机器时需要重新安装环境依赖，不是免安装软件。</p></article>
+<article class="guide-card"><h3>本地账号与个人空间</h3><p>页面右上方可选择启用账号。首次创建的管理员保留原工作台和实验权限，登录后点击“科研工作台”进入。成员仅能访问个人空间，按账号保存文献正文、页码与个人问答。个人库单独采用 TF-IDF 和领域术语扩展，按需重建，不包含原库。成员使用本机 API 需管理员授权并逐次确认。会话 12 小时后过期。</p><p>原浏览器问答、报告仍在原设备上。多人共用电脑请用不同系统用户和浏览器配置。停服后单独备份 private/accounts.sqlite3，旧维护包不包含个人数据库。请妥善保管管理员密码及数据库。本版仅用于本机，未部署公网。</p></article><article class="guide-card"><h3>智能问答</h3><p>在智能问答勾选流式输出，发送后先显示检索数量，再显示草稿。点击停止按钮可取消接收，已发出的请求可能产生费用。完成后检查引用编号，点击编号核对 PDF 页及原文。支持常用 Markdown 表格、代码块和部分数学公式，不支持的公式保留源码。取消勾选可恢复整段回答。</p></article><article class="guide-card"><h3>工具调用</h3><p>在科研工作台选择综合诊断和工具决策方式。默认本地执行。单次建议允许一次中途决策；多轮工具调用最多请求两次，后一次可读取前一次的指标摘要。仅有一个候选时直接本地执行。工具参数由后端固定。未返回有效工具或请求超时后改用本地规则。可暂停后选择仅本地继续。执行记录中可核对候选工具、请求次数及调用编号。</p></article><article class="guide-card"><h3>多路检索与页级重排</h3><p>在检索评估中运行本地评估，比较首位与前五条命中、MRR、标注页召回和库外返回。展开逐题片段查看各路排名。文献检索与智能问答可分别勾选 V1.3；带着问题去对话会沿用所选策略。重排分仅用于排序。该选项不改变自主研究 Agent 的默认策略。智能问答仍可能产生 API 费用。</p></article><article class="guide-card"><h3>自主研究 Agent</h3><p>完成任务后，在“围绕结果追问”里提问。先问“模型预测了什么？”，再问“为什么？”，或点击“补查文献”查看本地匹配页。通过自主任务记录选择原任务并点击查看即可恢复对话。默认采用本地规则，每次勾选 DeepSeek 仅授权本轮文献解读。追问不重训模型，不修改实验。对话独立保存在 private/workflow_runs/dialogs，重要内容请单独导出为文本。</p><p>进入科研工作台顶部自主研究 Agent：选轴承或柴油机示例、核对数据和通道及兼容模型、填写研究问题、选择范围、点击启动。每步执行结束后依据实际观测决定下一动作；最多五次。模型窗口分布混合或 VMD 未收敛时可异段复查，命中独立文献不足两篇时可改写检索词。工具结果、决策、限制及补充证据都保存在原工作流档案，科研报告附带决策链；支持安全动作边界暂停和继续。默认本地策略，可按 V1.4 说明授权 DeepSeek 参与决策，仅在有多个安全候选时调用。阈值为演示性启发式，不是工业诊断置信度，待复核结论需要人工核验。</p></article><article class="guide-card"><h3>逐项菜单操作指南（23 项）</h3><p>没有自有数据或模型也可以从公开数据入门。每个菜单均注明输入、操作、产出与当前限制。训练、检测、检索都是本地实际计算；已有实验结果展示、人工评估和 API 请求须分别理解。</p></article><article class="guide-card"><h3>科研入口与智能体</h3><div class="guide-menu-item"><h4><a href="#workbench">科研工作台</a><span class="guide-status">实际运行</span></h4><p><b>需要准备：</b>公开记录、通道、兼容的已保存模型、研究问题；项目可选。</p><p><b>操作顺序：</b>选轴承/柴油机示例，或新建任务 → 生成计划 → 确认 → 执行 → 打开科研报告。</p><p><b>输出与边界：</b>一站式调用数据、信号、模型、文献工具并保存证据；不需 API，也不要求自己有模型。</p></div><div class="guide-menu-item"><h4><a href="#chat">智能问答</a><span class="guide-status">实际接口；需联网</span></h4><p><b>需要准备：</b>中文问题、领域；可选附上当前检测摘要。</p><p><b>操作顺序：</b>输入如“轴承内圈与外圈故障有什么区别” → 发送 → 阅读回答 → 点击文献编号核对原文。</p><p><b>输出与边界：</b>本地检索加 DeepSeek 生成；可能产生 API 费用，答案需人工核对。</p></div><div class="guide-menu-item"><h4><a href="#workflow">科研 Agent</a><span class="guide-status">实际工具编排</span></h4><p><b>需要准备：</b>问题、公开数据、通道、匹配模型；可选 DeepSeek 规划（需确认）。</p><p><b>操作顺序：</b>填研究问题 → 生成计划 → 检查工具清单 → 执行 → 查看各步证据/归档。</p><p><b>输出与边界：</b>可调用实际计算；本地规则规划不需联网，不能自由操作任意设备或数据。</p></div><div class="guide-menu-item"><h4><a href="#casework">多轮任务</a><span class="guide-status">实际归档与跟进</span></h4><p><b>需要准备：</b>已有工作流、同一来源和模型、后续研究问题。</p><p><b>操作顺序：</b>创建或接续任务 → 提出追问 → 选择复用证据/新增工具 → 生成计划并执行 → 回顾历史。</p><p><b>输出与边界：</b>支持逐轮证据链；复用已有证据不是重新计算。</p></div><div class="guide-menu-item"><h4><a href="#agent">自动诊断</a><span class="guide-status">实际基线预测</span></h4><p><b>需要准备：</b>内置轴承 CWRU 或柴油机试验记录；也可上传合规 CSV/XLSX（16 MB 内）。</p><p><b>操作顺序：</b>选择对象与来源 → 选记录/通道及参数 → 执行诊断 → 查看分布、异常段、依据 → 保存报告。</p><p><b>输出与边界：</b>轴承外部振动数据需真实采样率（内置基线为 12 kHz）、至少 2048 点，兼容加速度 g；MAT 仅识别内置的 16 个记录。柴油机需模板的 25 个同名字段、至少 32 行有限数值；不是通用现场诊断模型。</p></div></article><article class="guide-card"><h3>数据、信号与模型</h3><div class="guide-menu-item"><h4><a href="#datasets">数据集管理</a><span class="guide-status">实际导入与归档</span></h4><p><b>需要准备：</b>31 条内置公开记录；自有数据为 CSV/XLSX，16 MB、64–200000 行、1–100 个唯一列名。</p><p><b>操作顺序：</b>选择公开数据查看；或上传 → 检查表头 → 填设备类型、采样方式、真实采样率/时间列、通道单位 → 预览 → 保存。</p><p><b>输出与边界：</b>支持质量检查、归档和恢复。时间列须以秒计且严格递增；自有记录可用于信号分析，当前内置训练与科研 Agent 仍以公开记录为主。</p></div><div class="guide-menu-item"><h4><a href="#signalview">信号处理</a><span class="guide-status">实际数值计算</span></h4><p><b>需要准备：</b>公开或已导入的信号，选通道、起点、点数；真实均匀采样率。</p><p><b>操作顺序：</b>选数据 → 查看时域 → FFT、包络谱、STFT、可选 VMD → 读取特征；需要时填写真实转速和轴承几何参数比对故障频率。</p><p><b>输出与边界：</b>非均匀采样仅作趋势分析，不能直接做 FFT；柴油机台架工况不是高频振动采样。</p></div><div class="guide-menu-item"><h4><a href="#detect">故障检测</a><span class="guide-status">实际阈值检测</span></h4><p><b>需要准备：</b>模拟或自有 CSV/XLSX，10 MB 内、256–200000 行、最多 32 列；采样率和通道。</p><p><b>操作顺序：</b>下载示例或选择模拟数据 → 选择通道 → 设置阈值/采样 → 运行 → 看异常窗口 → 保存。</p><p><b>输出与边界：</b>以最前面窗口作假设健康基线并比较统计特征；不能单凭异常判定故障类别，也不能保证基线真健康。</p></div><div class="guide-menu-item"><h4><a href="#training">模型训练</a><span class="guide-status">实际 CPU 训练</span></h4><p><b>需要准备：</b>内置公开数据，无需上传；算法（随机森林/线性 SVM）、独立测试组、窗口等参数、随机种子。</p><p><b>操作顺序：</b>选择轴承 CWRU 或柴油机 → 选留出负载/试验 → 先保留默认参数 → 开始训练 → 查看指标 → 下载模型与预测 CSV → 可重载验证。</p><p><b>输出与边界：</b>CWRU 16 条按负载留出，柴油机 15 条按试验留出；保存 joblib、训练参数和预测。不是深度网络训练框架，也不支持任意自有数据直接训练。</p></div><div class="guide-menu-item"><h4><a href="#experiment">分类实验</a><span class="guide-status">实际分类实验</span></h4><p><b>需要准备：</b>内置 12 条故障 MAT；手动实验可选择识别的 CWRU 三类故障文件，至少两个负载组，每组完整三类。</p><p><b>操作顺序：</b>先运行内置实验 → 检查四折留一负载结果 → 如需自选文件按要求上传并运行。</p><p><b>输出与边界：</b>随机森林基线与混淆矩阵；三类故障实验不含正常类别，另有四类结果可参考；需要持久模型请用模型训练。</p></div><div class="guide-menu-item"><h4><a href="#marine">柴油机实验</a><span class="guide-status">真实预计算结果</span></h4><p><b>需要准备：</b>不需上传；选择内置柴油机试验。</p><p><b>操作顺序：</b>打开留一试验结果 → 选择试验 → 比较指标、查看图表 → 保存分析报告，可选 AI 解读。</p><p><b>输出与边界：</b>这里查看预先算好的基线而非每次训练；现场泛化尚未验证，重新训练请用模型训练。</p></div></article><article class="guide-card"><h3>知识库与科研成果</h3><div class="guide-menu-item"><h4><a href="#kb">文献检索</a><span class="guide-status">实际本地检索</span></h4><p><b>需要准备：</b>主题关键词与领域。</p><p><b>操作顺序：</b>输入“柴油机微弱故障检测” → 检索 → 展开命中文本 → 记录文献与页码。</p><p><b>输出与边界：</b>TF-IDF/LSA 与 BM25 混合策略等本地检索；不等于全文联网搜索。</p></div><div class="guide-menu-item"><h4><a href="#papers">文献管理</a><span class="guide-status">实际索引更新</span></h4><p><b>需要准备：</b>有文本层的 PDF 或 UTF-8 文本，20 MB 内，选领域；文本长度有限制。</p><p><b>操作顺序：</b>上传 → 抽取文本 → 建立/更新索引 → 文献检索验证。</p><p><b>输出与边界：</b>扫描件无 OCR，需先自行识别文字；不会自动获取收费论文。</p></div><div class="guide-menu-item"><h4><a href="#graphview">文献关联图</a><span class="guide-status">实际文本关联</span></h4><p><b>需要准备：</b>选择主题或术语。</p><p><b>操作顺序：</b>选择节点/主题 → 查看连接 → 打开对应文献原文。</p><p><b>输出与边界：</b>依据术语与文献出现关系，不是经专家验证的因果知识图谱。</p></div><div class="guide-menu-item"><h4><a href="#researchcenter">科研实验管理</a><span class="guide-status">实际科研归档</span></h4><p><b>需要准备：</b>项目名称、研究问题、状态、备注，选择现有模型、工作流、任务等记录。</p><p><b>操作顺序：</b>新建项目 → 关联实验 → 选择同条件的训练记录（2–6 项）横向比较 → 导出项目索引 ZIP。</p><p><b>输出与边界：</b>建立可追溯目录；项目 ZIP 不等同完整数据与模型备份。</p></div><div class="guide-menu-item"><h4><a href="#researchreport">科研报告</a><span class="guide-status">实际证据报告</span></h4><p><b>需要准备：</b>已归档的科研工作流；比较时选择 2–6 个可比记录。</p><p><b>操作顺序：</b>选记录 → 核对/生成报告 → 查看数据、图表、模型和文献证据 → 下载 HTML、图表 ZIP 或浏览器打印 PDF。</p><p><b>输出与边界：</b>按实际计算证据生成报告，不是 AI 编造实验结果；须自行核对研究结论。</p></div><div class="guide-menu-item"><h4><a href="#reports">分析报告</a><span class="guide-status">实际浏览器报告</span></h4><p><b>需要准备：</b>先在故障检测、分类实验或自动诊断等页面保存报告。</p><p><b>操作顺序：</b>打开报告列表 → 选择已有报告 → 查看、打印或导出相应格式。</p><p><b>输出与边界：</b>轻量报告保存在当前浏览器；不会进入后端 ZIP，建议重要报告及时导出。</p></div></article><article class="guide-card"><h3>评估、记录与维护</h3><div class="guide-menu-item"><h4><a href="#rageval">检索评估</a><span class="guide-status">实际本地评估</span></h4><p><b>需要准备：</b>内置开发、留出和负例问题；选择检索策略。</p><p><b>操作顺序：</b>运行评估 → 对比 Hit@5、MRR@5 等 → 查看失败例 → 满足条件时可启用策略。</p><p><b>输出与边界：</b>评价证据检索排名，不保证学术结论正确。</p></div><div class="guide-menu-item"><h4><a href="#answereval">回答评估</a><span class="guide-status">实际评估流程；生成需 API</span></h4><p><b>需要准备：</b>内置问题（含证据不足例），人工评分；生成前确认。</p><p><b>操作顺序：</b>准备证据 → 选择问题 → 明确同意生成 → 核对引用、答案及拒答 → 人工评分、保存。</p><p><b>输出与边界：</b>本地证据准备可用；实际生成需 DeepSeek 和网络，平台尚无完整人工回答质量验证。</p></div><div class="guide-menu-item"><h4><a href="#history">问答记录</a><span class="guide-status">实际浏览器记录</span></h4><p><b>需要准备：</b>先使用智能问答保存对话。</p><p><b>操作顺序：</b>选已有会话打开 → 继续问答；重要记录到系统维护导出 JSON。</p><p><b>输出与边界：</b>当前浏览器同一地址保留最近 25 条会话；换浏览器或清除站点数据可能丢失。</p></div><div class="guide-menu-item"><h4><a href="#settings">模型与服务</a><span class="guide-status">实际配置与连接</span></h4><p><b>需要准备：</b>自己的 DeepSeek API Key（不要发到聊天），通过 ConfigureKey.cmd 写入本地配置。</p><p><b>操作顺序：</b>打开模型与服务 → 检查配置 → 测试连接 → 想实际问答再发送问题。</p><p><b>输出与边界：</b>连接测试不代表所有生成请求都会成功；本地算法不使用 API。</p></div><div class="guide-menu-item"><h4><a href="#maintenance">系统维护</a><span class="guide-status">实际审计、备份与恢复</span></h4><p><b>需要准备：</b>不需其他资料；恢复时需自己的可信备份 ZIP/对话 JSON。</p><p><b>操作顺序：</b>运行完整性检查 → 创建并校验备份 → 下载并另存；恢复关闭服务后运行 RestoreBackup.cmd；对话单独导出/合并 JSON。</p><p><b>输出与边界：</b>后端备份不含密钥、原 PDF、环境、程序源码及浏览器数据；恢复只补缺失文件，遇冲突停止。</p></div><div class="guide-menu-item"><h4><a href="#releaseguide">使用手册</a><span class="guide-status">实际操作文档</span></h4><p><b>需要准备：</b>无。</p><p><b>操作顺序：</b>从工作台入门，或按此目录打开对应菜单。</p><p><b>输出与边界：</b>说明可离线查看，同目录 FaultLab-使用手册.html 可单独打开。</p></div></article><article class="guide-card"><h3>平台在哪里运行，为什么双击即可打开？</h3><p>FaultLab 是 Windows 本地 Web 应用：<code>Start.cmd</code> 调用已经安装的 Miniconda 环境 <code>D:\Miniconda\envs\all-in-rag\python.exe</code>，运行启动脚本与 Python FastAPI/Uvicorn 服务；浏览器访问 <code>http://127.0.0.1:8766</code>。界面是 HTML/CSS/JavaScript，信号计算和训练由 NumPy、SciPy、scikit-learn 等库在本机执行。浏览器是界面，不是计算服务器。</p><p>你已经配置好 Python 3.12.7 和依赖，因此不需要重新打开 VS Code、PyCharm、Anaconda Prompt、Docker 或另一个网页开发工具。关闭服务会使网页接口停止，但已归档文件仍然在项目目录。仅 DeepSeek 请求需要公网/API 密钥。换机器时需要重新安装环境依赖，不是免安装软件。</p></article>
   <article class="guide-card">
     <h3>二、研究路径与对应功能</h3>
     <div class="guide-paths">
@@ -1282,7 +1394,7 @@ function renderHits(hits){
  block.open=i===0
  heading.textContent='['+(i+1)+'] '+h.title+' · PDF 第 '+h.page+' 页'
  tag.textContent=h.name+'　'+h.terms.join(' · ')
- p.textContent=h.text;block.append(heading,tag,p,button('带着问题去对话',()=>{newChat();$('prompt').value=$('q').value;$('scope').value=$('filter').value}));$('results').append(block)
+ p.textContent=h.text;if(h.ranks){tag.textContent+=' · V1.3 召回排名 '+Object.entries(h.ranks).map(([k,v])=>k.toUpperCase()+' #'+v).join(' / ')+' · 重排分 '+h.rank_score+'（非概率）'}block.append(heading,tag,p,button('带着问题去对话',()=>{newChat();$('chat-fusion').checked=$('kb-fusion').checked;$('prompt').value=$('q').value;$('scope').value=$('filter').value}));$('results').append(block)
  })
 }
 async function busy(fn){
@@ -1299,7 +1411,7 @@ function query(ai){return busy(async()=>{
  const q=$('q').value.trim(),kind=$('filter').value
  if(!q)return put('answer','请先输入问题')
  renderHits([]);put('answer','检索中…')
- const hits=await request('/search?'+new URLSearchParams({q,kind}))
+ const hits=await request('/search?'+new URLSearchParams({q,kind,strategy:$('kb-fusion').checked?'fusion':'active'}))
  renderHits(hits)
  if(!hits.length)return put('answer','没有匹配证据，请更换关键词或分类。')
  put('answer','找到 '+hits.length+' 条原文 · 按相关性排序')
@@ -1492,24 +1604,112 @@ function cite(hits,index){
  body.children[index]?.scrollIntoView({block:'nearest'})
 }
 $('privacy').onclick=()=>modal('数据与费用说明').append(el('p','','发送问题时，会向 DeepSeek 提交问题、相关文献片段、同一对话近期上下文，以及当前诊断会话的固定摘要或手动勾选的检测摘要。API 可能产生费用。文献检索独立在本机运行。对话与摘要保存在当前浏览器，可在问答记录中清除。'))
+// Only create text nodes and known DOM elements. No HTML from model output.
+function formula(src){
+ const sym={pi:'π',theta:'θ',omega:'ω',Delta:'Δ',alpha:'α',beta:'β',sigma:'σ',mu:'μ',sum:'∑',times:'×',cdot:'·',pm:'±',le:'≤',ge:'≥',approx:'≈',infty:'∞',cos:'cos',sin:'sin',log:'log',ln:'ln'};
+ const math=(name,...kids)=>{const n=document.createElementNS('http://www.w3.org/1998/Math/MathML',name);n.append(...kids);return n};
+ const tok=src.match(/\\[A-Za-z]+|\\.|\d+(?:\.\d+)?|[^\s]/gu)||[];let i=0;
+ function atom(depth){
+  if(depth>24||i>=tok.length)throw Error();
+  const t=tok[i++];
+  if(t==='{'){const v=row(depth+1);if(tok[i++]!=='}')throw Error();return v}
+  if(t==='\\frac')return math('mfrac',atom(depth+1),atom(depth+1));
+  if(t==='\\sqrt')return math('msqrt',atom(depth+1));
+  if(/^\\(mathrm|text|mathbf|operatorname)$/.test(t))return atom(depth+1);
+  if(/^\\(left|right)$/.test(t))return atom(depth+1);
+  if(t.startsWith('\\')&&!Object.hasOwn(sym,t.slice(1)))throw Error();
+  const v=t.startsWith('\\')?sym[t.slice(1)]:t;
+  return math(/^\d/.test(v)?'mn':/^\p{L}/u.test(v)?'mi':'mo',v)
+ }
+ function row(depth){
+  const n=math('mrow');
+  while(i<tok.length&&tok[i]!=='}'){
+   let base=atom(depth),sub,sup;
+   while(tok[i]==='_'||tok[i]==='^'){if(tok[i++]==='_')sub=atom(depth);else sup=atom(depth)}
+   n.append(sub&&sup?math('msubsup',base,sub,sup):sub?math('msub',base,sub):sup?math('msup',base,sup):base)
+  }return n
+ }
+ try{const n=math('math',row(0));if(i!==tok.length)throw Error();n.setAttribute('aria-label',src);return n}catch{return el('code','',src)}
+}
 function inline(parent,t,hits){
- t=t.replace(/\\[()[\]]|\$/g,'').replace(/\\(?:mathrm|text|mathbf)\{([^{}]*)\}/g,'$1').replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'($1)/($2)').replace(/\\times/g,'×').replace(/\\cdot/g,'·').replace(/\\pi\b/g,'π').replace(/\\cos/g,'cos').replace(/\\theta/g,'θ')
- for(const s of t.split(/(\*\*[^*]+\*\*|\[\d+\]|[a-zA-Z]_(?:\{[^}]+\}|[a-zA-Z0-9]+)|\x60[^\x60]+\x60)/g)){
- if(s.startsWith('**')&&s.endsWith('**')){const b=el('b');inline(b,s.slice(2,-2),hits);parent.append(b)}
- else if(/^\[\d+\]$/.test(s)&&hits[+s.slice(1,-1)-1]){const i=+s.slice(1,-1)-1,b=button(String(i+1),()=>cite(hits,i));b.className='cite';b.title=hits[i].title;parent.append(b)}
- else if(/^[a-zA-Z]_/.test(s))parent.append(s[0],el('sub','',s.slice(2).replace(/[{}]/g,'')))
- else if(s.startsWith('\x60'))parent.append(el('code','',s.slice(1,-1)))
- else parent.append(s)
+ const tokens=t.split(/(\x60[^\x60]+\x60|\*\*[^*]+\*\*|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]+?\$\$|\$[^$\n]+\$|\[\d+\]|[a-zA-Z]_(?:\{[^}]+\}|[a-zA-Z0-9]+))/g);
+ for(const s of tokens){
+  if(s.startsWith('**')&&s.endsWith('**')){const b=el('strong');inline(b,s.slice(2,-2),hits);parent.append(b)}
+  else if(s.startsWith('\x60'))parent.append(el('code','',s.slice(1,-1)))
+  else if(/^\[\d+\]$/.test(s)&&hits[+s.slice(1,-1)-1]){const i=+s.slice(1,-1)-1,b=button(String(i+1),()=>cite(hits,i));b.className='cite';b.title=hits[i].title+' · 第 '+hits[i].page+' 页';b.setAttribute('aria-label','查阅引用 '+(i+1)+' '+b.title);parent.append(b)}
+  else if(/^(\\[\[(]|\$\$)/.test(s))parent.append(formula(s.slice(2,-2)))
+  else if(s.startsWith('$'))parent.append(formula(s.slice(1,-1)))
+  else if(/^[a-zA-Z]_/.test(s))parent.append(s[0],el('sub','',s.slice(2).replace(/[{}]/g,'')))
+  else parent.append(s)
  }
 }
-function reply(m){
- const box=el('div','reply');let list
- for(let line of m.answer.split('\n')){
- line=line.trim();if(!line)continue
- const tag=/^[-*] /.test(line)?'ul':/^\d+[.、] /.test(line)?'ol':''
- if(tag){if(list?.localName!==tag){list=el(tag);box.append(list)}const li=el('li');inline(li,line.replace(/^([-*]|\d+[.、]) /,''),m.hits);list.append(li)}
- else{list=null;const p=el(/^#+ /.test(line)?'h3':'p');inline(p,line.replace(/^#+ /,''),m.hits);box.append(p)}
+function codeSection(box,lang,raw){
+ const section=el('div','fl-code'),bar=el('div','fl-code-bar'),pre=el('pre'),code=el('code');
+ const copy=button('复制代码',async()=>{try{await navigator.clipboard.writeText(raw);copy.textContent='已复制'}catch{copy.textContent='请手动复制'}});
+ bar.append(el('span','',lang||'代码'),copy);
+ const regex=/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|#[^\n]*|\/\/[^\n]*|\b(?:import|from|as|def|return|for|in|while|if|elif|else|class|function|const|let|var|true|false|None|True|False|print|async|await|try|except)\b|\b\d+(?:\.\d+)?\b)/g;
+ raw.split(regex).forEach((v,i)=>{if(i%2)code.append(el('span',/^[#\/]/.test(v)?'comment':/^['"]/.test(v)?'str':/^\d/.test(v)?'num':'keyword',v));else code.append(v)});
+ pre.append(code);section.append(bar,pre);box.append(section)
+}
+function reading(box,m){
+ const lines=m.answer.replace(/\r\n?/g,'\n').split('\n'),cells=x=>x.trim().replace(/^\||\|$/g,'').split('|').map(v=>v.trim());
+ let list=null;
+ for(let i=0;i<lines.length;i++){
+  let line=lines[i].trim();if(!line){list=null;continue}
+  if(line.startsWith('\x60\x60\x60')){
+   let code=[];while(++i<lines.length&&!lines[i].trim().startsWith('\x60\x60\x60'))code.push(lines[i]);
+   codeSection(box,line.slice(3),code.join('\n'));list=null;continue
+  }
+  if(line.includes('|')&&lines[i+1]?.includes('|')&&cells(lines[i+1]).every(x=>/^:?-{3,}:?$/.test(x))){
+   const wrap=el('div','fl-table'),table=el('table');
+   const add=(line,tag)=>{const row=el('tr');for(const v of cells(line)){const cell=el(tag);inline(cell,v,m.hits);row.append(cell)}table.append(row)};
+   add(line,'th');i++;while(lines[i+1]?.includes('|'))add(lines[++i],'td');wrap.append(table);box.append(wrap);list=null;continue
+  }
+  const close=line.startsWith('\\[')?'\\]':line.startsWith('$$')?'$$':null;
+  if(close){while((line.length===2||!line.endsWith(close))&&i+1<lines.length)line+=' '+lines[++i].trim()}
+  const tag=/^[-*+] /.test(line)?'ul':/^\d+[.、] /.test(line)?'ol':'';
+  if(tag){if(list?.localName!==tag){list=el(tag);box.append(list)}const li=el('li');inline(li,line.replace(/^([-*+]|\d+[.、]) /,''),m.hits);list.append(li)}
+  else{list=null;const p=el(/^#+ /.test(line)?'h3':/^> /.test(line)?'blockquote':'p',close?'fl-formula':'');inline(p,line.replace(/^(#+|>) /,''),m.hits);box.append(p)}
  }
+}
+function draft(m){
+ const box=el('div','reply'),state=el('div','fl-progress'),text=el('div','fl-draft');
+ box.append(state,text);m.update=()=>{
+  const stream=$('stream'),near=stream.scrollHeight-stream.scrollTop-stream.clientHeight<95;
+  state.textContent=m.phase||'正在检索本地文献…';text.textContent=m.partial||'';
+  if(near&&m.chat===active)stream.scrollTop=stream.scrollHeight
+ };m.update();return box
+}
+async function receiveAnswer(m,body){
+ const streaming=$('fl-stream').checked, suffix=$('chat-fusion').checked?'?strategy=fusion':'';
+ const opts={method:'POST',headers:{'X-Local':'1'},body,signal:m.controller.signal};
+ let resp=await fetch((streaming?'/ask/stream':'/ask')+suffix,opts);
+ if(streaming&&resp.status===404){
+  m.phase='当前服务尚未重启，正在使用原版整段回答…';m.update();
+  resp=await fetch('/ask'+suffix,opts)
+ }
+ if(!resp.ok){const err=await resp.json();throw Error(typeof err.detail==='string'?err.detail:'请求失败 '+resp.status)}
+ if(!resp.headers.get('content-type')?.includes('ndjson'))return resp.json();
+ const reader=resp.body.getReader(),decoder=new TextDecoder();let buf='';
+ try{
+  while(true){
+   const part=await reader.read();if(part.done)break;
+   buf+=decoder.decode(part.value,{stream:true});let end;
+   while((end=buf.indexOf('\n'))>=0){
+    const line=buf.slice(0,end);buf=buf.slice(end+1);if(!line.trim())continue;
+    const ev=JSON.parse(line);
+    if(ev.type==='error')throw Error(ev.message);
+    if(ev.type==='final')return ev.result;
+    if(ev.type==='sources')m.phase='已找到 '+ev.hits.length+' 个文献片段 · 等待 DeepSeek…';
+    if(ev.type==='delta'){m.partial=(m.partial||'')+ev.text;m.phase='正在生成草稿 · 引用待核验'}
+    m.update()
+   }
+  }
+  throw Error('回答中途断开，草稿未保存。')
+ }finally{reader.cancel().catch(()=>{})}
+}
+function reply(m){
+ const box=el('div','reply');reading(box,m)
  if(m.audit){
   const a=m.audit,labels={numbering_valid:'引用编号已核验 · 结论仍需核对原文',model_abstention:'模型提示证据不足 · 需核对',no_hits:'未检索到文献 · 未调用模型',missing_refs:'回答无有效引用',invalid_refs:'存在无效引用编号',incomplete:'生成未完成',empty:'模型未返回正文'};
   const audit=el('div','answer-audit'+(a.state==='numbering_valid'?'':' warn'),labels[a.state]||'引用状态待核验');
@@ -1533,11 +1733,11 @@ function paint(){
  for(const m of [...turns,...(waiting?[pending]:[])]){
  const block=el('div','turn'),meta=el('div','meta',m.local?'FaultLab · 本地分析':'FaultLab');meta.prepend(icon('pulse'))
  block.append(el('div','bubble',m.q),meta)
- if(m===pending)block.append(el('div','reply','正在检索文献并生成回答…'))
+ if(m===pending)block.append(draft(m))
  else block.append(reply(m))
  $('messages').append(block)
  }
- $('send').replaceChildren(icon(pending?'stop':'up'));$('send').title=pending?'停止等待':'发送问题';$('send').setAttribute('aria-label',$('send').title)
+ $('send').replaceChildren(icon(pending?'stop':'up'));$('send').title=pending?'停止生成':'发送问题';$('send').setAttribute('aria-label',$('send').title)
  $('prompt').placeholder=empty?'描述故障现象，或提出你的研究问题…':'继续追问…'
  const stream=$('stream'),tail=$('messages').lastElementChild
  if(tail)stream.scrollTop+=tail.getBoundingClientRect().top-stream.getBoundingClientRect().top-15
@@ -1557,7 +1757,7 @@ async function send(){
  $('alert').hidden=true
  if(!active)active={turns:[]}
  const chat=active,controller=new AbortController()
- pending={chat,q,controller};$('prompt').value='';$('prompt').style.height='';paint()
+ pending={chat,q,controller,phase:$('fl-stream').checked?'正在检索本地文献…':'正在检索并生成整段回答…'};$('prompt').value='';$('prompt').style.height='';paint()
  const b=new FormData(),last=chat.turns.slice(-2)
  const short=last.length&&(q.length<12||/^(那|它|这|继续|上面|上述|具体|为什么|如何理解)/.test(q))
  const diagnostic=chat.diagnosis
@@ -1573,13 +1773,12 @@ async function send(){
  else if(last.length)summary+='\n以下为历史对话，仅用于理解追问，引用编号以本轮为准：'+last.map(x=>x.q.slice(0,60)+' / '+(x.local?'检测结果请以本轮勾选的摘要为准':x.answer.slice(0,90))).join('\n')
  if(summary)b.append('summary',summary)
  try{
- const r=await fetch('/ask',{method:'POST',headers:{'X-Local':'1'},body:b,signal:controller.signal})
- const a=await r.json()
- if(!r.ok)throw Error(typeof a.detail==='string'?a.detail:'请求参数错误')
+ const a=await receiveAnswer(pending,b)
+ if(controller.signal.aborted)throw new DOMException('stopped','AbortError')
  chat.turns.push({q,kind,...a,snapshot:snap});sessions=[chat,...sessions.filter(x=>x!==chat)].slice(0,25);remember()
  if(a.generated===true||(a.generated===undefined&&a.hits.length))put('model','DeepSeek · 已响应')
  }catch(e){
- const msg=e.name==='AbortError'?'已停止等待，服务端可能仍在处理。':e instanceof TypeError?'本地服务连接中断，请运行 Start.cmd 后重试。':e.message
+ const msg=e.name==='AbortError'?'已停止生成，草稿未保存。已发送的请求可能产生费用。':e instanceof TypeError?'本地服务连接中断，请运行 Start.cmd 后重试。':e.message
  if(active===chat&&!$('prompt').value)$('prompt').value=q
  $('alert').hidden=false;put('alert',msg)
  }finally{pending=null;paint()}
@@ -1588,6 +1787,16 @@ $('send').onclick=send
 $('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();if(!pending)send()}}
 $('prompt').oninput=()=>{$('prompt').style.height='auto';$('prompt').style.height=$('prompt').scrollHeight+'px'}
 historyView();paint()
+
+;(async()=>{
+ try{
+  const schema=await (await fetch('/openapi.json')).json()
+  if(!schema.paths['/ask/stream']){
+   $('fl-stream').checked=false;$('fl-stream').disabled=true
+   $('fl-status').textContent='重启 Start.cmd 后启用流式输出'
+  }
+ }catch{}
+})();
 
 function lost(){$('alert').hidden=false;put('alert','本地服务连接中断。请重新运行 Start.cmd 并打开新页面。');put('health','服务离线');put('model','连接中断')}
 $('test').onclick=async()=>{put('status','正在连接…');try{let r=await request('/connection',new FormData());put('status',r.message);put('model',r.message)}catch(e){put('status',e.message)}}
@@ -2404,6 +2613,9 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#datasets'){if(!lo
   $('model-note').textContent=rf?'使用统计特征训练多棵决策树；不需要 GPU。':'训练线性分类超平面；数值标准化仅使用训练集统计量。';
   $('hold-label').textContent=bearing?'独立测试负载（完整 4 条记录）':'独立测试试验（完整 1 条记录）';
   $('run').disabled=busy||!options||!$('hold').value;
+  $('batch').disabled=$('run').disabled;
+  $('scope').disabled=busy;
+  if(options)showPlan();
  }
  function holds(preferred){
   if(!options)return;
@@ -2479,13 +2691,49 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#datasets'){if(!lo
   holds(r?(p.kind==='bearing'?r.hold:r.id):null);status('已选数据中心对应的独立测试组；不会自动开始训练。');
  }
  window.addEventListener('faultlab:training-source',e=>applySource(e.detail));
- $('kind').onchange=()=>{holds();status('已切换数据集。')};$('algorithm').onchange=controls;$('hold').onchange=partition;
+ $('kind').onchange=()=>{holds();status('已切换数据集。')};$('algorithm').onchange=controls;$('hold').onchange=()=>{partition();controls()};
  $('run').onclick=async()=>{
   if(busy)return;detailSeq++;setBusy(true);status('正在读取并校验公开数据、拟合模型和独立测试；完成后自动保存模型…');
   const body=new FormData();for(const id of ['kind','algorithm','hold','window','trees','c','seed'])body.append(id,$(id).value);
   try{const r=await api('train',body);render(r);await refresh();status('训练与独立测试完成，模型已保存。');}
   catch(e){status('训练失败：'+e.message)}
   finally{setBusy(false)}
+ };
+ let stopBatch=false,comparison=[];
+ function batchPlan(){
+  const kind=$('kind').value;
+  const groups=[{kind,hold:$('hold').value}];
+  if($('scope').value==='both')groups.push(kind==='bearing'?{kind:'diesel',hold:'marine-4'}:{kind:'bearing',hold:'1'});
+  return groups.flatMap(g=>['rf','svm'].map(algorithm=>({...g,algorithm,window:$('window').value,trees:$('trees').value,c:$('c').value,seed:$('seed').value})));
+ }
+ function showPlan(){
+  const plan=batchPlan(),p=plan[0];
+  $('plan').textContent=plan.filter(x=>x.algorithm==='rf').map(x=>kindName(x.kind)+' · '+(x.kind==='bearing'?x.hold+' HP / 窗长 '+x.window:x.hold)).join('，')+'。随机森林 '+p.trees+' 棵树，SVM C='+p.c+'，种子 '+p.seed+'。不同数据集分别解读。';
+ }
+ for(const id of ['window','trees','c','seed','scope'])$(id).addEventListener('change',showPlan);
+ $('stop').onclick=()=>{stopBatch=true;$('stop').disabled=true};
+ $('batch').onclick=async()=>{
+  if(busy||!options)return;
+  const plan=batchPlan();stopBatch=false;comparison=[];detailSeq++;
+  setBusy(true);$('stop').disabled=false;$('download').disabled=true;$('comparisons').replaceChildren();
+  try{
+   for(const p of plan){
+    if(stopBatch)break;
+    $('progress').textContent='正在训练 '+(comparison.length+1)+' / '+plan.length+' · '+kindName(p.kind)+' · '+modelName(p.algorithm);
+    const fd=new FormData();for(const [k,v] of Object.entries(p))fd.append(k,v);
+    const r=await api('train',fd);render(r);
+    const {id,config,metrics,timing,converged,split,source_manifest,versions,code_sha256,limitation,labels}=r;
+    comparison.push({id,config,metrics,timing,converged,split,source_manifest,versions,code_sha256,limitation,labels});
+    $('comparisons').replaceChildren(table(['数据集','留出组','模型','测试样本','准确率','宏 F1','训练秒数','状态'],comparison.map(x=>[kindName(x.config.kind),x.config.hold,modelName(x.config.algorithm),x.metrics.support,pct(x.metrics.accuracy),pct(x.metrics.macro_f1),x.timing.training_s,x.converged?'已收敛':'未收敛，需复核'])));
+   }
+   $('progress').textContent=(comparison.length===plan.length?'已完成':'已停止')+' · 已保存 '+comparison.length+' / '+plan.length+' 条训练记录。宏 F1 只计算测试集实际包含的类别。';
+  }catch(err){$('progress').textContent='对比中止，已保存 '+comparison.length+' 条。'+err.message}
+  finally{await refresh();$('stop').disabled=true;$('download').disabled=!comparison.length;setBusy(false)}
+ };
+ $('download').onclick=()=>{
+  if(!comparison.length)return;
+  const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(comparison,null,2)],{type:'application/json'}));
+  a.download='FaultLab-comparison.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  };
  $('refresh').onclick=()=>refresh();
  $('agent-use').onclick=()=>{if(!active||!active.converged||busy)return;const id=$('agent-source').value;if(!active.split.some(x=>x.role==='test'&&x.id===id))return;location.hash='#workflow';window.dispatchEvent(new CustomEvent('faultlab:workflow-source',{detail:{id,model_id:active.id}}))};
@@ -2525,9 +2773,18 @@ function renderStatus(s){status=s;$('active').textContent=s.active===s.hybrid?'�
 function chartMetric(label,a,b,fmt){const card=el('div',null,'rag-metric');card.append(el('h4',label));const vals=el('div',null,'rag-values');vals.append(el('span',fmt(a)),el('span','→'),el('strong',fmt(b)));card.append(vals);
  for(const [v,cls] of [[a,'old'],[b,'new']]){const bar=el('div',null,'rag-bar'),fill=el('i',null,cls);fill.style.width=(100*v)+'%';bar.append(fill);card.append(bar)}return card}
 function render(){
- $('metrics').replaceChildren();$('other').replaceChildren();$('cases').replaceChildren();$('detail').replaceChildren();
+ $('fusion').replaceChildren();$('metrics').replaceChildren();$('other').replaceChildren();$('cases').replaceChildren();$('detail').replaceChildren();
  if(!active){$('metrics').append(el('p','请先运行本地评估。'));controls();return}
  const test=active.metrics.test,a=test.legacy,b=test.hybrid;
+ const panel=$('fusion'),f=test.fusion;
+ if(f){
+ const table=el('table',null,'rag-table'),wrap=el('div',null,'rag-table-wrap');
+ const header=el('tr');for(const t of ['策略','首位命中','前五命中','MRR@5','标注页召回','库外返回'])header.append(el('th',t));table.append(header);
+ for(const [k,label] of [['legacy','原方案'],['hybrid','混合'],['fusion','V1.3 融合']]){
+ const row=el('tr'),m=test[k],n=active.metrics.negative[k];if(k==='fusion')row.className='selected';
+ for(const v of [label,Math.round(m.hit1*m.n)+'/'+m.n,m.hit5_count+'/'+m.n,m.mrr5.toFixed(3),pct(m.known_page_recall5),n.any_hit_count+'/'+n.n])row.append(el('td',v));table.append(row)}
+ wrap.append(table);panel.append(wrap,el('p','V1.3 将 BM25、TF-IDF 和 LSA 的排名融合，再按术语覆盖与同页证据重排。库外返回越少越好。可在文献检索或智能问答单独勾选，不改变 Agent 默认策略。'),el('h4','原方案与混合方案 · 默认策略评估'));
+ }else panel.append(el('p','此历史记录未包含 V1.3。运行本地评估可生成三组结果。'));
  $('metrics').append(chartMetric('Hit@5 · 已标注页命中率',a.hit5,b.hit5,pct),chartMetric('MRR@5 · 首个命中排名',a.mrr5,b.mrr5,x=>x.toFixed(3)),chartMetric('已标注页召回率@5',a.known_page_recall5,b.known_page_recall5,pct));
  const dev=active.metrics.dev,neg=active.metrics.negative,one=el('div'),two=el('div');
  one.append(el('strong','开发集：'+dev.legacy.hit5_count+'/8 → '+dev.hybrid.hit5_count+'/8'),el('p','留出测试：'+a.hit5_count+'/12 → '+b.hit5_count+'/12。'+(active.eligible?'达到本次候选切换条件。':'未达到本次候选切换条件。')));
@@ -2541,15 +2798,16 @@ function renderRows(){
  for(const c of list){const tr=el('tr');if(c.id===selected)tr.className='selected';const td=el('td'),btn=el('button',c.id+' · '+c.query,'rag-question');btn.type='button';btn.onclick=()=>{selected=c.id;renderRows()};td.append(btn);tr.append(td);
  const a=c.results.legacy,b=c.results.hybrid,neg=c.split==='negative';
  for(const r of [a,b])tr.append(el('td',rank(r,neg),neg?'rag-grey':r.first_rank?'rag-good':'rag-miss'));
- let delta=neg?'人工检查':b.rr>a.rr?'改善':b.rr<a.rr?'下降':b.rr===0?'均未命中':'持平';
+ const f=c.results.fusion;tr.append(el('td',f?rank(f,neg):'—',!f||neg?'rag-grey':f.first_rank?'rag-good':'rag-miss'));
+ let delta=!f?'—':neg?'人工检查':f.rr>b.rr?'改善':f.rr<b.rr?'下降':f.rr===0?'均未命中':'持平';
  tr.append(el('td',delta,delta==='改善'?'rag-good':delta==='下降'||delta==='均未命中'?'rag-miss':'rag-grey'));$('cases').append(tr)}
  renderDetail(list.find(c=>c.id===selected))
 }
 function column(title,hits,marked){const box=el('div',null,'rag-column');box.append(el('h4',title+' · '+hits.length+' 条'));if(!hits.length)box.append(el('p','无检索片段。'));
  hits.forEach((h,i)=>{const details=el('details',null,'rag-hit'+(h.known_relevant?' matched':'')),su=el('summary',(i+1)+'. '+h.title+' · PDF 第 '+h.page+' 页');
  if(marked)su.append(el('span',h.known_relevant?'命中已标注参考页':'未标注（尚未判断是否相关）','rag-match-label'));
- details.append(su,el('p',h.text||''));box.append(details)});return box}
-function renderDetail(c){$('detail').replaceChildren();if(!c)return;const head=el('div',null,'rag-detail-head');head.append(el('h4',c.query),el('p',c.reason),el('p',c.gold.length?'参考页：'+c.gold.map(g=>g.title+' p.'+g.page).join('；'):'库外对照：未建立相关页标签。'));const cols=el('div',null,'rag-columns');cols.append(column('原方案',c.results.legacy.hits,c.gold.length>0),column('混合方案',c.results.hybrid.hits,c.gold.length>0));$('detail').append(head,cols)}
+ details.append(su);if(h.ranks&&Object.keys(h.ranks).length)details.append(el('p','召回排名 '+Object.entries(h.ranks).map(([k,v])=>k.toUpperCase()+' #'+v).join(' / ')+' · 重排分 '+h.rank_score+'（非概率）'));details.append(el('p',h.text||''));box.append(details)});return box}
+function renderDetail(c){$('detail').replaceChildren();if(!c)return;const head=el('div',null,'rag-detail-head');head.append(el('h4',c.query),el('p',c.reason),el('p',c.gold.length?'参考页：'+c.gold.map(g=>g.title+' p.'+g.page).join('；'):'库外对照：未建立相关页标签。'));const cols=el('div',null,'rag-columns');cols.append(column('原方案',c.results.legacy.hits,c.gold.length>0),column('混合方案',c.results.hybrid.hits,c.gold.length>0));if(c.results.fusion)cols.append(column('V1.3 融合',c.results.fusion.hits,c.gold.length>0));$('detail').append(head,cols)}
 async function history(prefer){const j=await api('history');$('history').replaceChildren();if(!j.runs.length){$('history').append(new Option('暂无评估记录',''));active=null;render();return}for(const r of j.runs)$('history').append(new Option(r.created.replace('T',' ').slice(0,19)+' · '+r.metrics.test.hybrid.hit5_count+'/12',r.id));$('history').value=j.runs.some(x=>x.id===prefer)?prefer:j.runs[0].id;active=await api('run/'+$('history').value);render()}
 async function refresh(){if(busy)return;busy=true;controls();try{renderStatus(await api('status'));await history(active?.id);ready=true}catch(e){msg('载入失败：'+e.message)}finally{busy=false;controls()}}
 $('run').onclick=async()=>{if(busy)return;busy=true;controls();msg('正在比较 23 道问题的检索结果…');try{const x=await api('run',new FormData());await history(x.id);renderStatus(await api('status'));msg('评估已完成并保存。'+(x.eligible?'候选方案可启用。':'候选方案未通过切换条件。'))}catch(e){msg('评估失败：'+e.message)}finally{busy=false;controls()}};
@@ -2558,7 +2816,7 @@ $('apply').onclick=()=>switchMethod('hybrid');$('rollback').onclick=()=>switchMe
 $('history').onchange=async()=>{try{active=await api('run/'+$('history').value);render()}catch(e){msg(e.message)}};
 $('split').onchange=()=>{selected=null;renderRows()};
 $('export').onclick=()=>{if(!active)return;const u=URL.createObjectURL(new Blob([JSON.stringify(active,null,2)],{type:'application/json'})),a=el('a');a.href=u;a.download='FaultLab-RAG-'+active.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),10000)};
-$('compare-form').onsubmit=async e=>{e.preventDefault();const q=$('query').value.trim();if(!q)return;$('compare').replaceChildren(el('p','本地检索中…'));try{const x=await api('compare?'+new URLSearchParams({q,kind:$('kind').value}));$('compare').replaceChildren(column('原方案',x.legacy,false),column('混合方案',x.hybrid,false))}catch(err){$('compare').replaceChildren(el('p','检索失败：'+err.message))}};
+$('compare-form').onsubmit=async e=>{e.preventDefault();const q=$('query').value.trim();if(!q)return;$('compare').replaceChildren(el('p','本地检索中…'));try{const x=await api('compare?'+new URLSearchParams({q,kind:$('kind').value}));$('compare').replaceChildren(column('原方案',x.legacy,false),column('混合方案',x.hybrid,false),column('V1.3 融合',x.fusion,false))}catch(err){$('compare').replaceChildren(el('p','检索失败：'+err.message))}};
 window.addEventListener('faultlab:open-rag',async e=>{if(busy)return;busy=true;controls();try{renderStatus(await api('status'));await history(e.detail);ready=true}catch(err){msg(err.message)}finally{busy=false;controls()}});
 window.addEventListener('hashchange',()=>{if(location.hash==='#rageval')refresh()});if(location.hash==='#rageval')refresh();else controls();
 })();
@@ -2996,6 +3254,226 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#maintenance')show
 summary();controls();if(location.hash==='#maintenance')show();
 })();
 
+;(()=>{
+const $a=id=>document.getElementById('ad-'+id),labels={signal:'信号分析',model:'模型诊断',refs:'文献检索',signal_check:'异段信号复查',refs_retry:'改写检索词'},
+states={ready:'等待下一动作',running:'正在执行',complete:'证据采集完成',needs_review:'需要人工复核',interrupted:'执行中断'}, stepState={done:'已取得证据',error:'失败',running:'执行中',interrupted:'中断'};
+let catalog=[],models=[],current=null,busy=false,pause=false,ready=false,remoteReady=false,modelSeq=0,loading=false;
+function e(tag,t,cls){const n=document.createElement(tag);if(t!=null)n.textContent=String(t);if(cls)n.className=cls;return n}
+function say(t,err=false){$a('message').textContent=t;$a('message').classList.toggle('ad-error',err)}
+async function api(path,fields){let init={headers:{'X-Local':'1'}};if(fields){const fd=new FormData();for(const [k,v] of Object.entries(fields))fd.append(k,String(v));init.method='POST';init.body=fd}const r=await fetch(path,init);const j=await r.json();if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:'HTTP '+r.status);return j}
+const src=()=>catalog.find(x=>x.id===$a('source').value);
+let thread=null, shownId='', sending=false;
+const chat=$a('dialog'), input=$a('follow'), messages=$a('turns'), status=$a('notice');
+function chatControls(){
+ const locked=sending||busy||!thread||thread.run_id!==current?.id;
+ for(const b of chat.querySelectorAll('button,textarea,input'))b.disabled=locked;
+ $a('send').disabled=locked||!input.value.trim();
+ $a('notes').disabled=locked||!thread?.turns.length;
+ $a('online').disabled=locked||!remoteReady||!current?.adaptive.allowed.includes('refs');
+}
+function drawChat(){
+ messages.replaceChildren();
+ if(!thread.turns.length)messages.append(e('p','可以先问“模型预测了什么？”，再问“为什么？”。','ad-muted'));
+ thread.turns.forEach((t,i)=>{
+  const row=e('article',null,'ad-turn');
+  row.append(e('div',t.question,'ad-user'),e('small','第 '+(i+1)+' 轮 · '+t.mode+' · '+t.time.slice(0,16).replace('T',' ')),e('div',t.answer,'ad-reply'));
+  t.refs.forEach((h,j)=>{const d=e('details');d.append(e('summary','['+(j+1)+'] '+h.title+' · 第 '+h.page+' 页'),e('p',h.text));row.append(d)});
+  messages.append(row);
+ });
+ messages.scrollTop=messages.scrollHeight;
+ status.textContent='已保存 '+thread.turns.length+' 轮 · 仅关联当前任务';
+ chatControls();
+}
+async function openChat(){
+ const id=current.id;
+ chat.hidden=!['complete','needs_review'].includes(current.adaptive.status);
+ if(chat.hidden){shownId='';thread=null;return}
+ if(shownId===id)return;
+ shownId=id;thread=null;input.value='';$a('online').checked=false;
+ messages.replaceChildren();chatControls();
+ $a('binding').textContent=current.source.id+' · '+current.channel.label+' · '+id.slice(0,8)+' ｜ '+current.question;
+ status.textContent='读取本地对话…';
+ try{const data=await api('/adaptive/dialog/'+id);if(shownId===id){thread=data;drawChat()}}
+ catch(err){if(shownId===id){status.textContent=err.message;shownId=''}}
+}
+for(const b of chat.querySelectorAll('[data-question]'))b.onclick=()=>{input.value=b.dataset.question;input.focus();chatControls()};
+input.oninput=chatControls;
+input.onkeydown=ev=>{if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)&&!ev.isComposing){ev.preventDefault();$a('send').click()}};
+$a('send').onclick=async()=>{
+ if(sending||!thread||!input.value.trim()||current.id!==thread.run_id)return;
+ const id=thread.run_id, online=$a('online').checked;
+ sending=true;busy=true;controls();chatControls();status.textContent=online?'正在检索并请求 DeepSeek…':'正在核对任务证据…';
+ try{
+  thread=await api('/adaptive/dialog',{run_id:id,revision:thread.turns.length,question:input.value.trim(),consent:online?'1':''});
+  input.value='';drawChat();
+ }catch(err){status.textContent=err.message;shownId=''}
+ finally{sending=false;busy=false;$a('online').checked=false;controls();chatControls();input.focus()}
+};
+$a('notes').onclick=()=>{
+ const lines=['FaultLab 科研对话',current.id,$a('binding').textContent];
+ for(const [i,t] of thread.turns.entries())lines.push('','第 '+(i+1)+' 轮 · '+t.time+' · '+t.mode,t.question,t.answer,...t.refs.map((h,j)=>'['+(j+1)+'] '+h.title+' p.'+h.page+' '+h.text));
+ const a=e('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='FaultLab-'+thread.run_id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+let memories=[],memoryRequest=0,memoryError='',evalRequest=0,evalSnapshot=null;
+const memorySelect=$a('memory');
+function selectedHint(){return memories.find(m=>m.id===memorySelect.value)}
+function memoryFields(){
+ const m=selectedHint();
+ return m&&$a('mode').value==='local'?{memory_id:m.id,memory_digest:m.digest}:{};
+}
+function memoryControls(){
+ const local=$a('mode').value==='local',m=selectedHint();
+ memorySelect.disabled=busy||!local||!memories.length;
+ $a('memory-note').textContent=!local?'历史步骤仅在本地模式下使用。':memoryError||
+ (m?'复用顺序 · '+m.order.map(k=>labels[k]).join(' → ')+(m.check_segment?'。历史任务做过异段复查。':'。')+'所有证据重新计算。':
+ memories.length?'找到 '+memories.length+' 条同记录、通道和范围的经验。默认独立执行。':'暂无匹配经验。运行一次后可在这里选择历史步骤。');
+}
+memorySelect.onchange=memoryControls;
+async function refreshMemory(){
+ const seq=++memoryRequest;
+ memories=[];memoryError='正在查找历史步骤…';
+ memorySelect.replaceChildren(new Option('独立执行',''));memoryControls();
+ const q=new URLSearchParams({source:$a('source').value,channel:$a('channel').value,goal:$a('goal').value});
+ try{
+  const result=await api('/adaptive/experience?'+q);
+  if(seq!==memoryRequest)return;
+  memories=result.items;memoryError='';
+  for(const m of memories)memorySelect.add(new Option(m.created.slice(0,16).replace('T',' ')+' · '+states[m.status]+' · '+m.id.slice(0,8),m.id));
+ }catch(err){if(seq===memoryRequest)memoryError='经验读取失败，可独立执行。请检查是否已重启 V2.0 服务。'}
+ if(seq===memoryRequest)memoryControls();
+}
+const evaluation=$a('eval');
+const rate=(n,total)=>total?(100*n/total).toFixed(1)+'%':'—';
+async function refreshEvaluation(){
+ if(!evaluation.open)return;
+ const seq=++evalRequest,kind=$a('eval-kind').value,mode=$a('eval-mode').value;
+ const cards=$a('eval-cards'),note=$a('eval-note'),rows=$a('eval-rows');
+ evalSnapshot=null;renderBenchmark(null);cards.replaceChildren();rows.replaceChildren();note.textContent='正在校验任务摘要…';$a('eval-export').disabled=true;
+ try{
+  const j=await api('/adaptive/evaluation?'+new URLSearchParams({kind,mode}));
+  if(seq!==evalRequest)return;
+  evalSnapshot={kind,mode,generated:new Date().toISOString(),...j};
+  for(const [label,value,detail] of [
+   ['证据覆盖率',rate(j.covered,j.terminal),j.covered+' / '+j.terminal+' 个终态任务'],
+   ['工具摘要校验通过率',rate(j.verified,j.actions),j.verified+' / '+j.actions+' 次动作'],
+   ['待人工复核',j.counts.needs_review||0,'中断 '+(j.counts.interrupted||0)+' 个'],
+   ['复用经验',j.reused,'远程请求尝试 '+j.requests+' 次']]){
+    const card=e('div');card.append(e('small',label),e('strong',value),e('small',detail));cards.append(card);
+  }
+  note.textContent='最近 '+j.limit+' 份工作流档案内匹配 '+j.rows.length+' 个自主任务。统计已完成、待复核和中断任务。覆盖要求各项工具均有校验通过的非空结果，空检索只算调用成功。此处不评价诊断准确率。摘要异常 '+j.invalid+' 个，无法读取 '+j.skipped+' 份。';
+  renderBenchmark(j.benchmark);
+  $a('eval-export').disabled=!j.benchmark&&!j.rows.length;
+  if(!j.rows.length){rows.append(e('p','暂无匹配记录。','ad-muted'));return}
+  $a('eval-export').disabled=false;
+  for(const item of j.rows){
+   const line=e('div',null,'ad-eval-line');
+   line.append(e('b',item.source+' · '+item.id.slice(0,8)),e('span',item.created.slice(0,16).replace('T',' ')),e('span',item.invalid?'摘要异常':states[item.status]+(item.missing.length?' · 缺'+item.missing.map(k=>labels[k]).join('、'):'')),e('span',item.verified+' / '+item.actions+' 动作通过'));
+   rows.append(line);
+  }
+ }catch(err){if(seq===evalRequest)note.textContent='无法读取评测，请检查 V2.0 服务。'+err.message}
+}
+function renderBenchmark(result){
+ const box=$a('check-rows'),note=$a('check-summary');
+ box.replaceChildren();
+ if(!result){note.textContent='当前没有可用验收记录。';return}
+ const goals={signal:'信号分析',literature:'文献检索',diagnosis:'综合诊断'};
+ note.textContent=result.created.slice(0,19).replace('T',' ')+' · '+result.passed+' / '+result.total+' 通过 · 耗时中位数 '+result.median_ms+' ms。'+result.note;
+ for(const x of result.rows){
+  const line=e('div',null,'ad-eval-line');
+  line.append(e('b',x.source),e('span',goals[x.goal]||x.goal),e('span',x.passed?'通过':'未通过'),e('span',x.ms+' ms'));
+  box.append(line);
+ }
+}
+evaluation.ontoggle=refreshEvaluation;
+$a('eval-refresh').onclick=refreshEvaluation;
+$a('eval-kind').onchange=$a('eval-mode').onchange=refreshEvaluation;
+$a('eval-export').onclick=()=>{
+ if(!evalSnapshot)return;
+ const a=e('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(evalSnapshot,null,2)],{type:'application/json'}));
+ a.download='FaultLab-Agent-evaluation.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+let preview=false;
+function networkStatus(message,warn){
+ const n=$a('network');n.textContent=(preview?'预览服务 · ':'本机服务 · ')+message+(preview&&warn?' 请在 Windows 项目目录双击 Start.cmd，再刷新本页。':'');
+ n.classList.toggle('ad-error',warn);
+}
+$a('probe').onclick=async()=>{
+ const button=$a('probe');button.disabled=true;
+ networkStatus('正在验证模型列表…',false);
+ try{
+  const result=await api('/connection',{});
+  networkStatus(result.message,!result.ok);
+ }catch{networkStatus('本机接口未响应，请重新打开工作台。',true)}
+ finally{button.disabled=false}
+};
+function outcome(a){
+ const box=$a('outcome');box.hidden=!a.remote_enabled;box.replaceChildren();
+ if(box.hidden)return;
+ const n=a.decisions.filter(d=>['deepseek','deepseek-tools'].includes(d.source)).length;
+ const fail=a.decisions.find(d=>d.remote_note);
+ const stopped=!!a.remote_stop;
+ box.dataset.state=fail||stopped?'needs_review':'complete';
+ const label=fail?(n?'部分决策成功，后续转本地':'DeepSeek 决策失败，已转本地'):stopped?'已选择本地继续':n?'DeepSeek 已参与决策':a.status==='running'?'决策中':'尚无远程决策';
+ box.append(e('h4',label),e('p','请求尝试 '+a.remote_attempts+' 次 · 有效决策 '+n+' 次 · 本地工具完成 '+[...current.steps,...a.extras].filter(s=>s.state==='done').length+' 次'));
+ if(fail)box.append(e('p',fail.remote_note.includes('URLError')?'历史记录显示网络连接异常。请使用「检查 DeepSeek 连接」验证当前服务。':fail.remote_note));
+}
+
+function controls(){chatControls();const goal=$a('goal').value,s=src(),lock=busy;
+ const mode=$a('mode');mode.disabled=lock||!remoteReady||goal!=='diagnosis';
+ if(!remoteReady||goal!=='diagnosis'){mode.value='local';$a('consent').checked=false}
+ const online=mode.value!=='local';
+ $a('start').disabled=lock||!ready||loading||!s||!$a('channel').value||!$a('question').value.trim()||(online&&!$a('consent').checked);
+ for(const k of ['question','goal','source','channel','bearing','diesel'])$a(k).disabled=lock;
+ $a('model').disabled=lock||loading||goal!=='diagnosis';$a('vmd').disabled=lock||s?.kind!=='bearing'||goal==='literature';if(s?.kind!=='bearing'||goal==='literature')$a('vmd').checked=false;
+ $a('consent').disabled=lock;$a('consent-box').hidden=!online;
+ memoryControls();
+ const a=current?.adaptive, canCall=a?.remote_enabled&&!a.remote_stop&&a.remote_attempts<(a.remote_limit||1)&&a.status==='ready';
+ $a('local-resume').hidden=!canCall||busy;
+ $a('resume').textContent=canCall?'继续执行（可能调用 API）':'继续执行';
+ $a('pause').disabled=!busy||pause;$a('resume').disabled=busy||current?.adaptive.status!=='ready';
+ $a('recover').hidden=!a?.forecast?.recoverable;$a('recover').disabled=busy;
+ $a('report').disabled=busy||!current?.steps.some(s=>s.state==='done');$a('export').disabled=busy||!current;
+ for(const k of ['history','load','refresh'])$a(k).disabled=busy;
+}
+async function refreshModels(){const i=++modelSeq,s=src();loading=true;models=[];$a('model').replaceChildren(new Option('原有基线 · 排除所选记录组',''));controls();try{if(s){const j=await api('/workflow/models?source='+encodeURIComponent(s.id));if(i!==modelSeq)return;models=j.models;$a('model').replaceChildren(new Option('原有基线 · 排除所选记录组',''),...models.map(m=>new Option(m.name+' · '+m.group,m.id)));$a('model').value=''}}catch(err){if(i===modelSeq)say('兼容模型读取失败，可使用原有基线。'+err.message,true)}finally{if(i===modelSeq){loading=false;controls()}}}
+async function pick(id,preferred=''){const s=catalog.find(x=>x.id===id);if(!s)return;$a('source').value=s.id;$a('channel').replaceChildren(...s.channels.map(c=>new Option(c.label+' / '+c.unit,c.id)));if(preferred&&s.channels.some(c=>c.id===preferred))$a('channel').value=preferred;await Promise.all([refreshModels(),refreshMemory()])}
+async function history(){try{const j=await api('/adaptive/history');$a('history').replaceChildren(new Option(j.runs.length?'请选择历史任务':'暂无自主任务',''),...j.runs.map(r=>new Option(r.created.slice(5,16).replace('T',' ')+' · '+r.source.id+' · '+(states[r.status]||r.status)+' · '+r.question.slice(0,30),r.id)));if(current&&j.runs.some(x=>x.id===current.id))$a('history').value=current.id}catch(err){say('历史记录读取失败：'+err.message,true)}}
+async function init(){if(ready||loading)return;loading=true;try{const [cat,cap]=await Promise.all([api('/signal/catalog'),api('/adaptive/capabilities')]);if(cap.version!=='2.0')throw Error('当前后台仍为旧版，请等待任务完成后双击 Restart.cmd，再刷新此页面。');catalog=cat.sources;remoteReady=cap.deepseek_ready;
+ preview=cap.preview===true;
+ networkStatus(preview?'当前预览环境可能无法访问外网。':remoteReady?'已读取密钥，尚未验证。检查只读取模型列表。':'请先检查密钥配置。',preview||!remoteReady);for(const op of $a('mode').options)if(op.value!=='local')op.disabled=!remoteReady;
+ $a('source').replaceChildren(...catalog.map(x=>new Option(x.label,x.id)));$a('question').value='分析轴承振动信号及模型结果，核对文献证据，说明诊断依据与局限。';
+ if(!catalog.length)throw Error('请先准备公开数据集');ready=true;await pick(catalog.find(x=>x.id==='cwru-106')?.id||catalog[0].id);await history();say('已就绪。默认采用本地规则闭环，无 API 请求。');$a('config-note').textContent=remoteReady?'综合诊断可授权 DeepSeek 选择工具。仅有一个选项时自动本地执行，接口失败后停止远程请求。':'DeepSeek 暂不可用；本地证据驱动执行不受影响。';
+ }catch(err){say('自主 Agent 加载失败：'+err.message,true)}finally{loading=false;controls()}}
+function observation(o){if(!o)return [];const arr=[];if(o.signal_ok)arr.push('信号：'+o.signal_count+' / '+o.signal_total+' 点 · '+(o.timed?'非等间隔趋势':'等间隔频域')+(o.signal_rms!=null?' · RMS '+Number(o.signal_rms).toPrecision(5):''));if(o.model_ok){if(o.model_votes?.length)arr.push('模型窗口多数：'+o.model_votes.map(v=>v.label+' '+(v.share*100).toFixed(1)+'%（'+v.count+'窗）').join(' / ')+'；非置信度');if(o.anomaly_share!=null)arr.push('异常预测比例 '+(o.anomaly_share*100).toFixed(1)+'%（非准确率）');if(o.model_mixed)arr.push('存在混合状态或多数不一致，需要复核')}if(o.refs_ok)arr.push('文献：'+o.ref_count+' 个去重页码 · '+o.ref_documents+' 篇');if(o.segment_check_ok)arr.push('异段复查：起点 '+o.check_start+'，'+o.check_count+' 点'+(o.rms_ratio!=null?' · RMS 比值 '+o.rms_ratio:''));if(o.vmd_converged===false)arr.push('VMD 未收敛');return arr}
+function render(){if(!current){controls();return}openChat();const a=current.adaptive;outcome(a); $a('run-title').textContent=states[a.status]||a.status;$a('run-id').textContent=current.source.id+' · '+current.id.slice(0,8);$a('count').textContent=a.decisions.length+' / '+a.max_actions;$a('bar').style.width=(a.decisions.length/a.max_actions*100)+'%';$a('agent-state').textContent=a.remote_enabled?((a.tool_mode?'多轮工具调用':'单次建议')+' · API '+a.remote_attempts+'/'+(a.remote_limit||1)+(a.remote_stop?' · 转本地':'')):'本地自主策略';
+ const f=$a('forecast');f.replaceChildren();f.hidden=!a.forecast?.options?.length&&!a.recovery&&!a.memory;
+ if(a.memory){f.append(e('h4','参考任务 '+a.memory.id.slice(0,8)),e('p','历史顺序 · '+a.memory.order.map(k=>labels[k]).join(' → ')+'。本次独立计算。'));
+ const rms=a.final?.observations?.signal_rms;if(rms!=null&&a.memory.signal_rms!=null)f.append(e('p','同记录 RMS · 历史 '+Number(a.memory.signal_rms).toPrecision(5)+' / 本次 '+Number(rms).toPrecision(5)));}
+ if(a.recovery)f.append(e('p','已本地恢复 · 保留证据 '+(a.recovery.preserved.join('、')||'无')+' · 中断动作 '+(a.recovery.interrupted.join('、')||'无')));
+ if(a.forecast?.options?.length){f.append(e('h4','下一步候选动作 · 剩余预算 '+a.forecast.remaining+' 次'));for(const item of a.forecast.options)f.append(e('p',(labels[item.action]||item.action)+'：'+item.reason));}
+ const b=$a('timeline');b.replaceChildren();for(const d of a.decisions){const s=[...current.steps,...a.extras].find(x=>x.evidence_id===d.evidence_id),box=e('div',null,'ad-step');box.dataset.state=s?.state||'running';const h=e('div',null,'ad-step-head');h.append(e('b',d.number+' · '+labels[d.action]+'  '+d.evidence_id),e('small',(stepState[s?.state]||s?.state||'等待')+' · '+(s?.seconds!=null?s.seconds.toFixed(2)+' s':'')+' · '+(d.source==='deepseek-tools'?'DeepSeek 工具调用':d.source==='deepseek'?'DeepSeek 决策':'本地策略')));box.append(h,e('p',d.reason));
+ if(d.candidates?.length)box.append(e('small','可选工具 · '+d.candidates.map(k=>labels[k]||k).join(' / ')+(d.request_number?' ｜ API 第 '+d.request_number+' 次':'')));
+ if(d.call_id)box.append(e('p','调用编号 '+d.call_id,'ad-muted'));
+ if(d.remote_note)box.append(e('small',d.remote_note));if(s?.error)box.append(e('p',s.error,'ad-error'));
+ const observed=observation(d.review);if(observed.length){const det=e('details');det.open=d.number===a.decisions.length;det.append(e('summary','实际观察与复核反馈'));for(const line of observed)det.append(e('p',line));box.append(det)}
+ if(s?.state==='done'&&s.output){const o=s.output;if(s.tool==='model')box.append(e('p',o.title));if(s.tool==='refs')box.append(e('small','本次命中 '+(o.hits||[]).length+' 个片段'));box.append(e('small','证据 SHA-256 '+String(s.summary_sha256||'').slice(0,16)+'…'))}b.append(box)}
+ if(!a.decisions.length)b.append(e('div','任务已创建，等待首次实际工具调用。','ad-empty'));
+ const final=$a('final');final.hidden=!a.final;final.replaceChildren();if(a.final){final.dataset.state=a.final.status;final.append(e('h4',a.final.message));if(a.final.issues?.length){const ul=e('ul');for(const x of a.final.issues)ul.append(e('li',x));final.append(ul)}for(const l of a.final.limitations||[])final.append(e('p',l,'ad-muted'))}controls()}
+async function loop(localOnly=false){if(busy||!current||current.adaptive.status!=='ready')return;busy=true;pause=false;controls();try{for(let i=0;i<6&&current.adaptive.status==='ready'&&!pause;i++){say('智能体正在根据证据选择并执行下一项工具…');current=await api('/adaptive/advance',{run_id:current.id,local_only:localOnly,expected_step:current.adaptive.decisions.length});render()}say(pause?'已在安全动作边界暂停，可继续执行。':current.adaptive.remote_stop||(current.adaptive.final?.message||'执行状态已同步。'),!!current.adaptive.remote_stop)}catch(err){say('请求未完成：'+err.message+'。请查看历史记录，避免重复调用。',true);try{current=await api('/adaptive/run/'+current.id);render()}catch{}}finally{busy=false;controls();await history();refreshMemory();refreshEvaluation()}}
+$a('start').onclick=async()=>{if($a('start').disabled)return;busy=true;let created=false;controls();try{current=await api('/adaptive/start',{...memoryFields(),question:$a('question').value.trim(),source:$a('source').value,channel:$a('channel').value,goal:$a('goal').value,model_id:$a('goal').value==='diagnosis'?$a('model').value:'',vmd:$a('vmd').checked,remote_enabled:$a('mode').value!=='local',tool_mode:$a('mode').value==='tools',consent:$a('consent').checked?($a('mode').value==='tools'?'tools-v1':'1'):''});created=true;$a('consent').checked=false;$a('mode').value='local';render();say('已建立独立实验记录。')}catch(err){say('创建失败：'+err.message,true)}finally{busy=false;controls()}if(created&&current?.adaptive.status==='ready')await loop()};
+$a('recover').onclick=async()=>{if(busy||!current)return;busy=true;controls();let ok=false;try{current=await api('/adaptive/recover',{run_id:current.id});render();say('证据校验通过，恢复为仅本地执行。');ok=true}catch(err){say('无法恢复：'+err.message,true)}finally{busy=false;controls()}if(ok)await loop(true)};
+$a('resume').onclick=()=>loop();$a('local-resume').onclick=()=>loop(true);$a('pause').onclick=()=>{pause=true;controls();say('等待本步结束后暂停。')};$a('refresh').onclick=()=>{history();refreshMemory();refreshEvaluation()};
+$a('load').onclick=async()=>{if(!$a('history').value)return;busy=true;controls();try{shownId='';current=await api('/adaptive/run/'+encodeURIComponent($a('history').value));render();say('已读取归档。')}catch(err){say(err.message,true)}finally{busy=false;controls()}};
+$a('report').onclick=()=>{if(current)window.dispatchEvent(new CustomEvent('faultlab:report',{detail:current.id}))};
+$a('export').onclick=()=>{if(!current)return;const url=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='FaultLab-adaptive-'+current.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$a('bearing').onclick=async()=>{$a('goal').value='diagnosis';$a('question').value='分析轴承振动信号及模型结果，核对文献证据，说明诊断依据与局限。';await pick(catalog.find(x=>x.id==='cwru-106')?.id||catalog.find(x=>x.kind==='bearing')?.id)};
+$a('diesel').onclick=async()=>{$a('goal').value='diagnosis';$a('question').value='对柴油机台架记录进行异常识别，检查传感器趋势、异常时段及文献证据，说明误报和局限。';const s=catalog.find(x=>x.id==='marine-4')||catalog.find(x=>x.kind==='diesel');if(s)await pick(s.id,s.channels.find(c=>c.label.includes('Compressor Filter Loss'))?.id)};
+$a('source').onchange=()=>pick($a('source').value);
+$a('mode').onchange=()=>{$a('memory').value='';$a('consent').checked=false;controls()};
+for(const k of ['goal','question','consent','channel','model','vmd'])$a(k).addEventListener(k==='question'?'input':'change',controls);
+for(const key of ['goal','channel'])$a(key).addEventListener('change',refreshMemory);
+window.addEventListener('hashchange',()=>{if(location.hash==='#workbench')init()});if(location.hash==='#workbench'||!location.hash)init();
+})();
 /* Navigation is independent of all existing module state and requests. */
 const flSidebar=$('appSidebar'),flNav=$('flNav'),flToggle=$('flNavToggle'),flBackdrop=$('flNavBackdrop'),flMedia=matchMedia('(max-width:820px)');
 let flOpen=false;

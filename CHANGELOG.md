@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0 — research agent release
+
+- Multi-round tool selection, optional DeepSeek decision-making, and deterministic local fallback.
+- Conversation streaming, scoped experience reuse and evidence verification/export.
+- Batch CPU model comparisons, signal processing optimizations and RAG reranking.
+- SQLite account protection, personal document spaces, isolated Docker initialization.
+- V2.0 local acceptance checks and reproducible public-sample manifest; no private data.
+- Public cloud deployment remains unverified.
+
 ## 1.0.0 — portable source release
 
 - Original V1.0 research workflows for bearings and diesel engines.

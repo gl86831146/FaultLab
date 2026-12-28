@@ -35,4 +35,4 @@ def compare(q:str,kind:str='全部',x_local:str=Header('')):
     local(x_local)
     if not q.strip() or len(q)>500 or kind not in ('轴承','柴油机','全部','通用'):raise HTTPException(400,'请输入有效的查询及文献范围。')
     idx=r.kb.index
-    return {'query':q,'kind':kind,'legacy':r.search(q,kind,'legacy',idx),'hybrid':r.search(q,kind,'hybrid',idx),'active':r.active(idx)}
+    return {'query':q,'kind':kind,'fusion':ev.rerank.search(q,kind,idx),'legacy':r.search(q,kind,'legacy',idx),'hybrid':r.search(q,kind,'hybrid',idx),'active':r.active(idx)}

@@ -9,7 +9,21 @@ import knowledge as kb
 router=APIRouter()
 offline=os.getenv("FAULTLAB_OFFLINE")=="1"
 def remote_error(exc):
-    return {401:"密钥认证失败，请运行 ConfigureKey.cmd",402:"账户余额不足",429:"请求过于频繁，请稍后再试",400:"模型或参数无效",403:"请求被拒绝"}.get(getattr(exc,"code",0),"连接超时或网络不可用，请检查网络与本机服务")
+    import socket,ssl
+    from urllib.error import URLError
+    code=getattr(exc,'code',None)
+    if code:
+        detail={401:'密钥认证失败，请检查本机配置',402:'账户余额不足',429:'请求过于频繁，请稍后再试',400:'模型或请求参数无效',403:'服务拒绝访问，请核对网络及账户权限',407:'网络代理要求身份验证'}.get(code,'远程服务返回错误')
+        return f'HTTP {code} · {detail}'
+    reason=getattr(exc,'reason',exc)
+    if isinstance(reason,ssl.SSLError):return 'TLS 证书或握手失败，请检查系统时间和受信任证书'
+    if isinstance(reason,socket.gaierror):return '域名解析失败，请检查网络与 DNS'
+    if isinstance(reason,TimeoutError):return '请求超时，请检查当前网络或代理'
+    if isinstance(reason,ConnectionRefusedError):return '连接被拒绝，请检查网络和代理服务'
+    if isinstance(reason,ConnectionResetError):return '连接被重置，请检查网络稳定性'
+    if isinstance(exc,URLError):return '网络连接失败，请检查网络或代理'
+    if isinstance(exc,(ValueError,TypeError,KeyError,IndexError)):return '响应格式或工具调用不符合要求'
+    return '请求未完成，请检查本机服务'
 
 @router.post('/connection')
 def connection(x_local:str=Header('')):
@@ -21,7 +35,7 @@ def connection(x_local:str=Header('')):
         req=http.Request("https://api.deepseek.com/models",headers={"Authorization":"Bearer "+key()})
         with http.urlopen(req,timeout=10) as r:
             available=any(x["id"]=="deepseek-flash" for x in json.load(r)["data"])
-        return {"message":"身份验证通过 · deepseek-flash 可用" if available else "认证成功，但未找到 deepseek-flash"}
+        return {"ok":available,"message":"身份验证通过 · deepseek-flash 可用" if available else "认证成功，但未找到 deepseek-flash"}
     except Exception as exc:return {"message":remote_error(exc)}
 
 @router.get('/relations')
@@ -60,18 +74,20 @@ def document(file:UploadFile,kind:str=Form('通用'),x_local:str=Header('')):
 
 @router.get('/search')
 def search(q:str,kind:str='全部',strategy:str='active'):
-    from rag_lab.retriever import search as rag_search
-    try:hits=rag_search(q[:500],kind,strategy)
-    except ValueError as e:raise HTTPException(400,str(e)) from e
+    from rag_lab import retriever,rerank
+    try:
+        hits=rerank.search(q[:500],kind) if strategy=='fusion' else retriever.search(q[:500],kind,strategy)
+    except ValueError as e:
+        raise HTTPException(400,str(e)) from e
     for h in hits:
         h['text']=re.sub(r'[\x00-\x1f]+',' ',h['text']).strip()
     return hits
 
 @router.post('/ask')
-def ask(q:str=Form(),kind:str=Form('全部'),summary:str=Form(''),x_local:str=Header('')):
+def ask(q:str=Form(),kind:str=Form('全部'),summary:str=Form(''),x_local:str=Header(''),strategy:str='active'):
     if x_local!='1':raise HTTPException(403,'请从本地页面提问')
     from answer_lab import generation as gen
-    hits=search(q,kind)
+    hits=search(q,kind,strategy)
     if not hits:return gen.public(gen.no_evidence(hits))
     if offline:raise HTTPException(503,"当前为离线预览。请双击 Start.cmd 打开正式平台。")
     api_key=key()

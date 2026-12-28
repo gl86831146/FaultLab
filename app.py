@@ -108,6 +108,16 @@ app.include_router(center_router)
 from maintenance_lab.router import router as maintenance_router
 app.include_router(maintenance_router)
 
+from adaptive_lab.router import router as adaptive_router
+app.include_router(adaptive_router)
+from adaptive_lab.dialog import router as dialog_router
+app.include_router(dialog_router)
+from answer_lab.streaming import router as stream_router
+app.include_router(stream_router)
+from account_lab.router import Gate,router as account_router
+app.include_router(account_router)
+app.add_middleware(Gate)
+
 if __name__=="__main__":
     import uvicorn
     import socket

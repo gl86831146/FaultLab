@@ -62,6 +62,9 @@ def generate(q,hits,summary,api_key):
     choice=data['choices'][0];raw=choice['message'].get('content') or ''
     if not isinstance(raw,str):raise ValueError('回答格式异常')
     finish=choice.get('finish_reason')
+    return finalize(raw,hits,finish,data,start)
+
+def finalize(raw,hits,finish,data,start):
     normalized,check=audit(raw,hits,finish)
     warnings={'invalid_refs':'本次回答含有无效引用编号，已暂停展示。请直接核对下列原文。',
               'missing_refs':'本次回答缺少可核验的引用，已暂停展示。请直接核对下列原文。',

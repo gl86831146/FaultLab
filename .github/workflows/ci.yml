@@ -15,3 +15,4 @@ jobs:
       - run: python assemble.py
       - run: python scripts/smoke.py
       - run: python -m signal_lab.test_core
+      - run: python -m account_lab.test_accounts

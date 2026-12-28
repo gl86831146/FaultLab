@@ -115,6 +115,7 @@ class Hybrid:
         norm=k1*(1-b+b*lengths/avg)
         rows=np.repeat(np.arange(n),np.diff(counts.indptr))
         self.bm.data=(self.bm.data*(k1+1)/(self.bm.data+norm[rows])*self.idf[self.bm.indices]).astype(np.float32)
+        if n==1:self.bm.data *= 1.5 / math.log(4/3)
         self.concepts=np.asarray([[bool(p.search(t)) for p in PATTERNS] for t in texts],dtype=np.float32)
         dfc=self.concepts.sum(0)
         self.concept_weight=np.clip(np.log((n+1)/(dfc+1))+.5,.5,3)
@@ -122,8 +123,8 @@ class Hybrid:
         self.penalty=np.array([reference_penalty(t) for t in texts])
         self.kinds=np.array([idx.files[d]['kind'] for d,p,t in idx.rows])
     def search(self,q,kind='全部',top_k=5):
+        if not self.idx.vocab:return []
         q=normalized(q[:500]);idx=self.idx
-        if not idx.vocab:return []
         matched=[i for i,p in enumerate(PATTERNS) if p.search(q)]
         # Keep original words strong; each concept contributes bounded expansion.
         counter=Counter(kb.tokens(q));weights={t:min(2,1+math.log(n)) for t,n in counter.items()}

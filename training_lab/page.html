@@ -36,6 +36,14 @@
   </article>
  </div>
  <article class="tr-card tr-history">
+   <div class="tr-header"><div><h3>批量对比实验</h3><p class="tr-help">每组依次训练随机森林和线性 SVM，使用相同的留出记录和随机种子。每次训练单独保存。</p></div></div>
+   <div class="tr-actions">
+    <label>范围 <select id="tr-scope"><option value="current">当前测试组 · 2 次</option><option value="both">轴承与柴油机 · 4 次</option></select></label>
+    <button id="tr-batch" class="tr-primary" disabled>开始对比</button><button id="tr-stop" disabled>本次训练后停止</button><button id="tr-download" disabled>导出对比 JSON</button>
+   </div>
+   <p id="tr-plan" class="tr-help"></p><p id="tr-progress" class="tr-help" role="status"></p><div class="tr-scroll" id="tr-comparisons"></div>
+ </article>
+ <article class="tr-card tr-history">
   <div class="tr-header"><div><h3>模型训练档案</h3><p class="tr-help">所有训练候选单独保存；不替换原有自动诊断模型。</p></div><button id="tr-refresh">刷新档案</button></div>
   <div id="tr-history" class="tr-history-list"></div>
  </article>

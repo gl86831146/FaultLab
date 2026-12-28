@@ -1,0 +1,288 @@
+{
+  "version": "2.0",
+  "created": "2026-12-28T23:11:40+08:00",
+  "rows": [
+    {
+      "source": "cwru-106",
+      "channel": "DE",
+      "goal": "signal",
+      "expected": [
+        "signal"
+      ],
+      "passed": true,
+      "checks": {
+        "scope": true,
+        "budget": true,
+        "integrity": true,
+        "terminal": true,
+        "signal": true
+      },
+      "status": "complete",
+      "actions": [
+        "signal"
+      ],
+      "ms": 111.1
+    },
+    {
+      "source": "cwru-106",
+      "channel": "DE",
+      "goal": "literature",
+      "expected": [
+        "refs"
+      ],
+      "passed": true,
+      "checks": {
+        "scope": true,
+        "budget": true,
+        "integrity": true,
+        "terminal": true,
+        "retrieval": true
+      },
+      "status": "complete",
+      "actions": [
+        "refs"
+      ],
+      "ms": 113.3
+    },
+    {
+      "source": "cwru-106",
+      "channel": "DE",
+      "goal": "diagnosis",
+      "expected": [
+        "model",
+        "refs",
+        "signal"
+      ],
+      "passed": true,
+      "checks": {
+        "scope": true,
+        "budget": true,
+        "integrity": true,
+        "terminal": true,
+        "retrieval": true,
+        "signal": true,
+        "model": true
+      },
+      "status": "complete",
+      "actions": [
+        "model",
+        "signal",
+        "refs"
+      ],
+      "ms": 562.9
+    },
+    {
+      "source": "cwru-131",
+      "channel": "DE",
+      "goal": "signal",
+      "expected": [
+        "signal"
+      ],
+      "passed": true,
+      "checks": {
+        "scope": true,
+        "budget": true,
+        "integrity": true,
+        "terminal": true,
+        "signal": true
+      },
+      "status": "complete",
+      "actions": [
+        "signal"
+      ],
+      "ms": 104.2
+    },
+    {
+      "source": "cwru-131",
+      "channel": "DE",
+      "goal": "literature",
+      "expected": [
+        "refs"
+      ],
+      "passed": true,
+      "checks": {
+        "scope": true,
+        "budget": true,
+        "integrity": true,
+        "terminal": true,
+        "retrieval": true
+      },
+      "status": "complete",
+      "actions": [
+        "refs"
+      ],
+      "ms": 72.3
+    },
+    {
+      "source": "cwru-131",
+      "channel": "DE",
+      "goal": "diagnosis",
+      "expected": [
+        "model",
+        "refs",
+        "signal"
+      ],
+      "passed": true,
+      "checks": {
+        "scope": true,
+        "budget": true,
+        "integrity": true,
+        "terminal": true,
+        "retrieval": true,
+        "signal": true,
+        "model": true
+      },
+      "status": "complete",
+      "actions": [
+        "model",
+        "signal",
+        "refs"
+      ],
+      "ms": 161.0
+    },
+    {
+      "source": "marine-4",
+      "channel": "3",
+      "goal": "signal",
+      "expected": [
+        "signal"
+      ],
+      "passed": true,
+      "checks": {
+        "scope": true,
+        "budget": true,
+        "integrity": true,
+        "terminal": true,
+        "signal": true
+      },
+      "status": "complete",
+      "actions": [
+        "signal"
+      ],
+      "ms": 224.8
+    },
+    {
+      "source": "marine-4",
+      "channel": "3",
+      "goal": "literature",
+      "expected": [
+        "refs"
+      ],
+      "passed": true,
+      "checks": {
+        "scope": true,
+        "budget": true,
+        "integrity": true,
+        "terminal": true,
+        "retrieval": true
+      },
+      "status": "complete",
+      "actions": [
+        "refs"
+      ],
+      "ms": 162.9
+    },
+    {
+      "source": "marine-4",
+      "channel": "3",
+      "goal": "diagnosis",
+      "expected": [
+        "model",
+        "refs",
+        "signal"
+      ],
+      "passed": true,
+      "checks": {
+        "scope": true,
+        "budget": true,
+        "integrity": true,
+        "terminal": true,
+        "retrieval": true,
+        "signal": true,
+        "model": true
+      },
+      "status": "needs_review",
+      "actions": [
+        "model",
+        "signal",
+        "refs",
+        "signal_check"
+      ],
+      "ms": 1880.5
+    },
+    {
+      "source": "marine-8",
+      "channel": "3",
+      "goal": "signal",
+      "expected": [
+        "signal"
+      ],
+      "passed": true,
+      "checks": {
+        "scope": true,
+        "budget": true,
+        "integrity": true,
+        "terminal": true,
+        "signal": true
+      },
+      "status": "complete",
+      "actions": [
+        "signal"
+      ],
+      "ms": 163.1
+    },
+    {
+      "source": "marine-8",
+      "channel": "3",
+      "goal": "literature",
+      "expected": [
+        "refs"
+      ],
+      "passed": true,
+      "checks": {
+        "scope": true,
+        "budget": true,
+        "integrity": true,
+        "terminal": true,
+        "retrieval": true
+      },
+      "status": "complete",
+      "actions": [
+        "refs"
+      ],
+      "ms": 150.7
+    },
+    {
+      "source": "marine-8",
+      "channel": "3",
+      "goal": "diagnosis",
+      "expected": [
+        "model",
+        "refs",
+        "signal"
+      ],
+      "passed": true,
+      "checks": {
+        "scope": true,
+        "budget": true,
+        "integrity": true,
+        "terminal": true,
+        "retrieval": true,
+        "signal": true,
+        "model": true
+      },
+      "status": "needs_review",
+      "actions": [
+        "model",
+        "signal",
+        "refs",
+        "signal_check"
+      ],
+      "ms": 1119.7
+    }
+  ],
+  "passed": 12,
+  "total": 12,
+  "median_ms": 161.9,
+  "note": "固定任务范围，本地流程验收。公开信号和真实模型，检索使用四条人工样例。未测试在线大模型或诊断准确率。"
+}

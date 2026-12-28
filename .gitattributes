@@ -1,0 +1,9 @@
+* text=auto
+cwru_lab/benchmark.json -text
+diesel_lab/metrics.json -text
+diesel_lab/source.json -text
+diesel_lab/turbine_initial.json -text
+four/hashes.json -text
+four/results.json -text
+rag_lab/gold_sources.json -text
+research/results.json -text

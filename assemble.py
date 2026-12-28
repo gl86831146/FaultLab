@@ -3,6 +3,8 @@ def read(name):return Path(name).read_text('utf-8-sig')
 p=Path('shell.html')
 if not p.exists():p.write_text(read('index.html'),'utf8')
 s=read('shell.html')
+s=s.replace("new URLSearchParams({q,kind})","new URLSearchParams({q,kind,strategy:$('kb-fusion').checked?'fusion':'active'})",1)
+s=s.replace("p.textContent=h.text;block.append", "p.textContent=h.text;if(h.ranks){tag.textContent+=' · V1.3 召回排名 '+Object.entries(h.ranks).map(([k,v])=>k.toUpperCase()+' #'+v).join(' / ')+' · 重排分 '+h.rank_score+'（非概率）'}block.append")
 def splice(a,b,t):
     global s
     start=s.index(a)
@@ -12,7 +14,7 @@ splice('<header>', '<main>', '''<header id="appSidebar"><b><i data-icon="pulse">
 s=s.replace('</style>',read('conversation.css')+'</style>').replace("$('include').checked=true","$('include').checked=true;$('attached').hidden=false")
 splice('<section id="kb">','</main>',read('conversation.html'))
 splice(" const nav=$('links')",' hits.forEach((h,i)=>{\n let block','')
-s=s.replace('block.append(heading,tag,p);',"""block.append(heading,tag,p,button('带着问题去对话',()=>{newChat();$('prompt').value=$('q').value;$('scope').value=$('filter').value}));""")
+s=s.replace('block.append(heading,tag,p);',"""block.append(heading,tag,p,button('带着问题去对话',()=>{newChat();$('chat-fusion').checked=$('kb-fusion').checked;$('prompt').value=$('q').value;$('scope').value=$('filter').value}));""")
 s=s.replace("['upload','ask','generate']","['upload','ask']").replace("$('generate').disabled=true","$('send').disabled=true").replace("window.offline=v.offline","put('total',v.files.length);window.offline=v.offline")
 splice(" if(!ai)return put('answer'", "$('q').onkeydown", """ put('answer','找到 '+hits.length+' 条原文 · 按相关性排序')
 })}
@@ -80,10 +82,36 @@ from acceptance_lab.integrate import inject as inject_acceptance
 s=inject_acceptance(s)
 from maintenance_lab.integrate import inject as inject_maintenance
 s=inject_maintenance(s)
+from adaptive_lab.integrate import inject as inject_adaptive
+s=inject_adaptive(s)
 from release_lab.integrate import inject as inject_release
 s=inject_release(s)
 from ui_shell.integrate import inject as inject_ui_shell
 s=inject_ui_shell(s)
+bar='<span class="end" id="model"></span></div>'
+assert s.count(bar)==1
+s=s.replace(bar,bar[:-6]+'<a id="account-entry" href="/account">个人空间</a></div>',1)
+s=s.replace('</style>','''#account-entry{color:#08766e;border:1px solid #c9dddc;padding:5px 10px;border-radius:7px;text-decoration:none;white-space:nowrap;font-size:13px;flex-shrink:0}#account-entry:hover{background:#ebf7f5}
+@media(max-width:650px){body>main>.fl-pagebar{flex-wrap:wrap}#account-entry{font-size:12px;padding:4px 6px}.fl-pagebar #model{max-width:42%;overflow-wrap:anywhere}}
+</style>''',1)
+s=s.replace('</body>', '''<script>
+;(()=>{
+ const link=document.getElementById('account-entry');
+ async function check(){
+  try{
+   const res=await fetch('/account/status',{cache:'no-store'});
+   if(res.status===404){link.textContent='个人空间 · 待重启';link.onclick=e=>{e.preventDefault();alert('请关闭原服务窗口，重新双击 Start.cmd，再刷新本页。')};return}
+   if(!res.ok)return;
+   const data=await res.json();
+   if(data.enabled&&!data.user?.owner){location.replace('/account');return}
+   link.onclick=null;link.textContent=data.user?'个人空间 · '+data.user.name:'启用个人空间';
+  }catch{}
+ }
+ window.addEventListener('storage',e=>{if(e.key==='fl-auth-event')location.replace('/account')});
+ window.addEventListener('pageshow',check);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+})();
+</script></body>''',1)
 output=Path('index.html')
 tmp=output.with_suffix('.html.new')
 tmp.write_text(s,'utf8')

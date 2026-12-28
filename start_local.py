@@ -1,4 +1,5 @@
 from pathlib import Path
+from runtime_info import BUILD
 import sys, socket, subprocess, webbrowser, json, http.client, time
 root=Path(__file__).resolve().parent
 url='http://127.0.0.1:8766/#chat'
@@ -18,13 +19,39 @@ def launch():
     print('正在启动 FaultLab，请保持本窗口打开。',flush=True)
     return subprocess.call([sys.executable,str(root/'app.py')],cwd=root)
 
+def check_running(conn, protected):
+    conn.request('GET','/account/status')
+    res=conn.getresponse()
+    state=json.loads(res.read())
+    if res.status!=200 or state.get('enabled') is not protected or state.get('user') is not None:
+        raise ValueError('unexpected account status')
+    if res.getheader('X-FaultLab-Build')!=BUILD:
+        print('FaultLab 服务与当前 V2.0 文件不一致。请先保存工作，待任务完成后双击 Restart.cmd。')
+        return 2
+    print('FaultLab V2.0 已运行，版本一致。', '账号保护已启用。' if protected else '未启用账号保护。',url)
+    if '--check' not in sys.argv:webbrowser.open(url)
+    return 0
+
 def main():
     conn=http.client.HTTPConnection('127.0.0.1',8766,timeout=5)
     try:
         conn.request('GET','/openapi.json')
-        schema=json.loads(conn.getresponse().read())
+        response=conn.getresponse()
+        body=response.read()
+        if response.status==401:
+            # Account middleware protects OpenAPI. Identify the local application
+            # through its public login status and page before reusing the port.
+            conn.request('GET','/account')
+            res=conn.getresponse()
+            page=res.read(1024*1024)
+            if res.status!=200 or b'FaultLab' not in page:
+                raise ValueError('unexpected login page')
+            return check_running(conn,True)
+        schema=json.loads(body)
         if not {'/library','/detect','/ask','/connection'} <= set(schema['paths']):
             raise ValueError('other service')
+        if schema.get('info',{}).get('title')!='FaultLab local preview':
+            return check_running(conn,False)
     except ConnectionRefusedError:
         if '--check' in sys.argv:
             print('本地服务未启动。')
@@ -43,7 +70,4 @@ def main():
         if handover(8766):return launch()
         print('切换未完成，请等正在处理的请求结束后重新双击 Start.cmd。')
         return 1
-    print('FaultLab 已在运行。',url)
-    webbrowser.open(url)
-    return 0
 if __name__=='__main__':sys.exit(main())

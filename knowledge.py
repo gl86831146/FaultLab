@@ -89,6 +89,7 @@ class Index:
                     self.x=sparse.csr_matrix((z['data'],z['indices'],z['indptr']),shape=(len(self.rows),len(self.vocab)))
                     return
         if not self.rows or not any(any(tokens(row[2])) for row in self.rows):
+            self.rows=[]
             self.vocab={};self.idf=np.empty(0,dtype=np.float32)
             self.x=sparse.csr_matrix((len(self.rows),0),dtype=np.float32)
             self.basis=np.empty((1,0),dtype=np.float32);self.dense=np.zeros((len(self.rows),1),dtype=np.float32)

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人空间 · FaultLab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f8;color:#163540;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:#102d36;color:white}nav,main{width:min(1050px,94%);margin:auto}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{min-height:70px;padding:10px 0}nav b{font-size:22px;letter-spacing:-.6px}nav b span{color:#63dbc1}nav a{color:white}.push{margin-left:auto}
+main{padding:30px 0 70px}section,article,details{background:white;border:1px solid #dbe6e8;border-radius:14px;padding:22px;min-width:0}
+#gate{max-width:460px;margin:5vh auto;padding:32px}h1,h2,p{margin:0 0 12px}h1{font-size:25px}h2{font-size:18px}p,small{font-size:13px;color:#53707a}
+label{display:block;font-size:14px;margin:10px 0}input:not([type=checkbox]),textarea{display:block;width:100%;margin-top:5px;border:1px solid #bfd1d6;border-radius:8px;padding:11px;font:inherit;background:#fbfdfe;color:inherit}
+textarea{resize:vertical}button{font:inherit;font-weight:600;border:1px solid #087b72;border-radius:8px;padding:8px 16px;background:#087b72;color:white;cursor:pointer}button:hover{filter:brightness(.94)}button:disabled{opacity:.5;cursor:wait}.alt{background:white;color:#096f69;border-color:#bdd7d6}
+.grid{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,1.8fr);gap:16px;margin:16px 0}summary{cursor:pointer;font-weight:600}details{border-radius:9px;padding:12px;margin:10px 0;font-size:14px}#papers div{padding:10px 0;border-bottom:1px solid #e7efef}#answer,details p{white-space:pre-wrap;margin:10px 0}#info:not(:empty){background:#e5f3ef;padding:12px 16px;border-radius:9px;color:#09665e;margin-bottom:12px}#info.err:not(:empty){background:#fff0df;color:#954212}#info{position:sticky;top:4px;z-index:2}
+[hidden]{display:none!important}main{overflow-wrap:anywhere}#gate button{width:100%;margin-top:10px}#gate a{color:#086d68}#admin{margin-top:15px}#identity{font-size:13px}#logout{font-size:13px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}nav{gap:8px}#gate{padding:20px}nav b{font-size:18px}main{padding-top:14px}}
+</style></head>
+<body><header><nav><b>Fault<span>Lab</span></b><span>个人空间</span><span id="identity" class="push"></span><a id="home" href="/#workbench" hidden>科研工作台</a><button class="alt" id="logout" hidden>退出登录</button></nav></header>
+<main><div id="info" role="status"></div>
+<section id="gate" hidden><h1 id="heading">登录</h1><p id="hint"></p>
+<form id="login"><label>用户名<input name="name" required minlength="2" maxlength="32" autocomplete="username" placeholder="2–32 位中英文、数字、下划线或短横线"></label>
+<label>密码<input type="password" id="password" name="password" required minlength="12" maxlength="128" autocomplete="current-password" placeholder="至少 12 位"></label>
+<label id="confirm" hidden>确认密码<input type="password" id="repeat" autocomplete="new-password"></label>
+<button id="go">登录</button></form><p id="back" hidden><a href="/#workbench">暂不启用，返回原工作台</a></p></section>
+<div id="workspace" hidden>
+<h1>我的文献库</h1><p>个人空间仅检索当前账号上传的文献，与原工作台资料分开保存。</p>
+<div class="grid"><article><h2 id="count">个人文献</h2><form id="upload">
+<label>导入文本型 PDF、TXT 或 Markdown<input name="file" type="file" required accept=".pdf,.txt,.md"></label><p>每份最多 10 MB、50 万字，最多 30 篇。仅保存提取的文本。</p>
+<button>导入文献</button></form><div id="papers"></div></article>
+<article><h2>查找原文</h2><form id="query"><label>研究问题<textarea id="q" name="q" required maxlength="500" rows="3" placeholder="例如，柴油机进气阻力与负载有什么关系？"></textarea></label>
+<div class="row"><button>本地检索</button><button type="button" class="alt" id="ask" hidden>DeepSeek 问答</button></div>
+<label id="consentRow" hidden><input type="checkbox" id="consent"> 同意本次将问题和命中片段发给 DeepSeek，使用本机 API 额度。</label></form>
+<div id="answer"></div><div id="hits"></div></article></div>
+<article><h2>最近问答</h2><p>显示本账号最近 50 条 DeepSeek 问答。请打开原文核对引用。</p><div id="history"></div></article>
+<details id="admin" hidden><summary>管理员 · 创建成员</summary><p>成员只能访问自己的个人空间。原工作台、公共实验和旧档案仅向管理员开放。请使用独立密码，勿与其他服务共用。</p>
+<form id="invite"><label>成员用户名<input name="name" autocomplete="off" required minlength="2" maxlength="32"></label><label>成员密码<input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><label><input name="ai" value="true" type="checkbox"> 允许该成员使用本机 DeepSeek 额度，可能产生费用</label><button>创建成员</button></form></details>
+</div></main>
+<script>
+const by=id=>document.getElementById(id),node=(tag,t)=>{const x=document.createElement(tag);x.textContent=t;return x};
+let user=null,enabled=false;
+function say(text,error=false){by('info').textContent=text;by('info').className=error?'err':''}
+async function api(path,data){
+ const response=await fetch('/account/'+path,{headers:{'X-Local':'1','X-Account':String(user?.id||0)},cache:'no-store',...(data?{method:'POST',body:data}:{})});
+ const result=await response.json();
+ if(!response.ok){
+  if(user&&(response.status===401||response.status===409&&result.detail?.includes?.('账号已切换')))location.reload();
+  throw Error(typeof result.detail==='string'?result.detail:'请检查输入内容。')
+ }
+ return result
+}
+async function run(fn){
+ say('处理中…');document.querySelectorAll('button').forEach(x=>x.disabled=true);
+ try{await fn()}catch(err){say(err.message,true)}finally{document.querySelectorAll('button').forEach(x=>x.disabled=false)}
+}
+function form(id,fn){by(id).onsubmit=ev=>{ev.preventDefault();const data=new FormData(ev.target);run(()=>fn(data))}}
+function refs(box,items){
+ items.forEach((h,i)=>{const d=node('details','');d.append(node('summary','['+(i+1)+'] '+h.name+' · 第 '+h.page+' 页'),node('p',h.text));box.append(d)})
+}
+async function refresh(){
+ const data=await api('data');by('count').textContent='个人文献 · '+data.papers.length+' 篇';
+ by('papers').replaceChildren(...data.papers.map(x=>node('div',x.name)));
+ by('history').replaceChildren();
+ for(const t of data.turns){
+  const d=node('details','');d.append(node('summary',t.question),node('small',new Date(t.created*1000).toLocaleString()),node('p',t.answer));refs(d,t.refs);by('history').append(d)
+ }
+}
+form('login',async data=>{
+ if(!enabled&&data.get('password')!==by('repeat').value)throw Error('两次密码不一致。');
+ await api(enabled?'login':'setup',data);by('login').reset();location.replace('/account')
+});
+form('invite',async data=>{await api('member',data);by('invite').reset();say('成员已创建，可在独立浏览器中登录。')});
+by('logout').onclick=()=>run(async()=>{await api('logout',new FormData());localStorage.setItem('fl-auth-event',String(Date.now()));location.replace('/account')});
+form('upload',async data=>{await api('paper',data);by('upload').reset();await refresh();say('文献已保存。')});
+form('query',async data=>{const x=await api('search',data);by('answer').textContent='命中 '+x.hits.length+' 个页面';by('hits').replaceChildren();refs(by('hits'),x.hits);say('本地检索完成，未请求模型。')});
+by('ask').onclick=()=>run(async()=>{
+ if(!by('consent').checked)throw Error('请先确认本次访问 DeepSeek。');
+ by('consent').checked=false;
+ const data=new FormData(by('query'));data.set('consent','1');
+ const x=await api('ask',data);by('answer').textContent=x.answer;by('hits').replaceChildren();refs(by('hits'),x.hits);await refresh();say(x.generated?'回答已保存。':'未调用模型。')
+});
+window.addEventListener('storage',e=>{if(e.key==='fl-auth-event')location.reload()});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+run(async()=>{
+ const state=await api('status');user=state.user;enabled=state.enabled;say('');
+ if(!user){
+  by('gate').hidden=false;
+  if(!enabled){
+   by('go').textContent=by('heading').textContent='启用账号并创建管理员';
+   by('hint').textContent='启用后，原工作台仅管理员可用。原文献和实验保留原位，旧浏览器记录不会迁移。请妥善保存密码，当前没有邮件找回。多人共用电脑请使用不同系统用户和浏览器配置。';
+   by('password').autocomplete='new-password';by('confirm').hidden=by('back').hidden=false;by('repeat').required=true
+  }else by('hint').textContent='使用本机管理员或成员账号登录。';
+  return
+ }
+ by('identity').textContent=user.name+' · '+(user.owner?'管理员':'成员');
+ by('workspace').hidden=by('logout').hidden=false;by('home').hidden=by('admin').hidden=!user.owner;
+ by('ask').hidden=by('consentRow').hidden=!user.ai;
+ await refresh()
+});
+</script></body></html>

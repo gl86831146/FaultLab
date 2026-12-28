@@ -5,7 +5,7 @@ from . import charts
 
 STATE={'verified':'摘要校验一致','mismatch':'摘要校验失败，不采用','waiting':'未执行','running':'执行中','done':'完成','error':'失败','interrupted':'中断','not_run':'未选择'}
 REPLAY={'verified':'原始文件及完整计算结果校验一致，图表按归档参数复算。','source_changed':'原始文件或 ZIP 成员校验不一致，未生成信号图。','result_changed':'复算完整结果与历史校验值不同，未生成信号图。','input_mismatch':'归档参数不一致，未生成信号图。','replay_failed':'复算失败，未生成信号图。','not_run':'本次未执行信号分析。','mismatch':'信号摘要校验失败，未生成信号图。','error':'信号工具执行失败，未生成信号图。','waiting':'信号工具尚未运行。','running':'信号工具正在运行。','interrupted':'信号工具执行中断。'}
-PLANNER={'deepseek':'DeepSeek 智能规划','local':'本地规则规划','manual':'手动指定工具'}
+PLANNER={'adaptive-tools':'DeepSeek 多轮工具调用','adaptive-local':'本地证据闭环','adaptive-deepseek':'本地闭环 + DeepSeek 决策','deepseek':'DeepSeek 智能规划','local':'本地规则规划','manual':'手动指定工具'}
 TOOLS={'signal':'信号处理','model':'诊断模型','refs':'RAG 文献检索'}
 CSS="""
 @page{size:A4;margin:17mm 15mm}
@@ -91,7 +91,44 @@ def research_report(r,replay,state,items):
     for s in r['steps']:
         content.extend([heading(s['evidence_id']+' · '+TOOLS[s['tool']],3),pre(s.get('input',{})),p('完整结果 SHA-256：'+str(s.get('result_sha256','—')),'hash'),p('归档摘要 SHA-256：'+str(s.get('summary_sha256','—')),'hash')])
     content.append('<details open><summary>代码与本地文献清单 SHA-256</summary>'+table(['代码文件','SHA-256'],man.get('code',{}).items())+table(['本地文献文件','SHA-256'],man.get('library_docs',{}).items())+'</details>')
+    adaptive_section(r,content)
     return doc(device+'故障诊断实验报告',src['id']+' · '+r['created'],content)
+
+def adaptive_section(r,content):
+    from adaptive_lab import policy
+    from workflow_lab import router as w
+    a=r.get('adaptive')
+    if not a:return
+    content.append(heading('自主 Agent 决策与证据复核'))
+    status={'complete':'证据采集完成','needs_review':'需要人工复核','ready':'未完成','running':'执行中','interrupted':'执行中断'}
+    content.append(p('策略 '+a['version']+'；状态：'+status.get(a['status'],a['status'])+'；工具预算 '+str(a['max_actions'])+' 次；DeepSeek 尝试 '+str(a['remote_attempts'])+' 次。'))
+    if a.get('memory'):
+        m=a['memory']
+        content.append(p('历史步骤来源 '+m['id']+'。参考顺序为 '+' → '.join(policy.NAMES[k] for k in m['order'])+'。本次证据由当前任务重新计算。'))
+    if a.get('recovery'):
+        recovery=a['recovery']
+        content.append(p('服务中断后仅本地恢复：'+recovery['time']+'；保留证据 '+(', '.join(recovery['preserved']) or '无')+'；中断动作 '+(', '.join(recovery['interrupted']) or '无')+'。','notice'))
+    all_steps={s['evidence_id']:s for s in r['steps']+a['extras']}
+    content.append(table(['动作','证据','决策方式','选择依据','结果'],[[policy.NAMES.get(d['action'],d['action']),d['evidence_id'],d['source']+(' · '+d['call_id'] if d.get('call_id') else ''),d['reason']+('；'+d['remote_note'] if d.get('remote_note') else ''),'摘要校验一致' if policy.verified(all_steps.get(d['evidence_id'],{}),w.digest) else '未取得可校验结果'] for d in a['decisions']]))
+    for s in a['extras']:
+        content.append(heading(s['evidence_id']+' · '+policy.NAMES.get(s.get('action'),s['tool']),3))
+        if not policy.verified(s,w.digest):
+            content.append(p('补充证据摘要未通过校验或动作未完成。','notice'));continue
+        o=s['output'];content.append(pre(s.get('input',{})))
+        if s['tool']=='signal':
+            content.append(p('补充区段：起点 '+str(o.get('start'))+'；点数 '+str(o.get('count'))+'；'+('非等间隔趋势' if o.get('timed') else '等间隔分析')))
+            content.append(table(['统计特征','值'],o.get('stats',[])))
+        elif s['tool']=='refs':
+            content.append(p('改写检索词：'+o.get('query','')));refs(content,o.get('hits',[]),s['evidence_id'])
+        content.append(p('摘要 SHA-256：'+s['summary_sha256'],'hash'))
+    # Reassess against verified stored evidence. Never claim an incomplete run was finished.
+    if a.get('final') and a['status'] in ('complete','needs_review'):
+        actual=policy.conclusion(r,policy.inspect(r,w.digest))
+        content.append(p(actual['message'],'notice'))
+        for issue in actual['issues']:content.append(p('待复核：'+issue,'notice'))
+        for note in actual['limitations']:content.append(p(note))
+    else:content.append(p('本次自主执行没有完成最终检查，请勿将中间结果视为最终诊断。','notice'))
+    content.append(p('补充证据与主图表分开归档；复核规则为演示性启发式，不代表已校准的诊断概率。'))
 
 def comparison_report(rows,groups,items):
     content=[heading('一、所选实验'),p('每条记录均独立报告，公开标签不等于模型预测。没有可核验摘要的步骤不纳入指标比较。','notice')]

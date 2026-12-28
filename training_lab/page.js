@@ -16,6 +16,9 @@
   $('model-note').textContent=rf?'使用统计特征训练多棵决策树；不需要 GPU。':'训练线性分类超平面；数值标准化仅使用训练集统计量。';
   $('hold-label').textContent=bearing?'独立测试负载（完整 4 条记录）':'独立测试试验（完整 1 条记录）';
   $('run').disabled=busy||!options||!$('hold').value;
+  $('batch').disabled=$('run').disabled;
+  $('scope').disabled=busy;
+  if(options)showPlan();
  }
  function holds(preferred){
   if(!options)return;
@@ -91,13 +94,49 @@
   holds(r?(p.kind==='bearing'?r.hold:r.id):null);status('已选数据中心对应的独立测试组；不会自动开始训练。');
  }
  window.addEventListener('faultlab:training-source',e=>applySource(e.detail));
- $('kind').onchange=()=>{holds();status('已切换数据集。')};$('algorithm').onchange=controls;$('hold').onchange=partition;
+ $('kind').onchange=()=>{holds();status('已切换数据集。')};$('algorithm').onchange=controls;$('hold').onchange=()=>{partition();controls()};
  $('run').onclick=async()=>{
   if(busy)return;detailSeq++;setBusy(true);status('正在读取并校验公开数据、拟合模型和独立测试；完成后自动保存模型…');
   const body=new FormData();for(const id of ['kind','algorithm','hold','window','trees','c','seed'])body.append(id,$(id).value);
   try{const r=await api('train',body);render(r);await refresh();status('训练与独立测试完成，模型已保存。');}
   catch(e){status('训练失败：'+e.message)}
   finally{setBusy(false)}
+ };
+ let stopBatch=false,comparison=[];
+ function batchPlan(){
+  const kind=$('kind').value;
+  const groups=[{kind,hold:$('hold').value}];
+  if($('scope').value==='both')groups.push(kind==='bearing'?{kind:'diesel',hold:'marine-4'}:{kind:'bearing',hold:'1'});
+  return groups.flatMap(g=>['rf','svm'].map(algorithm=>({...g,algorithm,window:$('window').value,trees:$('trees').value,c:$('c').value,seed:$('seed').value})));
+ }
+ function showPlan(){
+  const plan=batchPlan(),p=plan[0];
+  $('plan').textContent=plan.filter(x=>x.algorithm==='rf').map(x=>kindName(x.kind)+' · '+(x.kind==='bearing'?x.hold+' HP / 窗长 '+x.window:x.hold)).join('，')+'。随机森林 '+p.trees+' 棵树，SVM C='+p.c+'，种子 '+p.seed+'。不同数据集分别解读。';
+ }
+ for(const id of ['window','trees','c','seed','scope'])$(id).addEventListener('change',showPlan);
+ $('stop').onclick=()=>{stopBatch=true;$('stop').disabled=true};
+ $('batch').onclick=async()=>{
+  if(busy||!options)return;
+  const plan=batchPlan();stopBatch=false;comparison=[];detailSeq++;
+  setBusy(true);$('stop').disabled=false;$('download').disabled=true;$('comparisons').replaceChildren();
+  try{
+   for(const p of plan){
+    if(stopBatch)break;
+    $('progress').textContent='正在训练 '+(comparison.length+1)+' / '+plan.length+' · '+kindName(p.kind)+' · '+modelName(p.algorithm);
+    const fd=new FormData();for(const [k,v] of Object.entries(p))fd.append(k,v);
+    const r=await api('train',fd);render(r);
+    const {id,config,metrics,timing,converged,split,source_manifest,versions,code_sha256,limitation,labels}=r;
+    comparison.push({id,config,metrics,timing,converged,split,source_manifest,versions,code_sha256,limitation,labels});
+    $('comparisons').replaceChildren(table(['数据集','留出组','模型','测试样本','准确率','宏 F1','训练秒数','状态'],comparison.map(x=>[kindName(x.config.kind),x.config.hold,modelName(x.config.algorithm),x.metrics.support,pct(x.metrics.accuracy),pct(x.metrics.macro_f1),x.timing.training_s,x.converged?'已收敛':'未收敛，需复核'])));
+   }
+   $('progress').textContent=(comparison.length===plan.length?'已完成':'已停止')+' · 已保存 '+comparison.length+' / '+plan.length+' 条训练记录。宏 F1 只计算测试集实际包含的类别。';
+  }catch(err){$('progress').textContent='对比中止，已保存 '+comparison.length+' 条。'+err.message}
+  finally{await refresh();$('stop').disabled=true;$('download').disabled=!comparison.length;setBusy(false)}
+ };
+ $('download').onclick=()=>{
+  if(!comparison.length)return;
+  const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(comparison,null,2)],{type:'application/json'}));
+  a.download='FaultLab-comparison.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  };
  $('refresh').onclick=()=>refresh();
  $('agent-use').onclick=()=>{if(!active||!active.converged||busy)return;const id=$('agent-source').value;if(!active.split.some(x=>x.role==='test'&&x.id===id))return;location.hash='#workflow';window.dispatchEvent(new CustomEvent('faultlab:workflow-source',{detail:{id,model_id:active.id}}))};

@@ -7,6 +7,7 @@ from threading import RLock
 import json,os,time
 import knowledge as kb
 from . import retriever as r
+from . import rerank
 from .benchmark import CASES,NEGATIVE
 ROOT=r.ROOT
 DIR=ROOT/'private/rag_evaluations'
@@ -34,13 +35,13 @@ def suite(idx):
     return cases,sources
 def brief_hits(hits,gold):
     return [{'name':h['name'],'title':h['title'],'page':h['page'],'kind':h['kind'],'text':h['text'][:360],
-             'known_relevant':(h['name'],h['page']) in gold,'terms':h.get('terms',[])} for h in hits]
+             'known_relevant':(h['name'],h['page']) in gold,'terms':h.get('terms',[]),'ranks':h.get('ranks',{}),'rank_score':h.get('rank_score')} for h in hits]
 def evaluate(idx=None):
     idx=idx or kb.index;cases,sources=suite(idx);engine=r.engine(idx);rows=[]
     for c in cases:
         gold={(g['name'],g['page']) for g in c['gold']};gold_doc={n for n,p in gold};result={}
-        for method in ('legacy','hybrid'):
-            start=time.perf_counter();hits=r.search(c['query'],c['kind'],method,idx)
+        for method in ('legacy','hybrid','fusion'):
+            start=time.perf_counter();hits=rerank.search(c['query'],c['kind'],idx) if method=='fusion' else r.search(c['query'],c['kind'],method,idx)
             rank=next((i+1 for i,h in enumerate(hits) if (h['name'],h['page']) in gold),None)
             found={(h['name'],h['page']) for h in hits}&gold
             result[method]={'hits':brief_hits(hits,gold),'first_rank':rank,'hit1':rank==1 if gold else None,'hit5':rank is not None if gold else None,
@@ -51,7 +52,7 @@ def evaluate(idx=None):
     metrics={}
     for group in ('dev','test','negative'):
         g=[row for row in rows if row['split']==group];metrics[group]={}
-        for method in ('legacy','hybrid'):
+        for method in ('legacy','hybrid','fusion'):
             xs=[a['results'][method] for a in g];n=len(xs)
             v={'n':n,'seconds_mean':sum(x['seconds'] for x in xs)/n}
             if group=='negative':v.update({'no_hit_count':sum(x['returned']==0 for x in xs),'any_hit_count':sum(x['returned']>0 for x in xs)})
@@ -63,7 +64,7 @@ def evaluate(idx=None):
     eligible=(b['hit5']>a['hit5'] and b['mrr5']>a['mrr5'] and b['known_page_recall5']>=a['known_page_recall5'] and db['hit5']>=da['hit5'] and db['mrr5']>=da['mrr5'] and metrics['negative']['hybrid']['no_hit_count']>=metrics['negative']['legacy']['no_hit_count'])
     return {'schema':1,'id':str(uuid4()),'created':datetime.now(timezone.utc).astimezone().isoformat(timespec='seconds'),'suite_version':SUITE_VERSION,
             'suite_sha256':json_hash(cases),'library_sha256':engine.fingerprint,'files':len(idx.files),'chunks':len(idx.rows),'gold_sources':sources,
-            'methods':{'legacy':r.BASE,'hybrid':r.VERSION},'candidate_code_sha256':file_hash(Path(r.__file__)),'metrics':metrics,'cases':rows,'eligible':bool(eligible),
+            'methods':{'legacy':r.BASE,'hybrid':r.VERSION,'fusion':rerank.VERSION},'fusion_code_sha256':file_hash(Path(rerank.__file__)),'candidate_code_sha256':file_hash(Path(r.__file__)),'metrics':metrics,'cases':rows,'eligible':bool(eligible),
             'limitations':'本地小规模人工页码标注，不是穷尽相关性标注。命中页不一定代表命中段落回答了问题；未标注页也可能相关。留出问题不是外部独立语料，库外对照仅检查是否返回文本，不能证明拒答或生成质量。'}
 def path(run_id):
     if str(UUID(run_id))!=run_id:raise ValueError('无效评估编号。')

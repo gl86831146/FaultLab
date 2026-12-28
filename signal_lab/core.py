@@ -3,11 +3,27 @@ from __future__ import annotations
 import numpy as np
 from scipy import signal
 
+def _starts(n,bins):
+    widths,extra=divmod(n,bins)
+    index=np.arange(bins)
+    return widths*index+np.minimum(index,extra)
+
+
 def curve(t,y,limit=1800):
-    if len(y)<=limit:ix=np.arange(len(y))
+    if len(y)<=limit:
+        ix=np.arange(len(y))
     else:
-        groups=np.array_split(np.arange(len(y)),limit//2)
-        ix=np.unique(np.r_[0,*[np.array([g[y[g].argmin()],g[y[g].argmax()]]) for g in groups],len(y)-1])
+        # Preserve array_split boundaries and first tied extrema.
+        bins=limit//2
+        width,extra=divmod(len(y),bins)
+        cut=(width+1)*extra
+        points=[np.array([0,len(y)-1])]
+        for base,block,columns in ((0,y[:cut],width+1),(cut,y[cut:],width)):
+            if len(block):
+                view=block.reshape(-1,columns)
+                starts=base+np.arange(len(view))*columns
+                points.extend((starts+view.argmin(1),starts+view.argmax(1)))
+        ix=np.unique(np.concatenate(points))
     return dict(x=t[ix].tolist(),y=y[ix].tolist())
 
 def metrics(x):
@@ -33,8 +49,12 @@ def markers(rpm,n,d,D,angle):
     if not (np.isfinite([rpm,n,d,D,angle]).all() and 0<rpm<=1e6 and n==int(n) and 2<=n<=100 and 0<d<D and 0<=angle<=90):
         raise ValueError('请核实转速、滚动体数、直径与接触角。两个直径需采用相同单位。')
     fr=rpm/60.;ratio=d/D*np.cos(np.deg2rad(angle))
+    with np.errstate(over='ignore',invalid='ignore',divide='ignore'):
+        bsf=D/(2*d)*fr*(1-ratio**2)
+    if not np.isfinite(bsf):
+        raise ValueError('几何参数超出可计算范围，请核对滚动体直径、节圆直径和单位。')
     return [['转频',fr],['BPFO 外圈',n/2*fr*(1-ratio)],['BPFI 内圈',n/2*fr*(1+ratio)],
-            ['BSF 滚动体',D/(2*d)*fr*(1-ratio**2)],['FTF 保持架',fr/2*(1-ratio)]]
+            ['BSF 滚动体',bsf],['FTF 保持架',fr/2*(1-ratio)]]
 
 def regular(x,fs,offset,nperseg,lo=0.,hi=0.):
     if not 64<=len(x)<=65536:raise ValueError('片段需在 64 至 65536 个采样点之间。')
@@ -51,12 +71,13 @@ def regular(x,fs,offset,nperseg,lo=0.,hi=0.):
     mag=np.abs(z);peak_mag=float(mag.max())
     db=20*np.log10(np.maximum(mag/max(peak_mag,1e-30),1e-5))
     # Pool time and frequency for display only; retain physical bin edges.
-    ts=np.array_split(np.arange(len(st)),min(180,len(st)))
-    fslices=np.array_split(np.arange(len(sf)),min(256,len(sf)))
-    time_pool=np.stack([db[:,i].max(1) for i in ts],axis=1)
-    pooled=np.stack([time_pool[i].max(0) for i in fslices],axis=0)
+    ts=_starts(len(st),min(180,len(st)))
+    fslices=_starts(len(sf),min(256,len(sf)))
+    time_pool=np.maximum.reduceat(db,ts,axis=1)
+    pooled=np.maximum.reduceat(time_pool,fslices,axis=0)
     def edges(centers,groups,lower,upper):
-        return [lower]+[float((centers[g[-1]]+centers[h[0]])/2) for g,h in zip(groups[:-1],groups[1:])]+[upper]
+        i=groups[1:]
+        return [lower]+((centers[i-1]+centers[i])/2).tolist()+[upper]
     return dict(stats=metrics(x),wave=curve(offset+np.arange(len(x))/fs,x),
         fft=dict(x=f.tolist(),y=a.tolist(),peaks=peaks(f,a)),
         envelope=dict(x=ef.tolist(),y=ea.tolist(),peaks=peaks(ef,ea)),

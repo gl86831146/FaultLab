@@ -1,20 +1,20 @@
 <section id="rageval" class="rag-page" hidden>
-  <header class="rag-head"><div><h2>RAG 检索评估</h2><p>比较检索算法，验证论文证据能否被准确找到。</p></div><span class="rag-tag">本地评估 · 无需 API</span></header>
+  <header class="rag-head"><div><h2>RAG 检索评估 · V1.3</h2><p>比较检索算法，验证论文证据能否被准确找到。</p></div><span class="rag-tag">本地评估 · 无需 API</span></header>
   <div class="rag-status"><div><small>当前问答与 Agent 检索策略</small><strong id="rag-active">正在读取…</strong><p id="rag-corpus"></p></div><div class="rag-actions"><button id="rag-run" type="button">运行本地评估</button><button id="rag-apply" type="button" class="rag-secondary" disabled>启用混合检索</button><button id="rag-rollback" type="button" class="rag-secondary" disabled>切回原方案</button></div></div>
   <p id="rag-message" role="status" aria-live="polite"></p>
   <article class="rag-card">
    <div class="rag-section-heading"><div><h3>留出测试集对比</h3><p>12 道未用于方案开发的问题 · 标注已知相关 PDF 页码</p></div><div class="rag-actions"><select id="rag-history" aria-label="评估历史"><option value="">暂无评估记录</option></select><button id="rag-export" class="rag-secondary" type="button" disabled>导出 JSON</button></div></div>
-   <div id="rag-metrics" class="rag-metrics"></div>
+   <div id="rag-fusion"></div><div id="rag-metrics" class="rag-metrics"></div>
    <div class="rag-legend"><span><i class="rag-dot old"></i>原方案 · TF-IDF + LSA</span><span><i class="rag-dot new"></i>混合方案 · BM25 + TF-IDF + LSA + 领域术语</span></div>
    <p class="rag-note">Hit@5：前 5 条命中任一已标注页的问题比例；MRR@5：首个命中名次的倒数平均值（未命中为 0）。页码命中不等于答案正确。</p>
    <div id="rag-other" class="rag-other"></div>
   </article>
   <article class="rag-card">
-   <div class="rag-section-heading"><div><h3>逐题证据检查</h3><p>点击问题查看真实检索片段、参考页与两种结果排序。</p></div><select id="rag-split" aria-label="问题分组"><option value="test">留出测试 · 12 题</option><option value="dev">开发集 · 8 题</option><option value="negative">库外对照 · 3 题</option></select></div>
-   <div class="rag-table-wrap"><table class="rag-table"><thead><tr><th>问题</th><th>原方案</th><th>混合方案</th><th>变化</th></tr></thead><tbody id="rag-cases"></tbody></table></div>
+   <div class="rag-section-heading"><div><h3>逐题证据检查</h3><p>点击问题查看真实检索片段、参考页与各方案排序。</p></div><select id="rag-split" aria-label="问题分组"><option value="test">留出测试 · 12 题</option><option value="dev">开发集 · 8 题</option><option value="negative">库外对照 · 3 题</option></select></div>
+   <div class="rag-table-wrap"><table class="rag-table"><thead><tr><th>问题</th><th>原方案</th><th>混合方案</th><th>V1.3 融合</th><th>融合对比混合</th></tr></thead><tbody id="rag-cases"></tbody></table></div>
    <div id="rag-detail"></div>
   </article>
-  <article class="rag-card"><h3>自定义检索对比</h3><p>输入研究问题，实时比较两种检索结果。该操作不生成 AI 回答，也不计入评估指标。</p>
+  <article class="rag-card"><h3>自定义检索对比</h3><p>输入研究问题，实时比较三种检索结果。该操作不生成 AI 回答，也不计入评估指标。</p>
    <form id="rag-compare-form" class="rag-query"><select id="rag-kind" aria-label="文献范围"><option>全部</option><option>轴承</option><option>柴油机</option><option>通用</option></select><input id="rag-query" maxlength="500" required placeholder="例如：轴承外圈故障有哪些包络谱特征？"><button>对比检索</button></form>
    <div id="rag-compare" class="rag-columns"></div>
   </article>
