@@ -1,10 +1,18 @@
 <section id="workbench" hidden>
- <div class="wb-intro"><div><h2>从数据到诊断证据</h2><p>选择研究任务，在固定实验记录下规划分析、执行本地工具并查看证据，最终形成可复核的科研报告。</p></div><span class="wb-pill">本地执行 · 无需 API</span></div>
- <div id="wb-counts" class="wb-counts"></div>
+ <div class="wb-tabs" role="tablist" aria-label="科研工作台视图">
+  <button type="button" role="tab" id="wb-tab-agent" aria-selected="true" aria-controls="wb-view-agent" data-wb-view="agent"><strong>自主研究 Agent</strong><small>自动分析与追问</small></button>
+  <button type="button" role="tab" id="wb-tab-manual" aria-selected="false" aria-controls="wb-view-manual" tabindex="-1" data-wb-view="manual"><strong>手动复核</strong><small>固定实验、逐轮确认</small></button>
+  <button type="button" role="tab" id="wb-tab-eval" aria-selected="false" aria-controls="wb-view-eval" tabindex="-1" data-wb-view="eval"><strong>评测与验收</strong><small>历史示例、质量检查</small></button>
+ </div>
+ <div id="wb-view-agent" role="tabpanel" aria-labelledby="wb-tab-agent">
+  <!--WB_AGENT_PANEL-->
+ </div>
+ <div id="wb-view-manual" role="tabpanel" aria-labelledby="wb-tab-manual" hidden>
+ <div class="wb-intro"><div><h2>手动复核</h2><p>适合逐项确认、复用历史证据或关联科研项目；也可直接进入 <a href="#workflow">手动工作流</a> 或 <a href="#casework">多轮任务</a> 查看专业界面。</p></div><span class="wb-pill">本地执行 · 无需 API</span></div>
  <article class="wb-card">
   <div class="wb-head"><div><h3>研究任务</h3><p>续接已经保存的多轮科研会话，或按公开数据和独立测试模型创建新任务。</p></div><button id="wb-refresh" class="wb-alt" type="button">刷新状态</button></div>
   <div class="wb-picker"><div><label for="wb-case-select">科研会话</label><select id="wb-case-select"><option value="">正在读取…</option></select></div><button id="wb-new" type="button">新建任务</button></div>
-  <div class="wb-project"><div><label for="wb-project">关联科研项目（可选）</label><select id="wb-project"><option value="">暂不关联</option></select><p id="wb-project-note"></p></div><div class="wb-actions"><button id="wb-link" type="button" class="wb-alt" disabled>关联当前任务</button><button id="wb-open-project" type="button" class="wb-alt" disabled>打开项目</button></div></div>
+  <details class="wb-optional"><summary>关联科研项目（可选）</summary><div class="wb-project"><div><label for="wb-project">关联科研项目（可选）</label><select id="wb-project"><option value="">暂不关联</option></select><p id="wb-project-note"></p></div><div class="wb-actions"><button id="wb-link" type="button" class="wb-alt" disabled>关联当前任务</button><button id="wb-open-project" type="button" class="wb-alt" disabled>打开项目</button></div></div></details>
   <form id="wb-create-form" class="wb-create" hidden>
    <div class="wb-head"><h3>配置新任务</h3><button id="wb-cancel-create" type="button" class="wb-alt">取消</button></div>
    <div class="wb-formgrid"><div><label for="wb-title">任务名称</label><input id="wb-title" required maxlength="100" placeholder="例如：轴承内圈故障复核"></div><div><label for="wb-domain">研究方向</label><select id="wb-domain"><option value="bearing">轴承振动 · CWRU</option><option value="diesel">柴油机 · 公开台架记录</option></select></div><div><label for="wb-source">公开实验记录</label><select id="wb-source"></select></div><div><label for="wb-channel">信号通道</label><select id="wb-channel"></select></div><div class="wb-wide"><label for="wb-model">模型配置（独立留出记录）</label><select id="wb-model"><option value="">原有基线模型</option></select><p id="wb-model-note"></p></div></div>
@@ -41,5 +49,12 @@
    </div>
   </div>
  </div>
- <aside class="wb-boundary"><strong>科研与诊断边界</strong><p>当前支持已入库的公开实测记录。公开标签不作为模型预测，基线或已保存模型的独立留出结果不等于现场设备准确率。柴油机过程数据按原始时间戳分析，不假设等间隔采样。报告与项目索引为归档和复核使用。</p></aside>
+ <details class="wb-optional wb-boundary"><summary>科研与诊断边界</summary><p>当前支持已入库的公开实测记录。公开标签不作为模型预测，基线或已保存模型的独立留出结果不等于现场设备准确率。柴油机过程数据按原始时间戳分析，不假设等间隔采样。报告与项目索引为归档和复核使用。</p></details>
+ </div>
+ <div id="wb-view-eval" role="tabpanel" aria-labelledby="wb-tab-eval" hidden>
+  <div class="wb-intro"><div><h2>评测与验收</h2><p>用于核对 Agent 运行质量和历史示例；不是开始新任务的必经步骤。</p></div></div>
+  <details class="wb-optional" id="wb-overview"><summary>任务与数据归档概览</summary><div id="wb-counts" class="wb-counts"></div></details>
+  <!--WB_AGENT_EVALUATION-->
+  <!--WB_ACCEPTANCE_PANEL-->
+ </div>
 </section>

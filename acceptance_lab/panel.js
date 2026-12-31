@@ -44,6 +44,6 @@ async function check(){
  if(run!==token)return;$('status').textContent=ok+' / '+data.samples.length+' 套示例原始证据一致 · '+(projectOk?'科研项目引用完整':'科研项目待复核')+'。';$('refresh').disabled=false;busy=false;
 }
 paint();$('refresh').onclick=check;$('project').onclick=()=>dispatch('open-project',data.project_id);
-window.addEventListener('hashchange',()=>{if(location.hash==='#workbench')check()});
-if(location.hash==='#workbench')check();
+window.addEventListener('faultlab:workbench-view',e=>{if(e.detail==='eval'&&location.hash==='#workbench')check()});
+window.addEventListener('hashchange',()=>{if(location.hash==='#workbench'&&!document.getElementById('wb-view-eval').hidden)check()});
 })();

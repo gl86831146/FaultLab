@@ -53,6 +53,7 @@ $('inspect').onclick=async()=>{
 }
 function records(){return JSON.parse(localStorage.getItem('labReports')||'[]')}
 function saveReport(r){
+ if(!answerReportable(r))return window.alert('本次回答未通过完整性或引用核验，不能保存为科研报告。')
  try{localStorage.setItem('labReports',JSON.stringify([{...r,date:new Date().toLocaleString('zh-CN'),id:crypto.randomUUID()},...records()].slice(0,40)))}
  catch{return window.alert('浏览器空间不足或未启用本地存储，未保存。')}
  location.hash='reports';showReports()

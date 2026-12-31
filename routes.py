@@ -76,7 +76,21 @@ def document(file:UploadFile,kind:str=Form('通用'),x_local:str=Header('')):
 def search(q:str,kind:str='全部',strategy:str='active'):
     from rag_lab import retriever,rerank
     try:
-        hits=rerank.search(q[:500],kind) if strategy=='fusion' else retriever.search(q[:500],kind,strategy)
+        if strategy=='semantic':
+            from semantic_lab.core import search as semantic_search
+            try:hits=semantic_search(q[:500],kind)
+            except (OSError,ImportError,RuntimeError) as exc:raise HTTPException(503,'本地语义模型或索引不可用，请检查模型安装并重建索引。') from exc
+        elif strategy=='auto':
+            from graph_lab.auto import search as auto_search
+            hits=auto_search(q[:500],kind)
+        elif strategy=='graph':
+            from graph_lab.core import search as graph_search
+            hits=graph_search(q[:500],kind)
+        elif strategy in ('graph-local','graph-global'):
+            from graph_lab.search_modes import search_local,search_global
+            hits=(search_local if strategy=='graph-local' else search_global)(q[:500],kind)
+        else:
+            hits=rerank.search(q[:500],kind) if strategy=='fusion' else retriever.search(q[:500],kind,strategy)
     except ValueError as e:
         raise HTTPException(400,str(e)) from e
     for h in hits:
@@ -94,3 +108,25 @@ def ask(q:str=Form(),kind:str=Form('全部'),summary:str=Form(''),x_local:str=He
     if not api_key:raise HTTPException(400,'请在本机 .env 文件填写 DEEPSEEK_API_KEY，仍可使用本地检索。')
     try:return gen.public(gen.generate(q,hits,summary,api_key))
     except Exception as exc:raise HTTPException(502,"DeepSeek 未生成回答 · "+remote_error(exc))
+
+@router.get('/graphrag/graph')
+def evidence_graph(term:str='轴承',kind:str='全部',x_local:str=Header('')):
+    if x_local!='1':raise HTTPException(403,'仅允许本地平台访问。')
+    if not term.strip() or len(term)>500 or kind not in ('全部','轴承','柴油机','通用'):
+        raise HTTPException(400,'请输入有效术语及文献范围。')
+    from graph_lab.core import engine
+    return engine().explore(term,kind)
+
+@router.get('/graphrag/communities')
+def evidence_communities(kind:str='全部',x_local:str=Header('')):
+    if x_local!='1':raise HTTPException(403,'仅允许本地平台访问。')
+    from graph_lab.community import SCOPES,report
+    if kind not in SCOPES:raise HTTPException(400,'请选择有效文献范围。')
+    return report(kind)
+
+@router.get('/graphrag/evaluate')
+def evidence_graph_eval(x_local:str=Header('')):
+    if x_local!='1':raise HTTPException(403,'仅允许本地平台访问。')
+    from graph_lab.evaluate import evaluate
+    try:return evaluate()
+    except (ValueError,FileNotFoundError,KeyError) as e:raise HTTPException(400,str(e)[:300]) from e

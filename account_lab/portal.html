@@ -2,15 +2,30 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>个人空间 · FaultLab</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f7f8;color:#163540;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
-header{background:#102d36;color:white}nav,main{width:min(1050px,94%);margin:auto}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{min-height:70px;padding:10px 0}nav b{font-size:22px;letter-spacing:-.6px}nav b span{color:#63dbc1}nav a{color:white}.push{margin-left:auto}
-main{padding:30px 0 70px}section,article,details{background:white;border:1px solid #dbe6e8;border-radius:14px;padding:22px;min-width:0}
-#gate{max-width:460px;margin:5vh auto;padding:32px}h1,h2,p{margin:0 0 12px}h1{font-size:25px}h2{font-size:18px}p,small{font-size:13px;color:#53707a}
-label{display:block;font-size:14px;margin:10px 0}input:not([type=checkbox]),textarea{display:block;width:100%;margin-top:5px;border:1px solid #bfd1d6;border-radius:8px;padding:11px;font:inherit;background:#fbfdfe;color:inherit}
-textarea{resize:vertical}button{font:inherit;font-weight:600;border:1px solid #087b72;border-radius:8px;padding:8px 16px;background:#087b72;color:white;cursor:pointer}button:hover{filter:brightness(.94)}button:disabled{opacity:.5;cursor:wait}.alt{background:white;color:#096f69;border-color:#bdd7d6}
-.grid{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,1.8fr);gap:16px;margin:16px 0}summary{cursor:pointer;font-weight:600}details{border-radius:9px;padding:12px;margin:10px 0;font-size:14px}#papers div{padding:10px 0;border-bottom:1px solid #e7efef}#answer,details p{white-space:pre-wrap;margin:10px 0}#info:not(:empty){background:#e5f3ef;padding:12px 16px;border-radius:9px;color:#09665e;margin-bottom:12px}#info.err:not(:empty){background:#fff0df;color:#954212}#info{position:sticky;top:4px;z-index:2}
-[hidden]{display:none!important}main{overflow-wrap:anywhere}#gate button{width:100%;margin-top:10px}#gate a{color:#086d68}#admin{margin-top:15px}#identity{font-size:13px}#logout{font-size:13px}
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#17263f;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:#131f33;color:white}nav,main{width:min(1050px,94%);margin:auto}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{min-height:70px;padding:10px 0}nav b{font-size:22px;letter-spacing:-.6px}nav b span{color:#6f93cf}nav a{color:white}.push{margin-left:auto}
+main{padding:30px 0 70px}section,article,details{background:white;border:1px solid #dde0e6;border-radius:7px;padding:22px;min-width:0}
+#gate{max-width:460px;margin:5vh auto;padding:32px}h1,h2,p{margin:0 0 12px}h1{font-size:25px}h2{font-size:18px}p,small{font-size:13px;color:#576176}
+label{display:block;font-size:14px;margin:10px 0}input:not([type=checkbox]),textarea{display:block;width:100%;margin-top:5px;border:1px solid #c3c8d2;border-radius:8px;padding:11px;font:inherit;background:#fcfcfd;color:inherit}
+textarea{resize:vertical}button{font:inherit;font-weight:600;border:1px solid #133670;border-radius:8px;padding:8px 16px;background:#133670;color:white;cursor:pointer}button:hover{filter:brightness(.94)}button:disabled{opacity:.5;cursor:wait}.alt{background:white;color:#133165;border-color:#c2c7d2}
+.grid{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,1.8fr);gap:16px;margin:16px 0}summary{cursor:pointer;font-weight:600}details{border-radius:7px;padding:12px;margin:10px 0;font-size:14px}#papers div{padding:10px 0;border-bottom:1px solid #e8eaee}#answer,details p{white-space:pre-wrap;margin:10px 0}#info:not(:empty){background:#e7eaf1;padding:12px 16px;border-radius:7px;color:#122e5d;margin-bottom:12px}#info.err:not(:empty){background:#fff0df;color:#954212}#info{position:sticky;top:4px;z-index:2}
+[hidden]{display:none!important}main{overflow-wrap:anywhere}#gate button{width:100%;margin-top:10px}#gate a{color:#123063}#admin{margin-top:15px}#identity{font-size:13px}#logout{font-size:13px}
 @media(max-width:720px){.grid{grid-template-columns:1fr}nav{gap:8px}#gate{padding:20px}nav b{font-size:18px}main{padding-top:14px}}
+
+/* Same engineering palette as the administrator workspace. */
+body{background:#f3f5f8;color:#182438}
+header{background:#fff;color:#263b5b;border-bottom:1px solid #dce2e9}
+nav b{color:#182a45}nav b span{color:#2c5d9f}nav a{color:#275489}
+section,article,details{border-color:#dce2e9;border-radius:6px;box-shadow:none}
+#gate{background:white}
+button{background:#2c5d9f;border-color:#2c5d9f;border-radius:5px}
+button:hover{background:#214a82}
+.alt{background:#fff;color:#2c5d9f;border-color:#c5d2e4}
+.alt:hover{background:#edf3fb}
+input:not([type=checkbox]),textarea{border-color:#cad4e0;border-radius:5px;background:#fff}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #3269b5;outline-offset:2px}
+#info:not(:empty){background:#edf3fb;color:#2b4f82}
+#info.err:not(:empty){background:#fff0df;color:#954212}
 </style></head>
 <body><header><nav><b>Fault<span>Lab</span></b><span>个人空间</span><span id="identity" class="push"></span><a id="home" href="/#workbench" hidden>科研工作台</a><button class="alt" id="logout" hidden>退出登录</button></nav></header>
 <main><div id="info" role="status"></div>

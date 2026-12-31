@@ -87,7 +87,12 @@ def call_tool(k,p):
         if info['library_sha256']!=rag_retriever.engine(idx).fingerprint or info['code_sha256']!=hashfile(ROOT/'rag_lab/retriever.py'):
             raise HTTPException(409,'本次工作流的检索语料或算法已变化，请重新创建任务。')
         from routes import re
-        hits=rag_retriever.search(p['q'],p['kind'],info['method'],idx)
+        if info['method']=='intent-router-v1':
+            from graph_lab import auto
+            hits,decision=auto.run(p['q'],p['kind'],idx,intent=p.get('intent'),retry=p.get('retry',False))
+            info=dict(info,route=decision)
+        else:
+            hits=rag_retriever.search(p['q'],p['kind'],info['method'],idx)
         for h in hits:h['text']=re.sub(r'[\x00-\x1f]+',' ',h['text']).strip()
         return {'query':p['q'],'hits':hits,'retrieval':info}
     return {'query':p['q'],'hits':search(p['q'],p['kind'],'legacy')}

@@ -1,0 +1,10 @@
+<div class="kg-shell"><div class="kg-top"><div><h2>GraphRAG 知识图谱</h2><p>从本地论文抽取有类型的中英文实体，探索一至两跳证据路径。</p></div><span class="kg-badge">本地 · 无需 API</span></div>
+<div class="kg-controls"><label>文献范围 <select id="kg-kind"><option>全部</option><option>轴承</option><option>柴油机</option><option>通用</option></select></label><label>起始实体 <select id="kg-term"><option>轴承</option></select></label><button id="kg-refresh" class="primary" type="button">查看关系</button></div>
+<div id="kg-status" aria-live="polite" class="kg-muted"></div>
+<div id="kg-metrics" class="kg-metrics"></div>
+<div class="kg-query"><input id="kg-query" maxlength="500" placeholder="输入研究问题，例如：轴承包络谱与特征频率有什么联系？"><select id="kg-search-mode" aria-label="图谱检索方式"><option value="graph-local">局部搜索</option><option value="graph-global">全局搜索</option><option value="graph">原图谱检索</option></select><button class="primary" id="kg-search">图谱检索</button><button id="kg-chat">带入智能问答</button></div>
+<p class="kg-muted">局部搜索沿实体关系查找原文；全局搜索从相关主题选取原文。候选关系与共现均需复核，原默认检索不变。</p>
+<details id="kg-community-panel" class="kg-group kg-communities"><summary>研究主题 · 社区发现与原文摘要</summary>
+<p class="kg-muted">自动按当前文献范围划分相互关联的研究主题，不预设社区数量。展开主题可查看术语和代表原文；摘要来自图谱统计及论文原句，不是大模型生成的结论。</p>
+<div id="kg-community-status" class="kg-muted" role="status" aria-live="polite"></div><div id="kg-community-list"></div></details>
+<div id="kg-results"></div><div id="kg-paths"></div></div>

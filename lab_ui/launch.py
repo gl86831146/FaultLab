@@ -21,17 +21,19 @@ def build(source):
     source=source.replace('本次标签页记录','本浏览器对话 · 最近 25 个').replace('此标签页还没有问答记录','本浏览器还没有问答记录').replace('清除本标签页','清除此浏览器').replace('对话仅保存在当前标签页','对话与摘要保存在当前浏览器')
     inject("const actions=el('div','actions')","""if(m.snapshot){const d=el('details');d.append(el('summary','','本轮检测数据 · '+m.snapshot.selected),info(m.snapshot));box.append(d)}
  const actions=el('div','actions')
+ if(answerReportable(m)){
  if(active?.diagnosis){
  const owner=active
  actions.append(button('保存整份报告',()=>saveCase(owner.diagnosis,owner),'papers'))
- }else actions.append(button('保存报告',()=>saveReport({...m,title:m.q.slice(0,55)}),'papers'))""")
+ }else actions.append(button('保存报告',()=>saveReport({...m,title:m.q.slice(0,55)}),'papers'))
+ }""")
     inject("meta=el('div','meta','FaultLab')","meta=el('div','meta',m.local?'FaultLab · 本地分析':'FaultLab')")
     a=source.index(" let summary=''",source.index('async function send()'))
     b=source.index(' if(diagnostic&&last.length)',a)
     source=source[:a]+""" const snap=!diagnostic&&$('include').checked?snapshot():null
  let summary=diagnostic?caseText(diagnostic):snap?brief(snap).slice(0,260):''
 """+source[b:]
-    inject('chat.turns.push({q,kind,...a})','chat.turns.push({q,kind,...a,snapshot:snap})')
+    inject('await completeAnswer(pending,b,context,null)','await completeAnswer(pending,b,context,snap)')
     inject("x.answer.slice(0,110)","(x.local?'检测结果请以本轮勾选的摘要为准':x.answer.slice(0,90))")
     inject('window.onhashchange=navigate;', (here/'extra.js').read_text('utf8')+'\nwindow.onhashchange=navigate;')
     return source

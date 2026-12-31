@@ -20,10 +20,17 @@ try:
         kb.index=kb.Index()
         assert client.get('/library').json()['chunks']==0
         assert client.get('/search',params={'q':'bearing'}).json()==[]
+        for method in ('auto','graph-local','graph-global'):
+            assert client.get('/search',params={'q':'bearing','strategy':method}).json()==[]
         kb.ingest('smoke.txt',['Bearing fault detection uses vibration envelope spectrum and bearing signals.'],'通用')
         assert retriever.search('bearing','全部','legacy')
         assert client.get('/library').json()['chunks']>0
         assert client.get('/rag-eval/compare',params={'q':'bearing'},headers={'X-Local':'1'}).status_code==200
+        for question,method in [('bearing envelope spectrum','graph-local'),('overview of bearing fault detection','graph-global'),('bearing exact quote','fusion')]:
+            response=client.get('/search',params={'q':question,'strategy':'auto'})
+            assert response.status_code==200 and response.json(),(question,response.text)
+            assert response.json()[0]['auto_route']['selected']==method
+        assert client.get('/graphrag/communities',headers={'X-Local':'1'}).json()['community_count']>=1
 finally:
     kb.ROOT,kb.index=oldroot,oldindex
-print('PASS: clean startup, UI, local detection, empty knowledge base, document import, retrieval')
+print('PASS: clean startup, UI, local detection, empty knowledge base, document import, retrieval, graph communities, automatic routing')

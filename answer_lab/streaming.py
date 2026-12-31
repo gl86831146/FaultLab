@@ -34,8 +34,7 @@ def events(q,hits,summary,key,stop):
                 data=raw[5:].strip()
                 if not data:continue
                 if data==b'[DONE]':
-                    if not finish:break
-                    result=gen.finalize(''.join(parts),hits,finish if finish=='stop' else 'length',meta,start)
+                    result=gen.finalize(''.join(parts),hits,finish,meta,start)
                     yield packet('final',result=gen.public(result))
                     return
                 chunk=json.loads(data)

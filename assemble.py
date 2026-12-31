@@ -86,6 +86,10 @@ from adaptive_lab.integrate import inject as inject_adaptive
 s=inject_adaptive(s)
 from release_lab.integrate import inject as inject_release
 s=inject_release(s)
+from graph_lab.integrate import inject as inject_graph
+s=inject_graph(s)
+from semantic_lab.integrate import inject as inject_semantic
+s=inject_semantic(s)
 from ui_shell.integrate import inject as inject_ui_shell
 s=inject_ui_shell(s)
 bar='<span class="end" id="model"></span></div>'
@@ -112,6 +116,8 @@ s=s.replace('</body>', '''<script>
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 })();
 </script></body>''',1)
+from theme_lab.integrate import inject as inject_theme
+s=inject_theme(s)
 output=Path('index.html')
 tmp=output.with_suffix('.html.new')
 tmp.write_text(s,'utf8')

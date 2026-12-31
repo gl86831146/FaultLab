@@ -1,23 +1,28 @@
 <article class="ad-card" id="ad-panel">
-  <div class="ad-head"><div><div class="ad-kicker">FAULTLAB · V2.0</div><h3>自主研究 Agent</h3><p>选择公开记录、提出研究问题。智能体从实际工具结果出发，检查证据并决定下一步，最多执行 5 次工具。</p></div><span class="ad-tag" id="ad-agent-state">本地自主策略</span></div>
+  <div class="ad-head"><div><h3>新建研究任务</h3><p>选示例或数据，填写问题，启动后自动调用工具并核对证据。</p></div><span class="ad-tag" id="ad-agent-state">本地自主策略</span></div>
   <div class="ad-grid">
     <div class="ad-config">
       <div class="ad-examples"><button type="button" id="ad-bearing" class="ad-secondary">轴承诊断示例</button><button type="button" id="ad-diesel" class="ad-secondary">柴油机诊断示例</button></div>
-      <label for="ad-question">研究任务</label><textarea id="ad-question" rows="4" maxlength="500" placeholder="例如：分析轴承振动，判断可能故障并核对文献证据。"></textarea>
-      <label for="ad-goal">允许的任务范围</label><select id="ad-goal"><option value="diagnosis">综合诊断（信号、模型、文献）</option><option value="signal">信号分析与复核</option><option value="literature">文献检索与补充</option></select>
+      <label for="ad-question">研究任务</label><textarea id="ad-question" rows="3" maxlength="500" placeholder="例如：分析轴承振动，判断可能故障并核对文献证据。"></textarea>
       <label for="ad-source">公开数据记录</label><select id="ad-source"><option value="">读取中…</option></select>
       <label for="ad-channel">信号通道</label><select id="ad-channel"></select>
+      <label for="ad-mode">工具决策方式</label>
+      <select id="ad-mode"><option value="local">本地规则 · 无 API 费用</option><option value="single" disabled>DeepSeek 单次建议 · 最多 1 次</option><option value="tools" disabled>DeepSeek 多轮工具调用 · 最多 2 次</option></select>
+      <details class="ad-advanced" id="ad-advanced">
+       <summary>高级设置 <span>范围、模型、VMD、连接、经验</span></summary>
+       <div class="ad-advanced-body">
+      <label for="ad-goal">允许的任务范围</label><select id="ad-goal"><option value="diagnosis">综合诊断（信号、模型、文献）</option><option value="signal">信号分析与复核</option><option value="literature">文献检索与补充</option></select>
       <label for="ad-model">兼容诊断模型</label><select id="ad-model"><option value="">原有基线 · 排除所选记录组</option></select>
       <label class="ad-check"><input type="checkbox" id="ad-vmd">轴承信号执行 VMD</label>
       <div class="ad-actions"><button type="button" class="ad-secondary" id="ad-probe">检查 DeepSeek 连接</button></div>
       <p id="ad-network" class="ad-muted" role="status">仅读取模型列表以验证连接，不发送研究问题。</p>
-      <label for="ad-mode">工具决策方式</label>
-      <select id="ad-mode"><option value="local">本地规则 · 无 API 费用</option><option value="single" disabled>DeepSeek 单次建议 · 最多 1 次</option><option value="tools" disabled>DeepSeek 多轮工具调用 · 最多 2 次</option></select>
       <label for="ad-memory">历史经验 · 仅本地复用</label>
       <select id="ad-memory" disabled><option value="">独立执行</option></select>
       <p class="ad-muted" id="ad-memory-note">按数据记录、通道和任务范围匹配。所有证据重新计算。</p>
+       </div>
+      </details>
       <label class="ad-check ad-consent" id="ad-consent-box" hidden><input type="checkbox" id="ad-consent">同意本任务将问题、设备类型、候选工具、调用记录及有限指标摘要发给 DeepSeek，可能产生 API 费用。不会附带信号原始数组或论文原文。</label>
-      <p id="ad-config-note" class="ad-muted">默认仅本地处理。模型分布的复核阈值是启发式，不是故障置信度。</p>
+      <p id="ad-config-note" class="ad-muted">默认仅本地执行；授权远程工具决策可能产生 API 费用。</p>
       <div class="ad-actions"><button id="ad-start" type="button" class="ad-primary" disabled>启动自主研究</button><button id="ad-pause" type="button" class="ad-secondary" disabled>本步后暂停</button></div>
       <p id="ad-message" role="status" aria-live="polite" class="ad-muted">加载工具与数据…</p>
     </div>
@@ -26,12 +31,28 @@
       <div class="ad-track"><div id="ad-bar"></div></div>
       <div id="ad-outcome" class="ad-final" style="margin:0 0 14px" role="status" hidden></div>
       <div id="ad-forecast" class="ad-final" hidden></div>
-      <div id="ad-timeline" class="ad-timeline"><div class="ad-empty"><b>执行路径将根据结果生成</b><p>每次调用后显示观测、决策依据与下一动作；不填充虚假的推理记录。</p></div></div>
+      <div id="ad-timeline" class="ad-timeline"><div class="ad-empty"><b>执行路径将根据结果生成</b><p>启动后依次展示真实工具结果、决策依据及下一动作。完成后可查看报告和追问。</p></div></div>
       <div id="ad-final" hidden class="ad-final"></div>
       <div class="ad-actions"><button id="ad-resume" type="button" class="ad-primary" disabled>继续执行</button><button type="button" class="ad-secondary" id="ad-local-resume" hidden>仅本地继续</button><button id="ad-recover" type="button" class="ad-secondary" hidden>校验并本地恢复</button><button id="ad-report" type="button" class="ad-secondary" disabled>生成科研报告</button><button id="ad-export" type="button" class="ad-secondary" disabled>导出证据 JSON</button></div>
     </div>
   </div>
-  <div class="ad-history"><div><b>自主任务记录</b><p class="ad-muted">可继续暂停任务；服务中断后可校验并仅本地续跑一次，不重复已有动作。</p></div><select id="ad-history"><option value="">暂无记录</option></select><button id="ad-load" type="button" class="ad-secondary">查看</button><button id="ad-refresh" type="button" class="ad-secondary">刷新</button></div>
+  <details class="ad-history-fold"><summary>历史任务 · 查看、续跑与恢复</summary><div class="ad-history"><div><b>自主任务记录</b><p class="ad-muted">选择已保存任务，继续暂停或校验恢复；不会自动重复已有动作。</p></div><select id="ad-history"><option value="">暂无记录</option></select><button id="ad-load" type="button" class="ad-secondary">查看</button><button id="ad-refresh" type="button" class="ad-secondary">刷新</button></div></details>
+  <section id="ad-dialog" hidden aria-label="任务追问">
+    <div class="ad-head"><div><h3>围绕结果追问</h3><p id="ad-binding"></p></div><button type="button" class="ad-secondary" id="ad-notes">导出对话</button></div>
+    <div id="ad-turns" role="log" aria-live="polite"></div>
+    <div class="ad-actions">
+      <button type="button" class="ad-secondary" data-question="模型预测了什么？">模型预测</button>
+      <button type="button" class="ad-secondary" data-question="信号的 RMS 和异段差异如何？">信号对比</button>
+      <button type="button" class="ad-secondary" data-question="为什么需要复核？">复核依据</button>
+      <button type="button" class="ad-secondary" data-question="有哪些相关文献？">补查文献</button>
+      <button type="button" class="ad-secondary" data-question="下一步怎么验证？">下一步</button>
+    </div>
+    <textarea id="ad-follow" rows="2" aria-label="追问当前任务" maxlength="500" placeholder="针对本次结果提问，Ctrl + Enter 发送"></textarea>
+    <label class="ad-check"><input type="checkbox" id="ad-online">仅本轮使用 DeepSeek 文献解读。同意发送问题、任务与指标摘要、最近两轮节选及命中文献片段，可能产生 API 费用。</label>
+    <div class="ad-actions"><span class="ad-muted" id="ad-notice" role="status"></span><button type="button" id="ad-send" class="ad-primary">发送追问</button></div>
+  </section>
+</article>
+<!--WB_EVAL_SPLIT-->
   <details id="ad-eval">
     <summary>Agent 运行评测</summary>
     <div class="ad-actions">
@@ -49,18 +70,3 @@
       <p class="ad-muted">独立于上方历史统计。源项目中双击 AgentCheck.cmd 可重新运行，完成后点击「刷新评测」。</p>
     </details>
   </details>
-  <section id="ad-dialog" hidden aria-label="任务追问">
-    <div class="ad-head"><div><h3>围绕结果追问</h3><p id="ad-binding"></p></div><button type="button" class="ad-secondary" id="ad-notes">导出对话</button></div>
-    <div id="ad-turns" role="log" aria-live="polite"></div>
-    <div class="ad-actions">
-      <button type="button" class="ad-secondary" data-question="模型预测了什么？">模型预测</button>
-      <button type="button" class="ad-secondary" data-question="信号的 RMS 和异段差异如何？">信号对比</button>
-      <button type="button" class="ad-secondary" data-question="为什么需要复核？">复核依据</button>
-      <button type="button" class="ad-secondary" data-question="有哪些相关文献？">补查文献</button>
-      <button type="button" class="ad-secondary" data-question="下一步怎么验证？">下一步</button>
-    </div>
-    <textarea id="ad-follow" rows="2" aria-label="追问当前任务" maxlength="500" placeholder="针对本次结果提问，Ctrl + Enter 发送"></textarea>
-    <label class="ad-check"><input type="checkbox" id="ad-online">仅本轮使用 DeepSeek 文献解读。同意发送问题、任务与指标摘要、最近两轮节选及命中文献片段，可能产生 API 费用。</label>
-    <div class="ad-actions"><span class="ad-muted" id="ad-notice" role="status"></span><button type="button" id="ad-send" class="ad-primary">发送追问</button></div>
-  </section>
-</article>

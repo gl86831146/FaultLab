@@ -76,6 +76,9 @@ def research_report(r,replay,state,items):
     if rs=='verified':
         content.append(p('RAG 查询：'+ref['output']['query']))
         retrieval=ref['output'].get('retrieval')
+        if retrieval and retrieval.get('route'):
+            route=retrieval['route']
+            content.append(p('自动检索 · '+route['label']+' ｜ '+route['reason']))
         if retrieval:content.append(p('检索策略：'+retrieval['method']+'；语料 SHA-256：'+retrieval['library_sha256']))
         refs(content,ref['output']['hits'],ref['evidence_id'])
     elif ms=='verified':

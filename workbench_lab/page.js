@@ -108,8 +108,29 @@ $('open-model').onclick=()=>{if(active?.model)open('training','open-training',ac
 $('open-case').onclick=$('timeline').onclick=()=>{if(active)open('casework','open-case',active.id)};
 $('report-select').onchange=controls;$('report').onclick=()=>{if($('report-select').value)window.dispatchEvent(new CustomEvent('faultlab:report',{detail:$('report-select').value}))};
 $('ask').onclick=()=>{if($('ask').disabled)return;if(typeof pending!=='undefined'&&pending){say('请先等待正在运行的问答。');return}const sig=validEvidence('signal')?.evidence.output,m=validEvidence('model')?.evidence.output,refs=validEvidence('refs')?.evidence.output;const lines=['请复核公开记录的证据、局限和下一步实验建议，不要把数据标签当作预测。','数据编号：'+active.source.id+'；信号通道：'+active.channel.label,'任务：'+(active.turns.at(-1)?.question||'').slice(0,80),sig?'信号：'+(sig.stats||[]).slice(0,4).map(x=>x.join(' ')).join('；')+(sig.timed?'；真实时间戳':'；'+fmt(sig.fs)+' Hz'):'无已核验信号',m?'模型：'+String(m.title||'').slice(0,65)+'；'+String(m.split||'').slice(0,45):'无已核验模型',refs?'原始检索已保存 '+(refs.hits||[]).length+' 条片段；本次重新检索。':'无已核验文献'];newChat();document.getElementById('scope').value=active.source.kind==='bearing'?'轴承':'柴油机';const input=document.getElementById('prompt');input.value=lines.join('\n').slice(0,490);input.dispatchEvent(new Event('input'))};
-window.addEventListener('faultlab:workbench-source',e=>{pendingNav=e.detail;if(location.hash!=='#workbench')location.hash='workbench';else consumePending()});
-window.addEventListener('faultlab:workbench-case',e=>{pendingNav=typeof e.detail==='string'?{case_id:e.detail}:e.detail;if(location.hash!=='#workbench')location.hash='workbench';else consumePending()});
-window.addEventListener('hashchange',()=>{if(location.hash==='#workbench'){if(pendingNav){if(loaded)consumePending();else refresh()}else if(!creating)refresh()}else clearTimeout(timer)});
-if(location.hash==='#workbench')refresh();else controls();
+const tabs=[...document.querySelectorAll('#workbench [data-wb-view]')];
+let view='agent';
+function selectView(next,focus=false){
+ if(!tabs.some(t=>t.dataset.wbView===next))return;
+ view=next;
+ for(const t of tabs){const yes=t.dataset.wbView===next;t.setAttribute('aria-selected',String(yes));t.tabIndex=yes?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!yes;if(yes&&focus)t.focus()}
+ if(location.hash==='#workbench'){
+  if(next==='manual'&&!creating){if(pendingNav){if(loaded)consumePending();else refresh()}else if(!loaded)refresh()}
+  if(next==='eval'&&!loaded&&!creating)refresh();
+  window.dispatchEvent(new CustomEvent('faultlab:workbench-view',{detail:next}));
+ }
+}
+for(const [i,t] of tabs.entries()){
+ t.onclick=()=>selectView(t.dataset.wbView);
+ t.onkeydown=e=>{const ix=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;if(ix>=0){e.preventDefault();selectView(tabs[ix].dataset.wbView,true)}};
+}
+function openManual(detail){
+ pendingNav=detail;selectView('manual');
+ if(location.hash!=='#workbench')location.hash='workbench';
+}
+window.addEventListener('faultlab:workbench-primary',()=>selectView('agent'));
+window.addEventListener('faultlab:workbench-source',e=>openManual(e.detail));
+window.addEventListener('faultlab:workbench-case',e=>openManual(typeof e.detail==='string'?{case_id:e.detail}:e.detail));
+window.addEventListener('hashchange',()=>{if(location.hash==='#workbench'){if(pendingNav){selectView('manual');}else {selectView(view);if(view==='manual'&&loaded&&!creating)refresh()}}else clearTimeout(timer)});
+controls();
 })();

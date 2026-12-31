@@ -10,7 +10,7 @@ def inject(s):
     html=(HERE/'panel.html').read_text('utf8')
     css=(HERE/'panel.css').read_text('utf8')
     js=(HERE/'panel.js').read_text('utf8').replace('ACCEPTANCE_SNAPSHOT',json.dumps(data,ensure_ascii=False).replace('<',r'\u003c'))
-    for a,b in [('<div id="wb-counts" class="wb-counts"></div>','<div id="wb-counts" class="wb-counts"></div>'+html),('</style>',css+'\n</style>'),('window.onhashchange=navigate;',js+'\nwindow.onhashchange=navigate;')]:
+    for a,b in [('<!--WB_ACCEPTANCE_PANEL-->',html),('</style>',css+'\n</style>'),('window.onhashchange=navigate;',js+'\nwindow.onhashchange=navigate;')]:
         assert s.count(a)==1,a
         s=s.replace(a,b,1)
     return s

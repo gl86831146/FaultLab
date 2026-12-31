@@ -1,89 +1,142 @@
-# FaultLab · 机械故障诊断科研智能体
+# FaultLab | 机械故障诊断与文献检索科研智能体
 
-面向滚动轴承与柴油机故障检测的本地 Web 科研平台（V2.0）。基于 Python、FastAPI、传统机器学习、信号处理与 RAG，探索从数据到诊断及可追溯科研报告的流程。
+<p align="center">
+  <img src="docs/faultlab.svg" width="100%" alt="FaultLab — 轴承与柴油机故障诊断科研平台">
+</p>
 
-> 研究原型，不用于未经验证的工业实时决策。本仓库是原有 FaultLab V2.0 的便携源码发布版，而非新项目。默认不联网、不包含论文全文、数据原件、用户密钥或科研档案。
+<h3 align="center">把信号、模型预测和论文原文放进同一份可复核的实验报告</h3>
 
-## 功能
+<p align="center">
+  <img alt="FaultLab V2.0" src="https://img.shields.io/badge/FaultLab-V2.0-1e4785?style=flat-square">
+  <img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3568ab?style=flat-square&amp;logo=python&amp;logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-355678?style=flat-square">
+  <img alt="GraphRAG 局部与全局检索" src="https://img.shields.io/badge/GraphRAG-Local%20%2B%20Global-2b62b0?style=flat-square">
+  <img alt="CPU 基线" src="https://img.shields.io/badge/Training-CPU-eab249?style=flat-square&amp;labelColor=34465e">
+</p>
 
-| 模块 | 实现 |
-| --- | --- |
-| 科研工作台 / Agent | DeepSeek 可选工具选择、本地多轮执行、任务证据摘要、历史经验及运行评测 |
-| 信号处理 | 时域、FFT、包络谱、STFT、可选 VMD |
-| 故障检测 / 诊断 | 统计阈值、公开数据基线、模型预测 |
-| 模型训练 | CPU 随机森林、线性 SVM、独立组留出评估、模型持久化、跨设备批量对比 |
-| RAG | 文献管理、TF-IDF/LSA 与 BM25、检索评估、可选 DeepSeek |
-| 账号与权限 | SQLite 账号、管理员工作台与成员的个人文献问答空间 |
-| 实验管理 | 项目、报告、模型记录、审计及备份 |
+<p align="center">
+  <a href="#quickstart"><b>快速开始</b></a>　·　
+  <a href="#demo">演示流程</a>　·　
+  <a href="#architecture">系统架构</a>　·　
+  <a href="#evaluation">实测结果</a>　·　
+  <a href="docs/DATA.md">数据准备</a>　·　
+  <a href="docs/DEPLOYMENT.md">部署指南</a>
+</p>
 
-## V2.0 更新
+FaultLab 面向滚动轴承和柴油机两类设备。给定一条公开试验记录和一个研究问题，科研 Agent 可以调用信号分析、模型诊断及文献检索工具。每一步保留输入、结果摘要和证据编号，方便从报告回查实验条件和论文页码。
 
-- 多轮工具调用、授权远程决策与本地回退，过程可追溯。
-- 历史经验复用工具顺序，每次重新计算；不把旧结论当成新证据。
-- Agent 范围、预算及证据完整性评测，支持 JSON 导出。
-- 批量训练对比、流式问答、账号隔离及本地 SQLite 持久化。
-- 复现步骤与测试边界：[V2.0 验收说明](V2.0.md)。
+| 信号分析 | 模型实验 | 文献检索 | 科研 Agent |
+| :--- | :--- | :--- | :--- |
+| 查看波形、频谱与包络谱 | 按工况或试验组留出验证 | 从问题追溯到 PDF 原文 | 记录工具选择、执行与复核 |
+| FFT · STFT · VMD | SVM · 随机森林 | BM25 · GraphRAG · E5 | 本地策略 · 可选 DeepSeek |
 
-## 架构
-
-```mermaid
-flowchart TD
-  A[Browser / HTML CSS JS] --> B[FastAPI / Uvicorn]
-  B --> C[Signal analysis]
-  B --> D[Machine learning]
-  B --> E[Local RAG]
-  B --> F[Research Agent and archives]
-  E -. optional .-> G[DeepSeek API]
-  C --> H[Local datasets]
-  D --> H
-  E --> I[Local documents and index]
-  F --> J[Private experiments / reports]
-  B --> K[SQLite accounts and personal document spaces]
-```
-
+<a id="quickstart"></a>
 ## 快速开始
 
-Python 3.12（原版验证环境：Windows Python 3.12.7）。
+**首次体验只需 Python 3.12。** 安装依赖后，模拟信号检测和本地文献检索无需 GPU 或 API 密钥。克隆私有仓库需要相应的 GitHub 访问权限。
 
 ```bash
 git clone https://github.com/gl86831146/FaultLab.git
 cd FaultLab
 python -m venv .venv
-# Linux: source .venv/bin/activate
-# Windows PowerShell: .\.venv\Scripts\Activate.ps1
+```
+
+在 Windows PowerShell 中运行 `.\.venv\Scripts\Activate.ps1`，在 Linux 或 macOS 中运行 `source .venv/bin/activate`。随后执行以下命令。
+
+```bash
 python -m pip install -r requirements.txt
 python assemble.py
 python -m uvicorn app:app --host 127.0.0.1 --port 8766
 ```
 
-打开 http://127.0.0.1:8766 。也可在激活 Python 环境后使用 Windows 的 Start.cmd。
+打开 [本地工作台](http://127.0.0.1:8766/#workbench)，使用期间保留终端窗口。Windows 用户在已激活的环境中也可以运行 `Start.cmd`。
 
-**干净仓库无需论文即可启动；模拟故障检测及自有 CSV/XLSX 数据处理可直接体验。** 公开数据训练/自动诊断需先准备公开数据，文献检索需导入合法可用的文献。复现旧实验需额外迁移自己的可信档案；不包含私人工作台验收档案；包含固定公开样本与人工文本流程的历史测试摘要。原版的历史统计并不代表新安装的实时统计。
+> **从空库开始**　先进入「故障检测」选择模拟轴承信号，再到「文献管理」导入可提取文字的 PDF 或 UTF-8 文本。仓库不包含论文全文、原始数据集、私有对话、模型权重或 API 密钥。
 
-### 数据集
+<a id="demo"></a>
+## 演示流程
 
-- Case Western Reserve University Bearing Data Center：<https://engineering.case.edu/bearingdatacenter>，16 条轴承记录。
-- Marine Engine Fault，Zenodo：<https://doi.org/10.5281/zenodo.19857425>，15 条柴油机台架试验。
-- `data_manifest.json` 记录所需的 17 个文件位置与原版 SHA-256。
+### 复核一次轴承诊断
 
-已有原版数据的用户可执行（Windows 或 Linux）：
+1. 根据[数据清单](data_manifest.json)准备 CWRU 数据，在「科研工作台」选择轴承诊断示例，核对记录、负载和驱动端通道。
+2. 选择本地模式，输入「结合包络谱和模型结果，说明判断内圈故障的依据与局限」，启动研究任务。
+3. 展开执行记录，核对信号统计、独立留出预测和文献页码。若没有合适的论文，保留证据不足的提示。
+4. 打开科研报告，从证据编号返回原始实验。模型窗口投票比例只描述这条记录上的预测分布。
 
-```bash
-python scripts/import_assets.py --from "原版FaultLab所在目录"
-python scripts/import_assets.py
+### 观察 Agent 如何选择检索方法
+
+进入「文献检索」或「智能问答」，在检索方式中选择 **Agent 自动选择**。新建自主研究任务的文献工具已接入相同的本地规则。
+
+| 试着提问 | 首选策略 | 可以核对的证据 |
+| :--- | :--- | :--- |
+| 如何区分轴承内圈与外圈故障的包络谱？ | 局部搜索 | 具体实体、一至两跳关系和逐条原句 |
+| 柴油机故障检测的常用技术有哪些？ | 全局搜索 | 不同研究主题、论文出处与去重页码 |
+| 查找柴油机失火相关论文的原文 | 多路融合 | 关键词匹配、召回排名和原始片段 |
+
+如果图谱没有足够的相关证据，系统保留融合结果。可以在「知识图谱」展开「研究主题」查看自动形成的社区。普通文献检索与智能问答保留原有默认策略，语义融合可单独选用。
+
+<a id="architecture"></a>
+## 系统架构
+
+```mermaid
+flowchart TB
+    UI["科研工作台 · 智能问答 · 文献检索"] --> API["FastAPI"]
+    API --> A["科研 Agent"]
+    API --> R["检索策略选择"]
+    A --> S["信号处理"]
+    A --> M["模型训练与留出预测"]
+    A --> R
+    R --> F["多路融合"]
+    R --> G["实体路径与社区检索"]
+    R -. 手动选择 .-> V["E5 · FAISS · 重排序"]
+    F --> P["带页码的论文片段"]
+    G --> P
+    V --> P
+    P -. 授权问答 .-> L["DeepSeek"]
+    S --> E["实验档案与科研报告"]
+    M --> E
+    P --> E
 ```
 
-也可依照 [数据准备说明](docs/DATA.md) 从数据提供方获得文件并验证。请遵守数据使用条件。本仓库不重新分发数据和论文原件。
+- **多路融合**结合 BM25、TF-IDF 与 LSA 的排名以及双语领域词表，按论文和页码去重。
+- **图谱检索**区分规则抽取的候选关系与同句共现。加权贪心模块度算法将相关术语分组，全局搜索再从相关社区选取原文。当前采用本地抽取式摘要，未实现大模型社区报告的 Map-Reduce 生成。
+- **科研 Agent**按任务范围调用工具，最多执行 5 次。远程工具选择需要另行授权，检索分流本身不消耗模型额度。
 
-### DeepSeek
+<a id="evaluation"></a>
+## 实测结果
 
-复制 .env.example 为 .env，自己在本机填写 DEEPSEEK_API_KEY；需要联网生成时设置 FAULTLAB_OFFLINE=0（Docker Compose）或不要设置为 1（原生启动）。Windows 也可运行 ConfigureKey.cmd。不要将密钥提交到 Git。问答可能产生费用。
+在同一份本地文献库上测试 **10 篇论文、191 页、1,108 个文本块**。23 道题分为 8 道开发题、12 道留出题和 3 道库外对照。下表仅统计 12 道留出题。
 
-### 云服务器
+| 检索方式 | Hit@5 | MRR@5 | 页召回率@5 |
+| :--- | ---: | ---: | ---: |
+| 多路融合 | 91.67% | 0.632 | 58.89% |
+| 原图谱检索 | 91.67% | 0.628 | 55.83% |
+| 增强图谱试验 | 91.67% | 0.628 | 57.50% |
+| 局部搜索 | 91.67% | 0.628 | 69.72% |
+| 全局搜索 | 91.67% | 0.632 | 70.00% |
+| Agent 自动选择 | 91.67% | 0.628 | 69.72% |
+| E5 融合与重排序 | 83.33% | 0.542 | 54.72% |
 
-推荐 Linux 虚拟机，2 vCPU / 4 GiB RAM 起步，20–30 GB 磁盘。CPU 基线可运行，不强制 GPU。优先使用 SSH 隧道访问，而非直接开放应用端口。见 [部署说明](docs/DEPLOYMENT.md)。
+Hit@5 统计前五条中至少出现一个标注页的问题比例。MRR@5 衡量首个正确页的排名。页召回率按题计算已找回的标注页比例，再取平均值。自动检索在 3 道库外对照中均未返回片段。
 
-## 测试
+> 这组题已用于多轮开发验证，题量小且偏向具体问题。结果仅反映当前语料的页级检索表现。回答是否忠实、综述是否完整、模型能否跨设备使用，都需要单独验证。
+
+原始文献由使用者自行准备。运行[检索对照评估](http://127.0.0.1:8766/#rageval)前，请核对[标注来源](rag_lab/gold_sources.json)。[工作流验收记录](adaptive_lab/last_check.json)另行覆盖 12 项任务，使用公开信号、真实基线模型与人工检索样例。
+
+## 数据与可选组件
+
+| 资源 | 用途 | 准备方式 |
+| :--- | :--- | :--- |
+| [CWRU Bearing Data Center](https://engineering.case.edu/bearingdatacenter) | 16 条轴承记录，按负载留出 | [数据目录与校验](docs/DATA.md) |
+| [Marine Engine Fault](https://doi.org/10.5281/zenodo.19857425) | 15 条柴油机台架试验，按试验留出 | 保留原始 ZIP，按清单核验 |
+| E5 + FAISS + Cross-Encoder | 可选 CPU 语义检索 | 已导入文献后运行 `python -m semantic_lab.setup`，预留 3 GiB 空间 |
+| DeepSeek | 流式回答、可选工具选择 | 将 `.env.example` 复制为 `.env`，在本机填写密钥，按需启用联网 |
+
+已有可信的本地数据目录时，运行 `python scripts/import_assets.py --from "原版FaultLab目录"`，再运行 `python scripts/import_assets.py` 校验。文献库有变动后需重建语义索引。
+
+远程问答会将问题和命中的片段发送给模型服务，可能产生费用。部署前请阅读[安全说明](SECURITY.md)与[部署指南](docs/DEPLOYMENT.md)。
+
+## 开发与验证
 
 ```bash
 python -m pip install -r requirements-dev.txt
@@ -91,34 +144,36 @@ python assemble.py
 python scripts/smoke.py
 python -m signal_lab.test_core
 python -m account_lab.test_accounts
-# 以下需要全部公开数据：
-python -m training_lab.test_training
-python -B check_v20.py
+```
+
+<details>
+<summary><b>已准备公开数据和匹配的本地文献库？展开完整测试命令</b></summary>
+
+```bash
+python -B -m graph_lab.test_graph
+python -B -m graph_lab.test_community
+python -B -m graph_lab.test_search_modes
+python -B -m graph_lab.test_auto
+python -B -m training_lab.test_training
 python -B adaptive_lab/benchmark_local.py
 ```
 
-## 项目结构
+图谱与自动选择测试使用真实本地文献，在线生成环节采用模拟响应。完整复测条件见 [V2.0 验收说明](V2.0.md)。
 
-```text
-app.py / routes.py     Web 服务、RAG 接口
-assemble.py            构建 HTML 前端
-signal_lab/            信号处理
-dataset_lab/           数据管理
-training_lab/          模型训练和推理
-agent_lab/             自动诊断
-workflow_lab/          科研任务与工具
-adaptive_lab/          自主 Agent、经验与评测
-account_lab/           SQLite 和账号权限
-deploy_lab/            隔离 Docker 构建与验收
-rag_lab/ / answer_lab/ 检索与回答评估
-report_lab/            证据报告
-maintenance_lab/       审计、备份及恢复
-private/               本地文献、科研数据、模型（Git 忽略）
-docs/                  部署、数据及使用说明
-```
+</details>
 
-## 边界与致谢
+## 项目导航
 
-本项目学习参考 [Datawhale All-in-RAG](https://github.com/datawhalechina/all-in-rag) 的 RAG 学习路径，并针对轴承和柴油机领域自行扩展。仅发布 FaultLab 源码，不镜像整个教程仓库。第三方数据、文献及依赖权利归相应权利人；本项目尚未选定开放源代码许可证，默认以私有仓库维护，后续经权利核查再决定公开许可。模型结果仅适用于具体基准数据与评估划分。
+| 目录 | 职责 |
+| :--- | :--- |
+| [adaptive_lab](adaptive_lab/) · [workflow_lab](workflow_lab/) | 工具决策、证据校验、任务档案 |
+| [graph_lab](graph_lab/) · [rag_lab](rag_lab/) · [semantic_lab](semantic_lab/) | 图谱与社区、融合检索、向量索引 |
+| [signal_lab](signal_lab/) · [training_lab](training_lab/) | 信号分析、训练与独立留出评估 |
+| [answer_lab](answer_lab/) · [report_lab](report_lab/) | 流式回答、引用检查与报告导出 |
+| [account_lab](account_lab/) · [deploy_lab](deploy_lab/) | SQLite 账号与文献空间、Docker 部署 |
 
-维护账号：[@gl86831146](https://github.com/gl86831146)。
+## 致谢与使用边界
+
+项目学习参考 [Datawhale · All-in-RAG](https://github.com/datawhalechina/all-in-rag) 的检索增强生成学习路径。感谢公开数据集的维护者。第三方数据、模型及论文按各自授权使用。本仓库尚未指定开源许可证，研究原型仅用于学习与实验，现场设备决策需另行验证。
+
+维护者 [@gl86831146](https://github.com/gl86831146)　·　[更新记录](CHANGELOG.md)　·　[安全说明](SECURITY.md)

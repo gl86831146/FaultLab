@@ -79,6 +79,10 @@ def start(question:str=Form(...),source:str=Form(...),channel:str=Form(...),goal
         if memory_id and remote_enabled:raise HTTPException(400,'复用历史步骤时请选择本地模式。')
         memory=experience.select(memory_id,source,channel,goal,memory_digest) if memory_id else None
         r=w.start(question=question,source=source,channel=channel,tools_json=json.dumps(allowed),vmd=vmd,planner='manual',plan_id='',x_local='1',model_id=model_id)
+        if 'refs' in allowed:
+            from graph_lab import auto
+            r['manifest']['retrieval']['method']=auto.VERSION
+            r['manifest']['code'].update({name:w.hashfile(w.ROOT/name) for name in auto.FILES})
         r['steps']=[]
         r['planner']={'type':'adaptive-deepseek' if remote_enabled else 'adaptive-local','model':w.MODEL if remote_enabled else None,'plan_id':None}
         r['manifest']['code'].update({f'adaptive_lab/{n}':w.hashfile(w.ROOT/'adaptive_lab'/n) for n in ('router.py','policy.py','remote.py','function_calls.py','experience.py')})
@@ -91,7 +95,11 @@ def start(question:str=Form(...),source:str=Form(...),channel:str=Form(...),goal
         return forecast(r)
 
 def build_params(r,action):
-    if action in ('signal','model','refs'):return w.params_for(r,action)
+    if action in ('signal','model'):return w.params_for(r,action)
+    if action=='refs':
+        p=w.params_for(r,action)
+        p['intent']=r['question'][:500]
+        return p
     if action=='signal_check':
         s=next(s for s in r['steps'] if s['tool']=='signal')['output']
         p=w.params_for(r,'signal')
@@ -99,6 +107,7 @@ def build_params(r,action):
         return p
     if action=='refs_retry':
         p=w.params_for(r,'refs')
+        p['retry']=True
         p['q']='轴承 滚动轴承 振动 包络谱 特征频率 内圈 外圈 bearing envelope spectrum' if r['source']['kind']=='bearing' else '柴油机 微弱故障 多变量 状态监测 异常检测 diesel engine condition monitoring'
         return p
     raise ValueError('Unknown action')

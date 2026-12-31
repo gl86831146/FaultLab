@@ -46,9 +46,9 @@ function controls(){chatControls();const goal=$a('goal').value,s=src(),lock=busy
  const a=current?.adaptive, canCall=a?.remote_enabled&&!a.remote_stop&&a.remote_attempts<(a.remote_limit||1)&&a.status==='ready';
  $a('local-resume').hidden=!canCall||busy;
  $a('resume').textContent=canCall?'继续执行（可能调用 API）':'继续执行';
- $a('pause').disabled=!busy||pause;$a('resume').disabled=busy||current?.adaptive.status!=='ready';
+ $a('pause').hidden=!busy;$a('pause').disabled=!busy||pause;$a('resume').hidden=current?.adaptive.status!=='ready';$a('resume').disabled=busy||current?.adaptive.status!=='ready';
  $a('recover').hidden=!a?.forecast?.recoverable;$a('recover').disabled=busy;
- $a('report').disabled=busy||!current?.steps.some(s=>s.state==='done');$a('export').disabled=busy||!current;
+ $a('report').hidden=!current?.steps.some(s=>s.state==='done');$a('report').disabled=busy||!current?.steps.some(s=>s.state==='done');$a('export').hidden=!current;$a('export').disabled=busy||!current;
  for(const k of ['history','load','refresh'])$a(k).disabled=busy;
 }
 async function refreshModels(){const i=++modelSeq,s=src();loading=true;models=[];$a('model').replaceChildren(new Option('原有基线 · 排除所选记录组',''));controls();try{if(s){const j=await api('/workflow/models?source='+encodeURIComponent(s.id));if(i!==modelSeq)return;models=j.models;$a('model').replaceChildren(new Option('原有基线 · 排除所选记录组',''),...models.map(m=>new Option(m.name+' · '+m.group,m.id)));$a('model').value=''}}catch(err){if(i===modelSeq)say('兼容模型读取失败，可使用原有基线。'+err.message,true)}finally{if(i===modelSeq){loading=false;controls()}}}
@@ -72,7 +72,7 @@ function render(){if(!current){controls();return}openChat();const a=current.adap
  if(d.call_id)box.append(e('p','调用编号 '+d.call_id,'ad-muted'));
  if(d.remote_note)box.append(e('small',d.remote_note));if(s?.error)box.append(e('p',s.error,'ad-error'));
  const observed=observation(d.review);if(observed.length){const det=e('details');det.open=d.number===a.decisions.length;det.append(e('summary','实际观察与复核反馈'));for(const line of observed)det.append(e('p',line));box.append(det)}
- if(s?.state==='done'&&s.output){const o=s.output;if(s.tool==='model')box.append(e('p',o.title));if(s.tool==='refs')box.append(e('small','本次命中 '+(o.hits||[]).length+' 个片段'));box.append(e('small','证据 SHA-256 '+String(s.summary_sha256||'').slice(0,16)+'…'))}b.append(box)}
+ if(s?.state==='done'&&s.output){const o=s.output;if(s.tool==='model')box.append(e('p',o.title));if(s.tool==='refs'){const route=o.retrieval?.route;if(route)box.append(e('p','自动检索 · '+route.label+' ｜ '+route.reason));box.append(e('small','本次命中 '+(o.hits||[]).length+' 个片段'))}box.append(e('small','证据 SHA-256 '+String(s.summary_sha256||'').slice(0,16)+'…'))}b.append(box)}
  if(!a.decisions.length)b.append(e('div','任务已创建，等待首次实际工具调用。','ad-empty'));
  const final=$a('final');final.hidden=!a.final;final.replaceChildren();if(a.final){final.dataset.state=a.final.status;final.append(e('h4',a.final.message));if(a.final.issues?.length){const ul=e('ul');for(const x of a.final.issues)ul.append(e('li',x));final.append(ul)}for(const l of a.final.limitations||[])final.append(e('p',l,'ad-muted'))}controls()}
 async function loop(localOnly=false){if(busy||!current||current.adaptive.status!=='ready')return;busy=true;pause=false;controls();try{for(let i=0;i<6&&current.adaptive.status==='ready'&&!pause;i++){say('智能体正在根据证据选择并执行下一项工具…');current=await api('/adaptive/advance',{run_id:current.id,local_only:localOnly,expected_step:current.adaptive.decisions.length});render()}say(pause?'已在安全动作边界暂停，可继续执行。':current.adaptive.remote_stop||(current.adaptive.final?.message||'执行状态已同步。'),!!current.adaptive.remote_stop)}catch(err){say('请求未完成：'+err.message+'。请查看历史记录，避免重复调用。',true);try{current=await api('/adaptive/run/'+current.id);render()}catch{}}finally{busy=false;controls();await history();refreshMemory();refreshEvaluation()}}

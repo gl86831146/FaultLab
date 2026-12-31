@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0 — 2026-12-31 · Evidence graph and retrieval routing
+
+- Added bilingual entity types, scoped communities, local and global evidence search.
+- Added inspectable rule-based routing to the Agent, search and chat.
+- Added optional E5, FAISS and cross-encoder retrieval, with separate evaluation.
+- Refreshed the workbench, navigation, answer status messages and project documentation.
+
+
 ## 2.0 — research agent release
 
 - Multi-round tool selection, optional DeepSeek decision-making, and deterministic local fallback.

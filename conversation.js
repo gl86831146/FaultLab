@@ -129,8 +129,11 @@ function draft(m){
   if(near&&m.chat===active)stream.scrollTop=stream.scrollHeight
  };m.update();return box
 }
+function chatStrategy(){return $('chat-fusion').checked?'fusion':'active'}
+function answerReportable(m){return !m.audit||['numbering_valid','model_abstention'].includes(m.audit.state)}
+function answerRetryable(m){return ['incomplete','empty','invalid_refs','missing_refs'].includes(m.audit?.state)&&m.audit.finish_reason!=='content_filter'}
 async function receiveAnswer(m,body){
- const streaming=$('fl-stream').checked, suffix=$('chat-fusion').checked?'?strategy=fusion':'';
+ const streaming=m.streaming??$('fl-stream').checked, suffix='?strategy='+encodeURIComponent(m.strategy||chatStrategy());
  const opts={method:'POST',headers:{'X-Local':'1'},body,signal:m.controller.signal};
  let resp=await fetch((streaming?'/ask/stream':'/ask')+suffix,opts);
  if(streaming&&resp.status===404){
@@ -162,10 +165,16 @@ function reply(m){
  if(m.audit){
   const a=m.audit,labels={numbering_valid:'引用编号已核验 · 结论仍需核对原文',model_abstention:'模型提示证据不足 · 需核对',no_hits:'未检索到文献 · 未调用模型',missing_refs:'回答无有效引用',invalid_refs:'存在无效引用编号',incomplete:'生成未完成',empty:'模型未返回正文'};
   const audit=el('div','answer-audit'+(a.state==='numbering_valid'?'':' warn'),labels[a.state]||'引用状态待核验');
-  if(a.cited_ids?.length)audit.append(el('span','','有效编号：'+a.cited_ids.join('、')));
+  if(a.cited_ids?.length&&answerReportable(m))audit.append(el('span','','有效编号：'+a.cited_ids.join('、')));
+  if(a.state==='incomplete'){
+   const reasons={length:'输出达到上限',content_filter:'模型服务内容审核',tool_calls:'意外工具调用',stop:'正常结束'};
+   audit.append(el('span','','原因：'+(reasons[a.finish_reason]||(a.finish_reason?'异常结束':'缺少结束标记'))));
+  }
+  if(Number.isInteger(m.usage?.completion_tokens))audit.append(el('span','','输出 '+m.usage.completion_tokens+(m.max_tokens?' / '+m.max_tokens:'')+' Tokens'));
   box.append(audit)
  }
  const actions=el('div','actions')
+ if(answerRetryable(m)){const retry=button('重新生成',()=>retryAnswer(m));retry.title='再次发送请求，可能产生 API 费用';retry.disabled=!!pending;actions.append(retry)}
  if(m.hits.length)actions.append(button('参考片段 · '+m.hits.length,()=>cite(m.hits,0),'book'))
  const cp=button('复制回答',async()=>{try{await navigator.clipboard.writeText(m.answer);cp.textContent='已复制'}catch{cp.textContent='请手动复制'}},'copy')
  actions.append(cp);box.append(actions);return box
@@ -174,7 +183,7 @@ function paint(){
  const turns=active?.turns||[],waiting=pending&&pending.chat===active,empty=!turns.length&&!waiting
  $('chat').classList.toggle('empty',empty);$('welcome').hidden=$('suggestions').hidden=!empty
  $('messages').replaceChildren();$('attached').hidden=!$('include').checked;caseDock()
- for(const m of [...turns,...(waiting?[pending]:[])]){
+ for(const m of [...turns.filter(t=>!(waiting&&pending.retryTarget===t)),...(waiting?[pending]:[])]){
  const block=el('div','turn'),meta=el('div','meta','FaultLab');meta.prepend(icon('pulse'))
  block.append(el('div','bubble',m.q),meta)
  if(m===pending)block.append(draft(m))
@@ -202,11 +211,11 @@ async function send(){
  if(!active)active={turns:[]}
  const chat=active,controller=new AbortController()
  pending={chat,q,controller,phase:$('fl-stream').checked?'正在检索本地文献…':'正在检索并生成整段回答…'};$('prompt').value='';$('prompt').style.height='';paint()
- const b=new FormData(),last=chat.turns.slice(-2)
+ const b=new FormData(),usable=chat.turns.filter(answerReportable),last=usable.slice(-2)
  const short=last.length&&(q.length<12||/^(那|它|这|继续|上面|上述|具体|为什么|如何理解)/.test(q))
  const diagnostic=chat.diagnosis
  const topic=diagnostic?(diagnostic.device==='轴承'?'轴承 振动 包络谱 故障诊断':'柴油机 多元统计 微弱故障'):''
- b.append('q',diagnostic?q.slice(0,460)+'\n检索主题：'+topic:short?q+'\n上文主题：'+chat.turns[0].q.slice(0,60)+' '+last.at(-1).q.slice(0,60):q);b.append('kind',kind)
+ b.append('q',diagnostic?q.slice(0,460)+'\n检索主题：'+topic:short?q+'\n上文主题：'+usable[0].q.slice(0,60)+' '+last.at(-1).q.slice(0,60):q);b.append('kind',kind)
  let summary=''
  if($('include').checked&&!$('report').hidden)summary=[$('source').textContent,signal.name,$('meta').textContent,$('stats').textContent,$('interval').textContent].join(' ').slice(0,200)
  if(diagnostic&&last.length){
@@ -216,16 +225,46 @@ async function send(){
  }
  else if(last.length)summary+='\n以下为历史对话，仅用于理解追问，引用编号以本轮为准：'+last.map(x=>x.q.slice(0,60)+' / '+x.answer.slice(0,110)).join('\n')
  if(summary)b.append('summary',summary)
+ const context={q:String(b.get('q')),kind,summary,strategy:chatStrategy()}
+ pending.strategy=context.strategy;pending.streaming=$('fl-stream').checked;
+ await completeAnswer(pending,b,context,null)
+}
+async function completeAnswer(task,b,context,snap,retryTarget=null){
+ const {chat,q,controller}=task;
  try{
- const a=await receiveAnswer(pending,b)
- if(controller.signal.aborted)throw new DOMException('stopped','AbortError')
- chat.turns.push({q,kind,...a});sessions=[chat,...sessions.filter(x=>x!==chat)].slice(0,25);remember()
- if(a.generated===true||(a.generated===undefined&&a.hits.length))put('model','DeepSeek · 已响应')
+  const a=await receiveAnswer(task,b)
+  if(controller.signal.aborted)throw new DOMException('stopped','AbortError')
+  const turn={q,kind:context.kind,...a,snapshot:snap,strategy:context.strategy};
+  if(answerRetryable(turn))turn.retry_request=context;
+  const index=chat.turns.indexOf(retryTarget);
+  if(index>=0&&index===chat.turns.length-1)chat.turns[index]=turn;
+  else chat.turns.push(turn);
+  sessions=[chat,...sessions.filter(x=>x!==chat)].slice(0,25);remember()
+  if(a.generated===true||(a.generated===undefined&&a.hits.length))
+    put('model',answerReportable(a)?'DeepSeek · 已响应':'DeepSeek · 未完成有效回答')
  }catch(e){
- const msg=e.name==='AbortError'?'已停止生成，草稿未保存。已发送的请求可能产生费用。':e instanceof TypeError?'本地服务连接中断，请运行 Start.cmd 后重试。':e.message
- if(active===chat&&!$('prompt').value)$('prompt').value=q
- $('alert').hidden=false;put('alert',msg)
+  const msg=e.name==='AbortError'?'已停止生成，草稿未保存。已发送的请求可能产生费用。':e instanceof TypeError?'本地服务连接中断，请运行 Start.cmd 后重试。':e.message
+  if(!retryTarget&&active===chat&&!$('prompt').value)$('prompt').value=q
+  $('alert').hidden=false;put('alert',msg)
  }finally{pending=null;paint()}
+}
+async function retryAnswer(m){
+ if(pending||!active?.turns.includes(m)||!answerRetryable(m)||window.offline)return;
+ const chat=active;
+ let context=m.retry_request;
+ if(!context){
+  const d=chat.diagnosis,topic=d?(d.device==='轴承'?'轴承 振动 包络谱 故障诊断':'柴油机 多元统计 微弱故障'):'';
+  context={q:d?m.q.slice(0,460)+'\n检索主题：'+topic:m.q,kind:m.kind||'全部',
+   summary:d?caseText(d):m.snapshot?brief(m.snapshot).slice(0,260):'',
+   strategy:m.strategy||(m.hits?.some(h=>h.graph_origin)?'graph':m.hits?.some(h=>h.ranks)?'fusion':chatStrategy())};
+ }
+ if(!confirm((m.retry_request?'按原问题、检索范围和上下文重新执行。':'此旧记录未保存完整请求上下文，将按原问题和可恢复的检索条件重新执行。')+' 本次会再次调用 DeepSeek，可能产生 API 费用。是否继续？'))return;
+ const b=new FormData();b.append('q',context.q);b.append('kind',context.kind);if(context.summary)b.append('summary',context.summary);
+ $('alert').hidden=true;
+ const controller=new AbortController(),replace=chat.turns.at(-1)===m;
+ pending={chat,q:m.q,controller,strategy:context.strategy,streaming:$('fl-stream').checked,
+  retryTarget:replace?m:null,phase:'正在重新检索并生成回答…'};
+ paint();await completeAnswer(pending,b,context,m.snapshot||null,m)
 }
 $('send').onclick=send
 $('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();if(!pending)send()}}

@@ -69,3 +69,18 @@
 #workbench .wb-boundary strong{font-size:13px}
 @media(max-width:1100px){#workbench .wb-layout{grid-template-columns:1fr}}
 @media(max-width:620px){#workbench .wb-formgrid,#workbench .wb-context-grid{grid-template-columns:1fr}#workbench .wb-pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}#workbench .wb-pipeline .wb-stage:last-child{grid-column:1/-1}#workbench .wb-project .wb-actions{padding-top:0}#workbench .wb-card{padding:12px}#workbench .wb-counts{gap:6px}#workbench .wb-metric{padding:9px}#workbench .wb-metric b{font-size:22px}}
+
+/* Focused workbench: only the selected view is displayed. */
+#workbench [hidden]{display:none!important}
+#workbench .wb-tabs{display:flex;align-items:stretch;gap:5px;padding:5px;border:1px solid var(--wb-line);background:#eaf1f3;border-radius:11px;margin:0 0 16px}
+#workbench .wb-tabs button{flex:1;min-width:0;background:transparent;color:#49636e;border-color:transparent;text-align:left;padding:10px 13px;box-shadow:none}
+#workbench .wb-tabs button strong,#workbench .wb-tabs button small{display:block}
+#workbench .wb-tabs button strong{font-size:14px}#workbench .wb-tabs button small{font-size:11px;font-weight:400;margin-top:3px;color:#6b8088}
+#workbench .wb-tabs button[aria-selected=true]{background:#fff;border-color:#c9dfe0;color:#08766e;box-shadow:0 1px 4px #102d3510}
+#workbench .wb-tabs button:focus-visible{outline:2px solid #087e75;outline-offset:2px}
+#workbench .wb-optional{border:1px solid var(--wb-line);border-radius:9px;padding:11px 13px;margin:12px 0;background:#fff}
+#workbench .wb-optional summary{font-size:13px;font-weight:650;cursor:pointer}
+#workbench .wb-optional[open]>summary{margin-bottom:8px}
+#workbench #ad-eval{background:white;border:1px solid var(--wb-line);border-radius:12px;padding:16px;margin:12px 0}
+#workbench #ad-eval>summary{font-size:15px}
+@media(max-width:560px){#workbench .wb-tabs{gap:2px;padding:4px}#workbench .wb-tabs button{padding:8px 5px;text-align:center}#workbench .wb-tabs button strong{font-size:12px}#workbench .wb-tabs button small{font-size:10px}}

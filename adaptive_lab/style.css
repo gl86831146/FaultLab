@@ -22,3 +22,28 @@
 .ad-eval-line{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:8px;padding:10px 0;border-top:1px solid #e4eded;overflow-wrap:anywhere}
 #ad-forecast{margin:0 0 14px}#ad-forecast p{margin:4px 0}
 @media(max-width:750px){.ad-eval-line{grid-template-columns:1fr 1fr;font-size:12px}}
+
+/* Routine inputs stay visible; secondary knobs and history are opt-in. */
+#ad-panel .ad-advanced{border-top:1px solid #d9e5e8;border-bottom:1px solid #d9e5e8;margin:8px 0;padding:9px 0}
+#ad-panel .ad-advanced summary,#ad-panel .ad-history-fold summary{font-size:13px;font-weight:650;color:#176c67;cursor:pointer}
+#ad-panel .ad-advanced summary span{font-size:11px;font-weight:400;color:#667d87;margin-left:6px}
+#ad-panel .ad-advanced-body{display:flex;flex-direction:column;gap:4px;padding:8px 0 0}
+#ad-panel .ad-history-fold{border-top:1px solid #dce7e9;padding-top:12px;margin-top:14px}
+#ad-panel .ad-history-fold .ad-history{margin-top:7px;border-top:0;padding-top:4px}
+#ad-panel .ad-config{gap:4px}
+#ad-panel .ad-config textarea{min-height:76px}
+#ad-panel .ad-examples{margin-top:0}
+#ad-panel details:not([open])>.ad-advanced-body,#ad-panel details:not([open])>.ad-history{display:none}
+
+/* Keep the primary action above the fold on common desktop displays. */
+#ad-panel{padding:17px}
+#ad-panel .ad-grid{align-items:start;gap:13px}
+#ad-panel .ad-head{margin-bottom:10px}
+#ad-panel .ad-config{padding:12px;gap:3px}
+#ad-panel .ad-config textarea{min-height:68px}
+#ad-panel .ad-actions,#ad-panel .ad-examples{margin:4px 0}
+#ad-panel .ad-config label{margin-top:2px}
+#ad-panel .ad-config .ad-primary{min-height:40px}
+#ad-panel .ad-run .ad-actions:has(>button:not([hidden])){margin-top:10px}
+#ad-panel .ad-run .ad-actions:not(:has(>button:not([hidden]))){display:none}
+@media(max-width:600px){#ad-panel{padding:12px}#ad-panel .ad-config{padding:10px}}

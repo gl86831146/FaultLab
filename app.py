@@ -114,6 +114,8 @@ from adaptive_lab.dialog import router as dialog_router
 app.include_router(dialog_router)
 from answer_lab.streaming import router as stream_router
 app.include_router(stream_router)
+from semantic_lab.router import router as semantic_router
+app.include_router(semantic_router)
 from account_lab.router import Gate,router as account_router
 app.include_router(account_router)
 app.add_middleware(Gate)

@@ -81,7 +81,9 @@ function caseDock(){
 }
 function saveCase(r,chat){
  const thread=chat||sessions.find(c=>c.diagnosis?.caseId===r.caseId)
- const turns=(thread?.turns||[]).map(m=>({q:m.q,answer:m.answer,hits:m.hits||[]}))
+ const all=thread?.turns||[],usable=all.filter(answerReportable);
+ if(usable.length!==all.length&&!confirm('将跳过 '+(all.length-usable.length)+' 条未完成或未通过核验的问答，只保存本地诊断与可用问答。是否继续？'))return;
+ const turns=usable.map(m=>({q:m.q,answer:m.answer,hits:m.hits||[]}))
  saveReport({title:r.device+'诊断报告 · '+r.title,diagnosis:structuredClone(r),turns})
 }
 function caseReport(record){
