@@ -1,0 +1,2 @@
+#account-entry{color:#08766e;border:1px solid #c9dddc;padding:5px 10px;border-radius:7px;text-decoration:none;white-space:nowrap;font-size:13px;flex-shrink:0}#account-entry:hover{background:#ebf7f5}
+@media(max-width:650px){body>main>.fl-pagebar{flex-wrap:wrap}#account-entry{font-size:12px;padding:4px 6px}.fl-pagebar #model{max-width:42%;overflow-wrap:anywhere}}

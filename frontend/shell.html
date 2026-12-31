@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机况实验室 · FaultLab</title>
+<style>/* styles */</style>
+<header id="appSidebar"><b><i data-icon="pulse"></i>FaultLab</b><button id="new"><i data-icon="plus"></i>新建对话</button><nav>
+<a href="#chat">智能问答</a><a href="#kb">文献检索</a><a href="#detect">故障检测</a><a href="#papers">文献管理</a><a href="#graphview">文献关联图</a><a href="#history">问答记录</a><a href="#settings">模型与服务</a></nav><div id="recent"></div><small id="health">正在连接本地服务</small></header><main><div class="row"><h1 id="heading">智能问答</h1><span class="end" id="model"></span></div>
+<div id="alert" hidden></div>
+<div id="detect" hidden><div class="row" style="margin-bottom:15px"><button onclick="location.hash='chat';$('include').checked=true;$('attached').hidden=false">带检测摘要去问答</button><button onclick="window.print()">打印 / 保存 PDF</button></div>
+<section id="params"><div class="row">
+<select id="kind"><option value="bearing">轴承振动</option><option value="diesel">柴油机监测</option></select>
+<input id="file" type="file" accept=".csv,.xlsx">
+<label>采样率 <input type="number" id="fs" value="1024" step="any"> Hz</label>
+<button class="primary" id="run">开始检测</button><button id="demo">加载示例</button><a id="csv" download="sample.csv">下载模板</a></div>
+<p>CSV / XLSX 首行填通道名，每列一个等间隔信号。前 25% 应为同工况正常基线。请填写实际采样率，示例固定为 1024 Hz。</p><div id="error" role="alert"></div></section>
+<article id="report" hidden>
+<div class="row" id="tabs"><strong id="source"></strong><select id="channel"></select><span id="state" class="end"></span></div>
+<div id="meta"></div><div class="metrics" id="stats"></div>
+<div class="row"><strong id="title">时域波形</strong><button id="switch" class="end">查看频谱</button></div>
+<canvas id="chart"></canvas>
+<p id="explain"></p><details open><summary>检测区间与判据</summary><div id="interval"></div></details>
+</article>
+
+</div>
+<section id="papers" hidden><div class="row"><strong>本地索引</strong><span id="summary"></span></div>
+<div class="row"><select id="category"><option>通用</option><option>轴承</option><option>柴油机</option></select><input type="file" id="doc" accept=".pdf,.txt,.md"><button id="upload">导入并更新索引</button></div>
+<p>文本型 PDF、UTF-8 TXT 或 Markdown，最大 20 MB。文档文本保存在本机。</p><div id="notice"></div><div id="library"></div></section>
+<section id="graphview" hidden><div class="row"><strong>术语与文献</strong><select id="term"></select></div><p>按中英文术语匹配统计命中页数。选择论文查看页码，关联仅表示文中提到该术语。</p><div id="graph"><b id="concept"></b><div id="branches"></div></div><div id="pages"></div></section>
+<section id="settings" hidden><strong>DeepSeek · deepseek-flash</strong><p>使用本机 .env 中的密钥。连接测试只查询可用模型，不发送论文。</p><button id="test">测试连接</button><p id="status"></p><hr><p>启动平台请双击 FaultLab 文件夹中的 Start.cmd，使用期间保留服务窗口。更换密钥请运行 ConfigureKey.cmd。</p><p>本地检索使用 TF-IDF 与 LSA 索引，不需要联网。</p></section>
+<section id="history" hidden><div class="row"><strong>本次标签页记录</strong><button id="clear" class="end">清除记录</button></div><div id="log"></div></section>
+<!-- conversation --></main>
+<script>/* application */</script></html>

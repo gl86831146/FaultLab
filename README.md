@@ -80,7 +80,7 @@ python -m uvicorn app:app --host 127.0.0.1 --port 8766
 
 ```mermaid
 flowchart TB
-    UI["科研工作台 · 智能问答 · 文献检索"] --> API["FastAPI"]
+    UI["科研工作台 · 智能问答 · 文献检索"] -->|HTTP| API["FastAPI"]
     API --> A["科研 Agent"]
     API --> R["检索策略选择"]
     A --> S["信号处理"]
@@ -106,6 +106,8 @@ flowchart TB
 ## 实测结果
 
 在同一份本地文献库上测试 **10 篇论文、191 页、1,108 个文本块**。23 道题分为 8 道开发题、12 道留出题和 3 道库外对照。下表仅统计 12 道留出题。
+
+12 道留出题中，多路融合与全局搜索都在 **11 道题** 的前五条结果中找到了标注页。若目标是尽量找全相关页，全局搜索的平均页召回率最高，比多路融合高 **11.11 个百分点**。
 
 | 检索方式 | Hit@5 | MRR@5 | 页召回率@5 |
 | :--- | ---: | ---: | ---: |
@@ -138,6 +140,20 @@ Hit@5 统计前五条中至少出现一个标注页的问题比例。MRR@5 衡�
 
 ## 开发与验证
 
+### 修改界面
+
+首页由 [assemble.py](assemble.py) 构建。直接修改根目录的 `index.html` 会在下次构建时被覆盖。
+
+| 要修改的内容 | 源文件 |
+| :--- | :--- |
+| 页面骨架、基础样式与交互 | [shell.html](frontend/shell.html) · [base.css](frontend/base.css) · [app.js](frontend/app.js) |
+| 对话窗口 | [结构](frontend/conversation.html) · [样式](frontend/conversation.css) · [行为](frontend/conversation.js) |
+| 各业务面板 | 对应模块目录中的模板、样式与脚本，例如 [semantic_lab](semantic_lab/) |
+
+在仓库根目录执行 `python assemble.py`，刷新页面后检查改动。提交时一并提交生成的 `index.html`，方便直接启动。CI 会从源码重新构建并对照已提交的首页。新增前端依赖文件时，同步更新 [部署文件清单](deploy_lab/sources.txt)。
+
+### 离线检查
+
 ```bash
 python -m pip install -r requirements-dev.txt
 python assemble.py
@@ -166,6 +182,7 @@ python -B adaptive_lab/benchmark_local.py
 
 | 目录 | 职责 |
 | :--- | :--- |
+| [frontend](frontend/) · [ui_shell](ui_shell/) · [theme_lab](theme_lab/) | 基础页面、导航与主题 |
 | [adaptive_lab](adaptive_lab/) · [workflow_lab](workflow_lab/) | 工具决策、证据校验、任务档案 |
 | [graph_lab](graph_lab/) · [rag_lab](rag_lab/) · [semantic_lab](semantic_lab/) | 图谱与社区、融合检索、向量索引 |
 | [signal_lab](signal_lab/) · [training_lab](training_lab/) | 信号分析、训练与独立留出评估 |

@@ -1,4 +1,6 @@
 * text=auto
+# Single-file distribution built by assemble.py. Keep authored UI files visible.
+/index.html linguist-generated=true
 cwru_lab/benchmark.json -text
 diesel_lab/metrics.json -text
 diesel_lab/source.json -text

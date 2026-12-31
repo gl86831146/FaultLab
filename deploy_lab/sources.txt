@@ -56,9 +56,9 @@ center_lab/page.js
 center_lab/router.py
 center_lab/style.css
 configure.py
-conversation.css
-conversation.html
-conversation.js
+frontend/conversation.css
+frontend/conversation.html
+frontend/conversation.js
 dataset_lab/integrate.py
 dataset_lab/page.html
 dataset_lab/page.js
@@ -108,7 +108,10 @@ research/compare.py
 research/integrate.py
 research/panel.js
 routes.py
-shell.html
+frontend/shell.html
+frontend/base.css
+frontend/app.js
+frontend/account.css
 signal_lab/__init__.py
 signal_lab/core.py
 signal_lab/install.py

@@ -1,4 +1,5 @@
 .git
+/index.html
 .env
 .env.*
 private
