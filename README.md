@@ -15,7 +15,8 @@
 </p>
 
 <p align="center">
-  <a href="#quickstart"><b>快速开始</b></a>　·　
+  <a href="#screenshots"><b>功能截图</b></a>　·　
+  <a href="#quickstart">快速开始</a>　·　
   <a href="#demo">演示流程</a>　·　
   <a href="#architecture">系统架构</a>　·　
   <a href="#evaluation">实测结果</a>　·　
@@ -29,6 +30,21 @@ FaultLab 面向滚动轴承和柴油机两类设备。给定一条公开试验�
 | :--- | :--- | :--- | :--- |
 | 查看波形、频谱与包络谱 | 按工况或试验组留出验证 | 从问题追溯到 PDF 原文 | 记录工具选择、执行与复核 |
 | FFT · STFT · VMD | SVM · 随机森林 | BM25 · GraphRAG · E5 | 本地策略 · 可选 DeepSeek |
+
+<a id="screenshots"></a>
+## 核心功能实录
+
+**一条轴承振动记录，能给出哪些可核查的诊断依据？** 以下用 CWRU 公开数据演示 Vue 3 工作台。点击截图可查看原图。
+
+| 01 · Agent 如何完成一次诊断 | 02 · GraphRAG 如何追溯出处 |
+| :--- | :--- |
+| [![本地 Agent 对 CWRU 106 依次执行模型诊断、信号分析和文献检索](docs/screenshots/agent.png)](docs/screenshots/agent.png) | [![局部图谱检索展示一跳与两跳路径，展开后可查看关系原文和页码](docs/screenshots/graphrag.png)](docs/screenshots/graphrag.png) |
+| 选中 106 号记录后，Agent 将三次工具调用分别标为 E1、E2、E3。可展开每一步复核结果，或下载报告。 | 搜索内外圈故障的区别，沿「包络谱 → 希尔伯特」返回原文。界面区分规则提取和同句共现，方便人工判断。 |
+| **03 · 信号中有哪些周期成分** | **04 · 模型能否识别留出的工况** |
+| [![轴承驱动端振动的包络谱、主要峰值和时域统计量](docs/screenshots/signal.png)](docs/screenshots/signal.png) | [![随机森林按负载留出测试，展示四分类混淆矩阵和宏平均 F1](docs/screenshots/training.png)](docs/screenshots/training.png) |
+| 取驱动端振动的 4,096 个采样点，查看包络谱峰值、均方根和峭度。可切换到时域波形或时频图交叉核对。 | 将 1 hp 负载组整体留作测试，用其余三组训练随机森林。通过混淆矩阵逐类查看正常、内圈、滚动体和外圈的预测结果。 |
+
+> 截图来自本地实际运行，检索使用自编示例笔记，未调用在线大模型。图中的分类指标仅适用于本次数据划分，不能外推为现场诊断准确率。
 
 <a id="quickstart"></a>
 ## 快速开始
