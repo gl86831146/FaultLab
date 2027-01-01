@@ -120,6 +120,13 @@ from account_lab.router import Gate,router as account_router
 app.include_router(account_router)
 app.add_middleware(Gate)
 
+# Optional Vue build shares the existing account gate and API origin.
+vue_dist = root / "web" / "dist"
+if (vue_dist / "index.html").is_file():
+    from fastapi.staticfiles import StaticFiles
+    app.mount("/next", StaticFiles(directory=vue_dist, html=True), name="vue_preview")
+
+
 if __name__=="__main__":
     import uvicorn
     import socket
@@ -128,7 +135,9 @@ if __name__=="__main__":
         for _ in range(40):
             try:
                 with socket.create_connection(("127.0.0.1",8766),timeout=.25):
-                    webbrowser.open("http://127.0.0.1:8766/#chat")
+                    import sys
+                    path = '/next/' if '--vue' in sys.argv else '/#chat'
+                    webbrowser.open("http://127.0.0.1:8766" + path)
                     return
             except OSError: time.sleep(.25)
     threading.Thread(target=launch,daemon=True).start()

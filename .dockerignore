@@ -1,5 +1,7 @@
 .git
 /index.html
+/web/node_modules
+/web/dist
 .env
 .env.*
 private

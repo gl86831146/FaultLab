@@ -26,7 +26,10 @@ class Gate:
         path=scope['path']
         private=path=='/account' or path.startswith('/account/')
         async def deny(code,msg):
-            res=RedirectResponse('/account',303) if path=='/' else JSONResponse({'detail':msg},code)
+            if path in ('/next','/next/'):
+                res=RedirectResponse('/account?next=vue',303)
+            else:
+                res=RedirectResponse('/account',303) if path=='/' else JSONResponse({'detail':msg},code)
             await res(scope,receive,send)
         enabled,user=await run_in_threadpool(s.identity,req.cookies.get(s.COOKIE,'')) if s.DB.exists() else (False,None)
         # A deployed instance must never fall back to the optional local account mode.

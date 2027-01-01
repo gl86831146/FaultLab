@@ -26,6 +26,12 @@ def main():
         assert owner.get('/library').status_code==200
         assert owner.post('/account/member',data=dict(name='reader',password=pw)).status_code==200
         auth(member,'login','reader')
+        if any(getattr(r,'name',None)=='vue_preview' for r in app.routes):
+            assert owner.get('/next/').status_code==200
+            for other in (guest,member):
+                response=other.get('/next/')
+                assert response.status_code==303 and response.headers['location']=='/account?next=vue'
+                assert other.get('/next/index.html').status_code in (401,403)
         for path in ['/library','/openapi.json','/maintenance/status','/adaptive/history','/adaptive/evaluation','/adaptive/experience','/workflow/history','/research-center/projects','/search?q=x']:
             assert member.get(path).status_code==403,path
         assert member.post('/account/member',data=dict(name='no',password=pw)).status_code==403

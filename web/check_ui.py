@@ -1,0 +1,48 @@
+"""Run the Vue browser check using a temporary corpus and loopback-only service."""
+import os
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+import uvicorn
+
+HERE = Path(__file__).resolve().parent
+os.chdir(HERE.parent)
+sys.path.insert(0, str(HERE.parent))
+os.environ["FAULTLAB_OFFLINE"] = "1"
+os.environ.pop("DEEPSEEK_API_KEY", None)
+from app import app
+import knowledge
+from account_lab import store
+
+
+def main():
+    assert (HERE / "dist/index.html").is_file(), "Run npm run build first"
+    with tempfile.TemporaryDirectory() as tmp, socket.socket() as sock:
+        knowledge.ROOT = Path(tmp)
+        store.DB = Path(tmp) / "accounts.sqlite3"
+        knowledge.index = knowledge.Index()
+        knowledge.ingest("example.txt", ["柴油机微弱故障检测使用多变量统计监测。柴油机状态监测与故障检测。"], "通用")
+        sock.bind(("127.0.0.1", 0))
+        server = uvicorn.Server(uvicorn.Config(app, log_level="warning"))
+        thread = threading.Thread(target=server.run, kwargs={"sockets": [sock]}, daemon=True)
+        thread.start()
+        try:
+            for _ in range(100):
+                if server.started:
+                    break
+                time.sleep(.05)
+            assert server.started
+            env = dict(os.environ, TEST_PORT=str(sock.getsockname()[1]))
+            subprocess.run(["node", "check.mjs"], cwd=HERE, env=env, check=True, timeout=50)
+        finally:
+            server.should_exit = True
+            thread.join(5)
+
+
+if __name__ == "__main__":
+    main()

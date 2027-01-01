@@ -2,7 +2,8 @@ from pathlib import Path
 from runtime_info import BUILD
 import sys, socket, subprocess, webbrowser, json, http.client, time
 root=Path(__file__).resolve().parent
-url='http://127.0.0.1:8766/#chat'
+preview = '--vue' in sys.argv
+url='http://127.0.0.1:8766/' + ('next/' if preview else '#chat')
 
 def handover(port):
     flag=root/'private'/('handover-'+str(port))
@@ -17,7 +18,7 @@ def handover(port):
 
 def launch():
     print('正在启动 FaultLab，请保持本窗口打开。',flush=True)
-    return subprocess.call([sys.executable,str(root/'app.py')],cwd=root)
+    return subprocess.call([sys.executable,str(root/'app.py')] + (['--vue'] if preview else []),cwd=root)
 
 def check_running(conn, protected):
     conn.request('GET','/account/status')
@@ -33,6 +34,9 @@ def check_running(conn, protected):
     return 0
 
 def main():
+    if preview and not (root/'web/dist/index.html').is_file():
+        print('Vue preview missing. Run npm ci and npm run build in web first.')
+        return 1
     conn=http.client.HTTPConnection('127.0.0.1',8766,timeout=5)
     try:
         conn.request('GET','/openapi.json')

@@ -78,7 +78,7 @@ async function refresh(){
 }
 form('login',async data=>{
  if(!enabled&&data.get('password')!==by('repeat').value)throw Error('两次密码不一致。');
- await api(enabled?'login':'setup',data);by('login').reset();location.replace('/account')
+ await api(enabled?'login':'setup',data);by('login').reset();location.replace(location.search==='?next=vue'?'/account?next=vue':'/account')
 });
 form('invite',async data=>{await api('member',data);by('invite').reset();say('成员已创建，可在独立浏览器中登录。')});
 by('logout').onclick=()=>run(async()=>{await api('logout',new FormData());localStorage.setItem('fl-auth-event',String(Date.now()));location.replace('/account')});
@@ -103,6 +103,7 @@ run(async()=>{
   }else by('hint').textContent='使用本机管理员或成员账号登录。';
   return
  }
+ if(user.owner && location.search==='?next=vue') location.replace('/next/');
  by('identity').textContent=user.name+' · '+(user.owner?'管理员':'成员');
  by('workspace').hidden=by('logout').hidden=false;by('home').hidden=by('admin').hidden=!user.owner;
  by('ask').hidden=by('consentRow').hidden=!user.ai;
