@@ -33,7 +33,7 @@ const tools=[
 <div class="intro"><div><small>FAULTLAB / RESEARCH</small><h1>从哪里开始研究？</h1></div>
 <RouterLink to="/tools">全部工具 <ArrowRight/></RouterLink></div>
 <div class="quick">
-<a v-for="t in tools" :key="t.id" :href="'/#'+t.id"><i><component :is="t.icon"/></i><div><b>{{t.name}}</b><p>{{t.note}}</p></div><ArrowUpRight/></a>
+<a v-for="t in tools" :key="t.id" :href="t.id==='workbench'?'#/agent':'/#'+t.id"><i><component :is="t.icon"/></i><div><b>{{t.name}}</b><p>{{t.note}}</p></div><ArrowUpRight/></a>
 </div>
 <div class="grid">
 <section class="signal">

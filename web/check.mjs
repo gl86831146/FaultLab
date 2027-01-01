@@ -38,6 +38,48 @@ try{
  await page.locator('.chart polyline').waitFor()
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  if(process.env.PREVIEW_DIR)await page.screenshot({path:process.env.PREVIEW_DIR+'/mobile.png',fullPage:true})
+ await page.goto(base+'/next/#/agent')
+ const catalog=await (await page.request.get(base+'/signal/catalog')).json()
+ if(['cwru-106','marine-4'].every(id=>catalog.sources.some(s=>s.id===id))){
+   await page.setViewportSize({width:1380,height:920})
+   await page.route('**/adaptive/advance',async route=>{
+     assert.ok(route.request().postData()?.includes('local_only'))
+     await new Promise(resolve=>setTimeout(resolve,350))
+     await route.continue()
+   })
+   for(const [button,source] of [['轴承示例','cwru-106'],['柴油机示例','marine-4']]){
+     await page.getByText(button,{exact:true}).click()
+     const [begin]=await Promise.all([
+       page.waitForResponse(r=>r.url().endsWith('/adaptive/start'),{timeout:25000}),
+       page.getByRole('button',{name:'开始本地任务',exact:true}).click()
+     ])
+     const initial=await begin.json()
+     assert.equal(initial.source?.id,source,JSON.stringify(initial.detail))
+     assert.equal(initial.adaptive.remote_enabled,false)
+     if(source==='cwru-106'){
+       await page.getByRole('button',{name:'暂停',exact:true}).click()
+       await page.getByText('仅本地继续').click()
+     }
+     await page.locator('.conclusion').waitFor({timeout:45000})
+     const run=await (await page.request.get(base+'/adaptive/run/'+initial.id,{headers:{'X-Local':'1'}})).json()
+     console.log(source,run.adaptive.status,run.adaptive.decisions.map(d=>d.action))
+     assert.ok(run.steps.length>=3&&run.steps.every(s=>s.state==='done'))
+     assert.equal(run.adaptive.remote_attempts,0)
+     assert.ok(run.adaptive.decisions.length<=5)
+     if(process.env.PREVIEW_DIR)await page.screenshot({path:process.env.PREVIEW_DIR+'/'+source+'.png',fullPage:true})
+     if(source==='cwru-106'){
+       await page.getByText('随机森林窗口',{exact:false}).waitFor()
+       const file=page.waitForEvent('download',{timeout:30000})
+       await page.getByText('下载报告').click()
+       assert.ok((await file).suggestedFilename().includes(initial.id))
+     }
+   }
+   await page.locator('.archive summary').click()
+   await page.locator('.archive button').filter({hasText:'cwru-106'}).first().click()
+   await page.locator('.run-title').filter({hasText:'cwru-106'}).waitFor()
+   await page.setViewportSize({width:390,height:844})
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ }else if(!catalog.sources.length)await page.getByText('本机没有可用的公开记录。',{exact:false}).waitFor()
  await page.route('**/library',async r=>r.fulfill({json:{ready:true,offline:false,files:[],chunks:0}}))
  let calls=0
  const edge={from:'轴承',relation:'特征',to:'包络谱',direction:'forward',evidence:{title:'测试论文',page:2,text:'关系样例'}}

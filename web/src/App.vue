@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {ref,onMounted,watch} from 'vue'
 import {useRoute} from 'vue-router'
-import {Activity,LayoutDashboard,LibraryBig,Blocks,PanelLeft,ArrowUpRight,CircleUserRound,MessagesSquare,ChartNoAxesCombined,BookOpenText} from 'lucide-vue-next'
+import {Workflow,Activity,LayoutDashboard,LibraryBig,Blocks,PanelLeft,ArrowUpRight,CircleUserRound,MessagesSquare,ChartNoAxesCombined,BookOpenText} from 'lucide-vue-next'
 import {refresh,error,library} from './api'
 const route=useRoute()
 const open=ref(false)
@@ -20,6 +20,7 @@ onMounted(()=>{
     <nav>
       <small>工作空间</small>
       <RouterLink to="/"><LayoutDashboard/>科研工作台</RouterLink>
+      <RouterLink to="/agent"><Workflow/>自主研究</RouterLink>
       <RouterLink to="/chat"><MessagesSquare/>智能问答</RouterLink>
       <RouterLink to="/library"><LibraryBig/>文献检索</RouterLink>
       <RouterLink to="/tools"><Blocks/>全部工具</RouterLink>

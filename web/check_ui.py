@@ -18,11 +18,14 @@ os.environ.pop("DEEPSEEK_API_KEY", None)
 from app import app
 import knowledge
 from account_lab import store
+from workflow_lab import router as workflow
 
 
 def main():
     assert (HERE / "dist/index.html").is_file(), "Run npm run build first"
     with tempfile.TemporaryDirectory() as tmp, socket.socket() as sock:
+        workflow.DIR = Path(tmp) / "workflows"
+        workflow.DIR.mkdir()
         knowledge.ROOT = Path(tmp)
         store.DB = Path(tmp) / "accounts.sqlite3"
         knowledge.index = knowledge.Index()
@@ -38,7 +41,7 @@ def main():
                 time.sleep(.05)
             assert server.started
             env = dict(os.environ, TEST_PORT=str(sock.getsockname()[1]))
-            subprocess.run(["node", "check.mjs"], cwd=HERE, env=env, check=True, timeout=50)
+            subprocess.run(["node", "check.mjs"], cwd=HERE, env=env, check=True, timeout=130)
         finally:
             server.should_exit = True
             thread.join(5)
