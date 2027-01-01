@@ -20,10 +20,11 @@ onMounted(()=>{
     <nav>
       <small>工作空间</small>
       <RouterLink to="/"><LayoutDashboard/>科研工作台</RouterLink>
+      <RouterLink to="/chat"><MessagesSquare/>智能问答</RouterLink>
       <RouterLink to="/library"><LibraryBig/>文献检索</RouterLink>
       <RouterLink to="/tools"><Blocks/>全部工具</RouterLink>
       <small>常用功能 · 经典版</small>
-      <a href="/#chat"><MessagesSquare/>智能问答<ArrowUpRight/></a>
+
       <a href="/#signalview"><ChartNoAxesCombined/>信号处理<ArrowUpRight/></a>
       <a href="/#researchreport"><BookOpenText/>科研报告<ArrowUpRight/></a>
     </nav>

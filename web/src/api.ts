@@ -1,6 +1,21 @@
 import {ref} from 'vue'
-export type Hit={title:string;page:number;text:string}
-type Library={files:{title:string;pages:number;kind:string}[];chunks:number}
+type Source={title:string;page:number;text:string}
+export type Edge={from:string;to:string;direction:string;relation:string;extraction:string;evidence:Source}
+export type Hit=Source & {
+  auto_route?:{label:string;reason:string}
+  graph_mode?:string
+  graph_origin?:string
+  graph_path?:Edge[]
+  graph_community?:{title:string;matched_entities?:string[];evidence?:Edge}
+}
+export const modes:Record<string,string>={
+  auto:'自动检索',fusion:'多路融合',graph:'图谱检索',
+  'graph-local':'图谱 · 局部搜索','graph-global':'图谱 · 全局搜索',semantic:'E5 + 重排序'
+}
+export function mode(value:unknown){
+  return typeof value==='string' && Object.hasOwnProperty.call(modes,value)?value:'auto'
+}
+type Library={ready:boolean;offline:boolean;files:{title:string;pages:number;kind:string}[];chunks:number}
 export const library=ref<Library>()
 export const error=ref('')
 export async function request<T>(path:string,signal?:AbortSignal):Promise<T>{

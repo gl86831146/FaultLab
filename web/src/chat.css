@@ -1,0 +1,30 @@
+.chat .topline,.chat .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chat .topline{margin-bottom:18px}
+.chat button,.chat select{border-radius:8px;padding:8px 10px}
+.chat button:hover:not(:disabled){background:#e8efff}
+.chat button:disabled{opacity:.52;cursor:not-allowed}
+.chat select,.chat .topline button{background:white;border:1px solid var(--border);max-width:45%}
+.dialog-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr);gap:18px;align-items:start}
+.conversation{display:flex;flex-direction:column;min-height:min(700px,calc(100dvh - 200px))}
+.welcome{margin:auto 0;padding:52px 4%}
+.welcome small{color:#345be7;letter-spacing:2px}
+.welcome p{margin-bottom:25px}
+.welcome button{border:1px solid var(--border);margin-top:10px;text-align:left;justify-content:space-between}
+.turn{margin-bottom:36px;overflow-wrap:anywhere}
+.question{width:fit-content;max-width:88%;background:#eef3ff;padding:12px 18px;margin:0 0 25px auto;border-radius:16px 16px 3px 16px;white-space:pre-wrap}
+.response{margin:16px 0;white-space:pre-wrap;line-height:1.9;font-size:15px}
+.draft{color:#66728b}
+.chat .citation{display:inline;color:#254bcf;font-size:13px;font-weight:bold;padding:1px 5px;background:#edf2ff;vertical-align:baseline}
+.chat .restore{color:#345be7;font-size:13px;margin:10px 0;padding-left:0}
+.composer{margin-top:auto;border:1px solid #d5ddf0;border-radius:14px;padding:14px}
+.composer:focus-within{border-color:#7695ed}
+.composer textarea{border:none;outline:none;resize:vertical;min-height:72px;width:100%;font:inherit;color:inherit}
+.chat .actions{gap:4px}
+.actions button,.actions select{font-size:13px}
+.chat .send,.chat .send:hover:not(:disabled){background:#345be7;color:white}
+.composer label,.composer p,.hint{display:flex;align-items:center;gap:5px;color:#61718e;font-size:12px;margin-top:12px}
+.composer input[type=checkbox]{flex:none;width:15px;height:15px}
+.composer a{color:#345be7}
+.refs h2{margin-bottom:16px}
+@media(max-width:1120px){.dialog-grid{grid-template-columns:1fr}.conversation{min-height:0}.welcome{padding:24px 0 40px}}
+@media(max-width:580px){.chat .topline{font-size:12px}.chat .topline select{order:4;max-width:100%;width:100%}.chat .actions select{max-width:100%;width:100%;margin-bottom:6px}.composer{padding:10px}.chat .topline button{padding:7px}.chat .refs{padding:15px}}
