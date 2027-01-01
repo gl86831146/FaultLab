@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import {computed,onBeforeUnmount,onMounted,ref,watch} from 'vue'
+import {useRoute} from 'vue-router'
 import {Play,Pause,Download,RefreshCw,ArrowUpRight} from 'lucide-vue-next'
 import {actions,states,stepLabels,summary,api,download,type Source,type Model,type Row,type Run} from './agent'
 import Evidence from './Evidence.vue'
 import './agent.css'
 
+const route=useRoute()
+let preset=String(route.query.model??'')
 const sources=ref<Source[]>([]),models=ref<Model[]>([]),runs=ref<Row[]>([])
 const selected=ref(''),channel=ref(''),model=ref(''),goal=ref('diagnosis'),question=ref('')
 const device=computed(()=>sources.value.find(s=>s.id===selected.value))
@@ -34,7 +37,14 @@ watch(selected,async(id,_,cleanup)=>{
  vmd.value=false;models.value=[];model.value='';modelWarning.value=false;loadingModels.value=true
  try{
   const data=await api<{models:Model[]}>('/workflow/models?source='+encodeURIComponent(id))
-  if(!stale)models.value=data.models
+  if(!stale){
+   models.value=data.models
+   if(preset&&id===route.query.source){
+    if(data.models.some(m=>m.id===preset))model.value=preset
+    else problem.value='指定模型与该记录不兼容，请核对模型选项。'
+    preset=''
+   }
+  }
  }catch{if(!stale)modelWarning.value=true}
  finally{if(!stale)loadingModels.value=false}
 },{flush:'sync'})
@@ -48,7 +58,9 @@ onMounted(async()=>{
  try{
   const [catalog,cap]=await Promise.all([api<{sources:Source[];warning:string}>('/signal/catalog'),api<{deepseek_ready:boolean}>('/adaptive/capabilities')])
   sources.value=catalog.sources;warning.value=catalog.warning;remote.value=cap.deepseek_ready
-  if(sources.value.length)example(sources.value.some(s=>s.kind==='bearing')?'bearing':'diesel')
+  const source=sources.value.find(s=>s.id===route.query.source)
+  if(source){example(source.kind);selected.value=source.id}
+  else if(sources.value.length)example(sources.value.some(s=>s.kind==='bearing')?'bearing':'diesel')
  }catch{problem.value='无法读取数据目录，请刷新页面或检查服务。'}
  finally{loading.value=false}
 })
@@ -110,7 +122,7 @@ async function task(op:'start'|'load'|'resume'|'recover'|'report',id=current.val
     <h2>2 · 提出问题</h2>
     <textarea v-model="question" maxlength="500" rows="3" aria-label="研究问题"></textarea>
     <label>任务范围<select v-model="goal"><option value="diagnosis">综合诊断 · 信号、模型与文献</option><option value="signal">仅分析信号</option><option value="literature">仅查文献</option></select></label>
-    <details v-if="goal!=='literature'"><summary>模型与分析选项</summary>
+    <details v-if="goal!=='literature'" :open="!!model"><summary>模型与分析选项</summary>
      <label v-if="goal==='diagnosis'">兼容模型<select v-model="model"><option value="">原有基线 · 排除所选记录组</option><option v-for="m in models" :key="m.id" :value="m.id">{{m.name}} · {{m.group}}</option></select></label>
      <p v-if="modelWarning">兼容模型读取失败，仍可使用基线。</p>
      <label v-if="device?.kind==='bearing'" class="tick"><input type="checkbox" v-model="vmd">启用 VMD 信号分解</label>

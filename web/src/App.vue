@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {ref,onMounted,watch} from 'vue'
 import {useRoute} from 'vue-router'
-import {Workflow,Activity,LayoutDashboard,LibraryBig,Blocks,PanelLeft,ArrowUpRight,CircleUserRound,MessagesSquare,ChartNoAxesCombined,BookOpenText} from 'lucide-vue-next'
+import {SlidersHorizontal,Workflow,Activity,LayoutDashboard,LibraryBig,Blocks,PanelLeft,ArrowUpRight,CircleUserRound,MessagesSquare,ChartNoAxesCombined,BookOpenText} from 'lucide-vue-next'
 import {refresh,error,library} from './api'
 const route=useRoute()
 const open=ref(false)
@@ -23,10 +23,12 @@ onMounted(()=>{
       <RouterLink to="/agent"><Workflow/>自主研究</RouterLink>
       <RouterLink to="/chat"><MessagesSquare/>智能问答</RouterLink>
       <RouterLink to="/library"><LibraryBig/>文献检索</RouterLink>
+      <RouterLink to="/signal"><ChartNoAxesCombined/>信号处理</RouterLink>
+      <RouterLink to="/training"><SlidersHorizontal/>模型训练</RouterLink>
       <RouterLink to="/tools"><Blocks/>全部工具</RouterLink>
       <small>常用功能 · 经典版</small>
 
-      <a href="/#signalview"><ChartNoAxesCombined/>信号处理<ArrowUpRight/></a>
+
       <a href="/#researchreport"><BookOpenText/>科研报告<ArrowUpRight/></a>
     </nav>
     <div class="foot"><a href="/#workbench">返回经典版 <ArrowUpRight/></a><span>FaultLab V2.0 · Vue 预览</span></div>

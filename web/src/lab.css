@@ -1,0 +1,28 @@
+.lab-grid{display:grid;grid-template-columns: minmax(290px, .62fr) minmax(0,1.38fr);align-items:start;gap:20px;margin:22px 0}
+.lab .intro a{font-size:13px}
+.lab fieldset{border:none;padding:0;margin:0;min-width:0}
+.lab label,.lab details{display:block;margin:16px 0 0;font-size:13px}
+.lab select,.lab input:not([type=checkbox]){width:100%;background:white;color:inherit;font:inherit;border:1px solid #d7dfee;border-radius:9px;padding:11px 9px;margin-top:6px;display:block}
+.lab input[type=checkbox]{width:auto}
+.lab .pair,.lab .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lab .metrics{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin:16px 0}
+.lab .metrics div{background:#f1f5ff;border-radius:10px;padding:12px}
+.lab .metrics p{margin-top:0}
+.lab .metrics b{display:block;font-size:18px;margin-top:3px;overflow-wrap:anywhere}
+.lab button{font-size:13px;color:#294db4;padding:9px 13px;background:#f1f5ff;border-radius:8px}
+.lab button:hover{background:#e0e9ff}
+.lab button:disabled{opacity:.5;cursor:default}
+.lab .run,.lab button[aria-pressed=true]{background:#345be7;color:white}
+.lab .run{margin-top:18px;width:100%;justify-content:center;padding:12px;font-size:14px}
+.lab [role=alert]{color:#ad461b}
+.lab summary{cursor:pointer;color:#2b4b96}
+.lab p{line-height:1.8;overflow-wrap:anywhere}
+.lab .choices{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.lab section>a,.lab p+button,.archives button{margin-top:12px;color:#3154bd}
+.lab h3{margin:22px 0 6px}
+.lab .table-scroll{overflow:auto}
+.lab table{width:100%;border-spacing:3px;margin:12px 0}
+.lab th,.lab td{padding:10px 6px;text-align:center;font-size:13px;white-space:nowrap;background:#f2f5fb;border-radius:5px}
+.lab .archives{background:white;border-radius:13px;padding:18px;border:1px solid var(--border)}
+@media(max-width:1100px){.lab-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:550px){.lab .intro a{font-size:12px;max-width:50%}.lab .metrics{grid-template-columns:1fr 1fr}.lab .metrics b{font-size:16px}}
