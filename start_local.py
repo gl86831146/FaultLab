@@ -27,7 +27,7 @@ def check_running(conn, protected):
     if res.status!=200 or state.get('enabled') is not protected or state.get('user') is not None:
         raise ValueError('unexpected account status')
     if res.getheader('X-FaultLab-Build')!=BUILD:
-        print('FaultLab 服务与当前 V2.0 文件不一致。请先保存工作，待任务完成后双击 Restart.cmd。')
+        print('FaultLab 服务与当前 V2.0 文件不一致。请先保存工作，待任务完成后双击 scripts/windows/Restart.cmd。')
         return 2
     print('FaultLab V2.0 已运行，版本一致。', '账号保护已启用。' if protected else '未启用账号保护。',url)
     if '--check' not in sys.argv:webbrowser.open(url)

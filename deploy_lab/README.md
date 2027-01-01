@@ -4,21 +4,21 @@
 
 ## 第一步　离线自检
 
-双击 DockerCheck.cmd。在全新临时目录中组装网页，测试账号、文献检索、数据库重开、模拟信号检测和两份公开样本诊断。测试中的管理员与文献随临时目录清理，不会写入桌面版。无需 Docker 或 DeepSeek 密钥。若未安装 Docker，看到“本地隔离检查已通过”后还会显示环境提示。若已安装，则会另行检查 Compose 配置。
+双击 scripts/windows/DockerCheck.cmd。在全新临时目录中组装网页，测试账号、文献检索、数据库重开、模拟信号检测和两份公开样本诊断。测试中的管理员与文献随临时目录清理，不会写入桌面版。无需 Docker 或 DeepSeek 密钥。若未安装 Docker，看到“本地隔离检查已通过”后还会显示环境提示。若已安装，则会另行检查 Compose 配置。
 
 ## 第二步　启动本机部署版
 
 1. 安装并启动 Docker Desktop，选择 Linux 容器模式。请确认当前 Docker 上下文为本机。首次构建需要联网下载基础镜像和 Python 依赖。
-2. 双击 DockerStart.cmd。它用独立目录组装软件，校验并只读挂载本地 16 份 CWRU 文件和柴油机数据包。不要移动这些原文件。若校验失败，启动过程会停止。
+2. 双击 scripts/windows/DockerStart.cmd。它用独立目录组装软件，校验并只读挂载本地 16 份 CWRU 文件和柴油机数据包。不要移动这些原文件。若校验失败，启动过程会停止。
 3. 在终端输入新管理员名和新密码。用户名支持 2–32 位中英文、数字、下划线、短横线，密码为 12–128 位且不能全为空白。输入密码时没有星号或字符，输完按回车，再输入相同密码确认。用户名或密码不符合要求时可直接重试。已有管理员会自动跳过该步骤。
 4. 等待健康检查成功，打开 http://127.0.0.1:8767/account 登录。先试“自动诊断”中的 CWRU 106，再试柴油机第 5 份公开记录。资料库初始为空，可导入可公开的测试文本。首次启动后不需要重新创建账号。
 5. 从“个人空间”退出后访问 /library 应返回 401。重新启动后确认可用原部署账号登录并查到之前导入的测试资料。
 
 ### 创建管理员时中断
 
-如果镜像已经构建好，双击 DockerResume.cmd。脚本会检查本机 faultlab17-web:latest 镜像并复用 faultlab17_state 数据卷，只在初始化容器中挂载新版输入脚本，跳过下载与构建。已有管理员不会被重置。看到“部署版登录地址”后再按任意键关闭窗口。只有本地缺少镜像时才需要重新运行 DockerNetworkStart.cmd。
+如果镜像已经构建好，双击 scripts/windows/DockerResume.cmd。脚本会检查本机 faultlab17-web:latest 镜像并复用 faultlab17_state 数据卷，只在初始化容器中挂载新版输入脚本，跳过下载与构建。已有管理员不会被重置。看到“部署版登录地址”后再按任意键关闭窗口。只有本地缺少镜像时才需要重新运行 scripts/windows/DockerNetworkStart.cmd。
 
-启动成功后会自动检查 8767 端口，也可以双击 DockerVerify.cmd 重新检查。该检查不提交密码，不跟随重定向，依次验证匿名账号状态、登录页、首页跳转、文献库访问保护与网页初始化限制。它不检查 Docker 数据卷在容器重建后的持久性。
+启动成功后会自动检查 8767 端口，也可以双击 scripts/windows/DockerVerify.cmd 重新检查。该检查不提交密码，不跟随重定向，依次验证匿名账号状态、登录页、首页跳转、文献库访问保护与网页初始化限制。它不检查 Docker 数据卷在容器重建后的持久性。
 
 在已经激活 all-in-rag 的终端中查看或停止部署实例。
 
@@ -27,7 +27,7 @@ python deploy_lab/manage.py status
 python deploy_lab/manage.py stop
 ```
 
-停止后双击 DockerStart.cmd 可再启动。停止保留 faultlab17_state 数据卷。不要删除该卷，也不要使用清理卷的命令。部署前应单独备份重要资料。桌面版使用项目 private 目录中的数据库，部署版账号不会出现在桌面版数据库中。
+停止后双击 scripts/windows/DockerStart.cmd 可再启动。停止保留 faultlab17_state 数据卷。不要删除该卷，也不要使用清理卷的命令。部署前应单独备份重要资料。桌面版使用项目 private 目录中的数据库，部署版账号不会出现在桌面版数据库中。
 
 ## 第三步　导出到其他机器
 
@@ -67,6 +67,6 @@ ssh -N -L 127.0.0.1:18767:127.0.0.1:8767 username@server
 
 ## Docker Hub 连接超时
 
-如果出现 auth.docker.io 超时，先确认 Windows 系统代理可用。在 Docker Desktop 的 Settings → Resources → Proxies 中将 Docker Desktop proxy 设为 System proxy，Containers proxy 设为 Same as host proxy 或 System proxy。应用设置后双击 DockerNetworkStart.cmd。该脚本检查 Windows 到认证端点和镜像仓库的连接，仅显示路径和状态码，然后检查本地 python:3.12-slim 的仓库摘要，缺失时使用 Docker 引擎从 Docker Hub 拉取。成功后继续执行正常启动流程。脚本不修改代理、DNS 或证书设置。匿名访问仓库 /v2/ 返回 401 是预期的认证挑战。即使 Windows 测试成功，是否能拉取镜像仍取决于 Docker 的实际结果。
+如果出现 auth.docker.io 超时，先确认 Windows 系统代理可用。在 Docker Desktop 的 Settings → Resources → Proxies 中将 Docker Desktop proxy 设为 System proxy，Containers proxy 设为 Same as host proxy 或 System proxy。应用设置后双击 scripts/windows/DockerNetworkStart.cmd。该脚本检查 Windows 到认证端点和镜像仓库的连接，仅显示路径和状态码，然后检查本地 python:3.12-slim 的仓库摘要，缺失时使用 Docker 引擎从 Docker Hub 拉取。成功后继续执行正常启动流程。脚本不修改代理、DNS 或证书设置。匿名访问仓库 /v2/ 返回 401 是预期的认证挑战。即使 Windows 测试成功，是否能拉取镜像仍取决于 Docker 的实际结果。
 
 构建命令和 Docker Desktop 的网络路径可能不同。两个启动脚本都会保留终端已有的 HTTPS_PROXY、ALL_PROXY 和 NO_PROXY 设置。若未指定 HTTPS_PROXY 或 ALL_PROXY，脚本会查询当前 Windows 用户对 auth.docker.io 使用的系统代理，只接受不含凭据的本机 HTTP 或 HTTPS 代理地址。只将地址传给该次 Docker 命令，不写注册表、Dockerfile、容器环境或全局设置。跳过重复拉取不保证构建全程离线，构建器仍可能校验镜像元数据，安装 Python 依赖也需要网络。

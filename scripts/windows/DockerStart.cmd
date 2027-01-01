@@ -1,4 +1,4 @@
 @echo off
-cd /d "%~dp0"
+cd /d "%~dp0..\.." || exit /b 1
 python -B deploy_lab\manage.py up
 pause

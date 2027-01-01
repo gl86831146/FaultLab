@@ -138,6 +138,20 @@ Hit@5 统计前五条中至少出现一个标注页的问题比例。MRR@5 衡�
 
 远程问答会将问题和命中的片段发送给模型服务，可能产生费用。部署前请阅读[安全说明](SECURITY.md)与[部署指南](docs/DEPLOYMENT.md)。
 
+## Windows 工具
+
+根目录保留 `Start.cmd` 和 `StartVue.cmd` 两个启动入口。其他操作在 [scripts/windows](scripts/windows/) 中双击对应脚本，脚本会自动切换到项目根目录。请使用已安装项目依赖的 Python 环境。
+
+| 用途 | 脚本 |
+| --- | --- |
+| 配置本机密钥、安装可选语义模型 | `ConfigureKey.cmd`、`SetupSemantic.cmd` |
+| 重启、恢复可信备份 | `Restart.cmd`、`RestoreBackup.cmd` |
+| 使用公开样本检查 Agent | `AgentCheck.cmd` |
+| 容器自检、构建、验证 | `DockerCheck.cmd`、`DockerStart.cmd`、`DockerVerify.cmd` |
+| 网络重试、恢复已有容器 | `DockerNetworkStart.cmd`、`DockerResume.cmd` |
+
+[离线使用手册](docs/FaultLab-使用手册.html) · [Docker 操作说明](deploy_lab/README.md)
+
 ## Vue 工作台预览
 
 经典版继续使用 `Start.cmd`。在项目根目录执行以下命令构建可选的 Vue 3 界面，首次构建后重启本地服务。
@@ -203,7 +217,7 @@ python -B -m training_lab.test_training
 python -B adaptive_lab/benchmark_local.py
 ```
 
-图谱与自动选择测试使用真实本地文献，在线生成环节采用模拟响应。完整复测条件见 [V2.0 验收说明](V2.0.md)。
+图谱与自动选择测试使用真实本地文献，在线生成环节采用模拟响应。完整复测条件见 [V2.0 验收说明](docs/V2.0.md)。
 
 </details>
 

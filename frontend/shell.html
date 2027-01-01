@@ -24,7 +24,7 @@
 <div class="row"><select id="category"><option>通用</option><option>轴承</option><option>柴油机</option></select><input type="file" id="doc" accept=".pdf,.txt,.md"><button id="upload">导入并更新索引</button></div>
 <p>文本型 PDF、UTF-8 TXT 或 Markdown，最大 20 MB。文档文本保存在本机。</p><div id="notice"></div><div id="library"></div></section>
 <section id="graphview" hidden><div class="row"><strong>术语与文献</strong><select id="term"></select></div><p>按中英文术语匹配统计命中页数。选择论文查看页码，关联仅表示文中提到该术语。</p><div id="graph"><b id="concept"></b><div id="branches"></div></div><div id="pages"></div></section>
-<section id="settings" hidden><strong>DeepSeek · deepseek-flash</strong><p>使用本机 .env 中的密钥。连接测试只查询可用模型，不发送论文。</p><button id="test">测试连接</button><p id="status"></p><hr><p>启动平台请双击 FaultLab 文件夹中的 Start.cmd，使用期间保留服务窗口。更换密钥请运行 ConfigureKey.cmd。</p><p>本地检索使用 TF-IDF 与 LSA 索引，不需要联网。</p></section>
+<section id="settings" hidden><strong>DeepSeek · deepseek-flash</strong><p>使用本机 .env 中的密钥。连接测试只查询可用模型，不发送论文。</p><button id="test">测试连接</button><p id="status"></p><hr><p>启动平台请双击 FaultLab 文件夹中的 Start.cmd，使用期间保留服务窗口。更换密钥请运行 scripts/windows/ConfigureKey.cmd。</p><p>本地检索使用 TF-IDF 与 LSA 索引，不需要联网。</p></section>
 <section id="history" hidden><div class="row"><strong>本次标签页记录</strong><button id="clear" class="end">清除记录</button></div><div id="log"></div></section>
 <!-- conversation --></main>
 <script>/* application */</script></html>

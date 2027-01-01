@@ -68,7 +68,6 @@ dataset_lab/style.css
 diesel_lab/panel.html
 diesel_lab/panel.js
 diesel_lab/train.py
-experiment.py
 experiment_v2.py
 four/fourclass.py
 four/panel.js

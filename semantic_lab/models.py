@@ -40,4 +40,4 @@ def present():
 def verify(name):
     for n,p in model_paths(name).items():
         if not p.is_file() or file_hash(p)!=MODELS[name]['files'][n][1]:
-            raise ValueError('模型文件未通过 SHA-256 校验，请运行 SetupSemantic.cmd。')
+            raise ValueError('模型文件未通过 SHA-256 校验，请运行 scripts/windows/SetupSemantic.cmd。')

@@ -29,7 +29,7 @@ def remote_error(exc):
 def connection(x_local:str=Header('')):
     if x_local!='1':raise HTTPException(403,'请使用本地页面')
     if offline:return {'message':'本地预览模式，仅支持离线检索。请双击 Start.cmd 使用正式服务。'}
-    if not key():return {'message':'请运行 ConfigureKey.cmd 保存密钥'}
+    if not key():return {'message':'请运行 scripts/windows/ConfigureKey.cmd 保存密钥'}
     import urllib.request as http,json
     try:
         req=http.Request("https://api.deepseek.com/models",headers={"Authorization":"Bearer "+key()})

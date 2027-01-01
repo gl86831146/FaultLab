@@ -36,7 +36,7 @@ def key(idx):
 def _session(name):
     with LOCK:
         if name in _SESSIONS:return _SESSIONS[name]
-        if not runtime_available():raise ValueError('尚未安装语义检索运行依赖，请运行 SetupSemantic.cmd。')
+        if not runtime_available():raise ValueError('尚未安装语义检索运行依赖，请运行 scripts/windows/SetupSemantic.cmd。')
         m.verify(name)
         import onnxruntime as ort
         from tokenizers import Tokenizer
@@ -100,7 +100,7 @@ def build(idx=None,progress=None):
     live=idx is None
     idx=idx if idx is not None else kb.index
     if not idx.rows:raise ValueError('文献库为空，请先导入资料。')
-    if not m.present() or not runtime_available():raise ValueError('请先运行 SetupSemantic.cmd，安装本地模型。')
+    if not m.present() or not runtime_available():raise ValueError('请先运行 scripts/windows/SetupSemantic.cmd，安装本地模型。')
     if not BUILD_LOCK.acquire(False):raise ValueError('语义索引正在构建。')
     tmp=None
     try:
@@ -122,7 +122,7 @@ def build(idx=None,progress=None):
 def _index(idx):
     """Load immutable corpus-aligned vectors. FAISS IndexFlatIP is exact, not ANN."""
     global _CACHE
-    if not INDEX.is_file():raise ValueError('尚未建立语义索引，请运行 SetupSemantic.cmd 或重建索引。')
+    if not INDEX.is_file():raise ValueError('尚未建立语义索引，请运行 scripts/windows/SetupSemantic.cmd 或重建索引。')
     if not runtime_available() or not m.present():raise ValueError('语义模型或运行依赖尚未安装。')
     st=INDEX.stat();cachekey=(key(idx),st.st_mtime_ns,st.st_size)
     with LOCK:
@@ -142,7 +142,7 @@ def status(idx=None):
            'chunks':len(idx.rows),'dimension':DIM,'version':VERSION,
            'embedding_model':m.MODELS['embed']['repo'],'reranker_model':m.MODELS['rerank']['repo'],
            'library_sha256':fingerprint(idx),'index_backend':'FAISS IndexFlatIP'}
-    if not installed:state['message']='尚未安装本地模型。运行 SetupSemantic.cmd 后再使用。'
+    if not installed:state['message']='尚未安装本地模型。运行 scripts/windows/SetupSemantic.cmd 后再使用。'
     else:
         try:
             _index(idx);state.update(ready=True,message='语义索引已就绪。文献变化后需重建。')

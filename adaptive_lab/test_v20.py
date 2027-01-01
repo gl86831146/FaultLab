@@ -1,4 +1,4 @@
-"""Run with check_v20.py in an isolated context, never in the live workspace."""
+"""Run with scripts/check_v20.py in an isolated context, never in the live workspace."""
 from pathlib import Path
 import sys,json
 from unittest.mock import patch

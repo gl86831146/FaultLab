@@ -1,10 +1,11 @@
 """Run from the original desktop project. Only temporary archives are written."""
 from pathlib import Path
 import os,sys,shutil,tempfile,subprocess,re
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from deploy_lab import manage
 
 def main():
-    root=Path(__file__).resolve().parent
+    root=Path(__file__).resolve().parents[1]
     env=dict(os.environ,FAULTLAB_OFFLINE='1',PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',HTTP_PROXY='http://127.0.0.1:1',HTTPS_PROXY='http://127.0.0.1:1',NO_PROXY='127.0.0.1,localhost')
     for k in ['DEEPSEEK_API_KEY','PYTHONPATH','PYTHONHOME']:env.pop(k,None)
     with tempfile.TemporaryDirectory(prefix='v20-',dir=root/'adaptive_lab') as d:

@@ -1,5 +1,5 @@
-FaultLab 第一版增量更新 · 轴承四分类
-把解压得到的 four 文件夹放在 FaultLab 内，确保 four 与 Start.cmd 同级。双击 four 内的 Install.cmd。它会使用原环境重新训练，备份并修改 lab_ui/extra.js 和 index.html。刷新原平台的分类实验页面。重新运行同一脚本可以复现实验。恢复时把 private/backup-four-对应目录下的 extra.js 和 index.html 分别复制回 lab_ui 和项目根目录。
+FaultLab V2.0 · 轴承四分类（已集成）
+日常使用无需安装。如需复现实验，准备好 CWRU 数据并在项目根目录的 Python 环境中运行 python four/install.py。它会使用原环境重新训练，备份并修改 lab_ui/extra.js 和 index.html。刷新原平台的分类实验页面。重新运行同一脚本可以复现实验。恢复时把 private/backup-four-对应目录下的 extra.js 和 index.html 分别复制回 lab_ui 和项目根目录。
 只影响分类实验展示和报告，故障检测页的在线算法不变。results.json 是打包时的参考结果。hashes.json 为输入文件校验值。
 来源 https://engineering.case.edu/bearingdatacenter/download-data-file
 https://engineering.case.edu/sites/default/files/编号.mat

@@ -1,4 +1,4 @@
-"""Offline, task-scoped acceptance checks for FaultLab V2.0. Run via AgentCheck.cmd."""
+"""Offline, task-scoped acceptance checks for FaultLab V2.0. Run via scripts/windows/AgentCheck.cmd."""
 from pathlib import Path
 import os,sys,time,json,tempfile,subprocess,shutil,statistics
 from datetime import datetime

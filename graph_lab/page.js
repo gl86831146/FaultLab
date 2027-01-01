@@ -54,7 +54,7 @@ function kgResponseNote(hits){
 let kgSerial=0;
 async function kgApi(url){
  const resp=await fetch(url,{headers:{'X-Local':'1'},cache:'no-store'});
- if(!resp.ok){if(resp.status===404)throw Error('图谱服务尚未加载。请保存工作后双击 Restart.cmd。');const d=await resp.json();throw Error(typeof d.detail==='string'?d.detail:'请求失败')}
+ if(!resp.ok){if(resp.status===404)throw Error('图谱服务尚未加载。请保存工作后双击 scripts/windows/Restart.cmd。');const d=await resp.json();throw Error(typeof d.detail==='string'?d.detail:'请求失败')}
  return resp.json();
 }
 async function kgExplore(reset=false){

@@ -24,6 +24,19 @@ try:
             assert client.get('/search',params={'q':'bearing','strategy':method}).json()==[]
         kb.ingest('smoke.txt',['Bearing fault detection uses vibration envelope spectrum and bearing signals.'],'通用')
         assert retriever.search('bearing','全部','legacy')
+        # Exercise the real answer parser without an API key or a network request.
+        from unittest.mock import patch
+        from io import BytesIO
+        import routes
+        with patch.object(routes, 'offline', False), patch.object(routes, 'key', return_value='mock'), \
+             patch('answer_lab.generation.http.urlopen') as remote:
+            remote.return_value = BytesIO(b'{"choices":[{"message":{"content":"mock [1]"},"finish_reason":"stop"}]}')
+            def ask():
+                return client.post('/ask', data={'q':'bearing'}, headers={'X-Local':'1'})
+            response = ask()
+            assert response.status_code == 200 and response.json()['answer'] == 'mock [1]', response.text
+            remote.side_effect = TimeoutError()
+            assert ask().status_code == 502
         assert client.get('/library').json()['chunks']>0
         assert client.get('/rag-eval/compare',params={'q':'bearing'},headers={'X-Local':'1'}).status_code==200
         for question,method in [('bearing envelope spectrum','graph-local'),('overview of bearing fault detection','graph-global'),('bearing exact quote','fusion')]:

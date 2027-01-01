@@ -23,7 +23,7 @@ def initialize():
         return
     if not sys.stdin.isatty():
         raise SystemExit("请在交互终端中初始化管理员。")
-    print("首次设置部署版管理员。按 Ctrl+C 可取消，稍后可用 DockerResume.cmd 继续。")
+    print("首次设置部署版管理员。按 Ctrl+C 可取消，稍后可用 scripts/windows/DockerResume.cmd 继续。")
     print("用户名 2–32 个字符，可用中文、英文字母、数字、下划线和短横线。示例：faultlab_admin")
     print("密码 12–128 个字符，不能全是空白。输入时不会显示字符或星号，输完按回车。")
     while True:
@@ -61,9 +61,9 @@ if __name__ == '__main__':
             warnings.simplefilter('error', getpass.GetPassWarning)
             initialize()
     except getpass.GetPassWarning:
-        raise SystemExit("当前终端无法隐藏密码，已停止读取。请双击 DockerResume.cmd 在交互终端重试。") from None
+        raise SystemExit("当前终端无法隐藏密码，已停止读取。请双击 scripts/windows/DockerResume.cmd 在交互终端重试。") from None
     except (KeyboardInterrupt, EOFError):
-        raise SystemExit("管理员设置中断，可用 DockerResume.cmd 继续。") from None
+        raise SystemExit("管理员设置中断，可用 scripts/windows/DockerResume.cmd 继续。") from None
 else:
     from app import app
     app.state.require_account = True

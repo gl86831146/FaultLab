@@ -58,9 +58,10 @@ def stage(folder):
             raise ValueError('检索器已变动，请复核空库处理。')
         code = code.replace(marker, guard + '\n' + marker)
     ranker.write_text(code, encoding='utf8', newline='\n')
-    for name in ('compose.yaml', 'Dockerfile', 'requirements.txt'):
+    for name in ('compose.yaml', 'Dockerfile'):
         shutil.copyfile(HERE / name, folder / name)
-    shutil.copyfile(HERE / 'container_server.py', src / 'container_server.py')
+    shutil.copyfile(BASE / 'requirements.txt', folder / 'requirements.txt')
+    shutil.copyfile(BASE / 'container_server.py', src / 'container_server.py')
     (src / '.deployment').touch()
     allowed = ['Dockerfile', 'requirements.txt', 'src/container_server.py', 'src/.deployment']
     allowed += ['src/' + name for name in files]
@@ -286,7 +287,7 @@ def verify_http(port=8767):
                 raise ValueError('首页未跳转到个人空间。')
             return response.read(131072) if expected == 200 else b''
         except OSError as exc:
-            raise ValueError(f'未连通本机 {port} 端口，请检查 DockerStart.cmd 的启动结果。') from exc
+            raise ValueError(f'未连通本机 {port} 端口，请检查 scripts/windows/DockerStart.cmd 的启动结果。') from exc
         finally:
             conn.close()
 
@@ -377,7 +378,7 @@ def resume_setup(folder):
     check = subprocess.run([docker_cli(), 'image', 'inspect', 'faultlab17-web:latest',
                             '--format', '{{.Id}}'],capture_output=True, timeout=20)
     if check.returncode:
-        raise SystemExit('无法找到本机 faultlab17-web 镜像，请确认 Docker Desktop 正在运行，或用 DockerNetworkStart.cmd 完成首次构建。')
+        raise SystemExit('无法找到本机 faultlab17-web 镜像，请确认 Docker Desktop 正在运行，或用 scripts/windows/DockerNetworkStart.cmd 完成首次构建。')
     init_config = {'services':{'web':{'image':'faultlab17-web:latest', 'volumes':[
         {'type':'bind','source':(HERE/'container_server.py').as_posix().replace('$','$$'),
          'target':'/opt/faultlab/container_server.py','read_only':True,'bind':{'create_host_path':False}}
@@ -448,7 +449,7 @@ if __name__ == '__main__':
     try:
         main()
     except KeyboardInterrupt:
-        raise SystemExit('操作已中断。如果镜像已经构建好，可双击 DockerResume.cmd 继续。') from None
+        raise SystemExit('操作已中断。如果镜像已经构建好，可双击 scripts/windows/DockerResume.cmd 继续。') from None
     except subprocess.CalledProcessError as exc:
         raise SystemExit(f'步骤未通过，退出码 {exc.returncode}。请查看上方错误。') from None
     except (OSError, ValueError, subprocess.TimeoutExpired) as exc:

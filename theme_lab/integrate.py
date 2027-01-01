@@ -41,7 +41,7 @@ def inject(html):
     html=html.replace('</style>',(HERE/'style.css').read_text('utf8')+'\n</style>',1)
     html=html.replace('<h2>今天想分析什么问题？</h2>','<h2>提出研究问题</h2>',1)
     # Use the existing functional canvas/js contract, but no decorative wave hero.
-    guide=HERE.parent/'FaultLab-使用手册.html'
+    guide=HERE.parent/'docs'/'FaultLab-使用手册.html'
     if guide.exists():
         text=recolor(guide.read_text('utf8'))
         text=text.replace('</style>','\nbody{background:#f2f4f7;color:#182537}.guide-card,.guide-hero{border-radius:6px}.guide-hero{background:white}.guide-primary{background:#244e8d}.guide-card a{color:#24579a}\n</style>',1)

@@ -32,7 +32,7 @@ def status(x_local:str=Header('')):
 @router.post('/build')
 def build(x_local:str=Header('')):
     local(x_local)
-    if not core.status()['installed']:raise HTTPException(409,'请先运行 SetupSemantic.cmd 安装模型。')
+    if not core.status()['installed']:raise HTTPException(409,'请先运行 scripts/windows/SetupSemantic.cmd 安装模型。')
     return launch('build',lambda:core.build(progress=progress))
 @router.post('/evaluate')
 def run(x_local:str=Header('')):
