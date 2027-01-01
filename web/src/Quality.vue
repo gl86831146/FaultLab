@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {ref,onMounted,computed,watch} from 'vue'
+import {useRoute} from 'vue-router'
 import {ArrowUpRight} from 'lucide-vue-next'
 import {api,download} from './agent'
 import {library,type Hit} from './api'
@@ -12,7 +13,7 @@ type Retrieval=RecordInfo&{metrics:{test:Record<string,Metric>;negative:Record<s
 type Question={id:string;title:string;query:string;criteria:string;review_note:string;state:string;hits:Hit[];result?:{answer:string;raw_answer?:string;audit:{state:string}};review?:{scores:Record<string,number>;note:string}}
 type Review=RecordInfo&{cases:Question[];dimensions:Record<string,{label:string;help:string}>;metrics:{total:number;generated:number;reviewed:number;failed:number}}
 type Evaluation={terminal:number;covered:number;verified:number;actions:number;counts:Record<string,number>;requests:number;invalid:number;skipped:number}
-const tab=ref('rag'),busy=ref(false),error=ref(''),note=ref(''),allow=ref(false)
+const tab=ref(useRoute().query.tab==='answers'?'answers':'rag'),busy=ref(false),error=ref(''),note=ref(''),allow=ref(false)
 const retrievals=ref<Retrieval[]>([]),reviews=ref<RecordInfo[]>([]),review=ref<Review>(),evaluation=ref<Evaluation>()
 const index=ref(0),caseIndex=ref(0),scores=ref<Record<string,number>>({})
 const rag=computed(()=>retrievals.value[index.value])

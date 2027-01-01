@@ -15,9 +15,9 @@ onMounted(()=>{
 <template>
 <div class="frame" :class="{open}" @keydown.esc="open=false">
   <button v-if="open" class="shade" aria-label="关闭菜单" @click="open=false"></button>
-  <aside>
+  <aside id="navigation">
     <div class="brand"><Activity/>FaultLab</div>
-    <nav>
+    <nav @click="open=false">
       <small>工作空间</small>
       <RouterLink to="/"><LayoutDashboard/>科研工作台</RouterLink>
       <RouterLink to="/agent"><Workflow/>自主研究</RouterLink>
@@ -32,7 +32,7 @@ onMounted(()=>{
     <div class="foot"><a href="/#workbench">返回经典版 <ArrowUpRight/></a><span>FaultLab V2.0 · Vue 预览</span></div>
   </aside>
   <div class="body">
-    <header><button class="menu" aria-label="导航" :aria-expanded="open" @click="open=!open"><PanelLeft/></button>
+    <header><button class="menu" aria-label="导航" aria-controls="navigation" :aria-expanded="open" @click="open=!open"><PanelLeft/></button>
     <b>{{route.meta.title}}</b><span class="space"></span>
     <span v-if="!error" class="status">{{library?'本地服务已连接':'正在连接'}}</span>
     <RouterLink to="/personal"><CircleUserRound/>个人空间</RouterLink></header>

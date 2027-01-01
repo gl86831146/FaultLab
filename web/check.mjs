@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 assert.ok(process.env.TEST_PORT)
 const base='http://127.0.0.1:'+process.env.TEST_PORT
-const browser=await chromium.launch({channel:'msedge',headless:true})
+const browser=await chromium.launch({channel:process.platform==='win32'?'msedge':'chrome',headless:true})
 try{
  const page=await browser.newPage({viewport:{width:1440,height:900}})
  const errors=[]
@@ -33,11 +33,23 @@ try{
  await page.locator('.refs article').first().waitFor()
  assert.equal(await page.getByLabel('输入问题').inputValue(),'柴油机微弱故障如何检测？')
  await page.getByRole('link',{name:'全部工具'}).click()
+ const search=page.getByLabel('搜索工具')
+ await search.fill('不存在的工具')
+ await page.getByText('清空搜索').click()
+ assert.equal(await page.locator('.tools a[href^="#/"]').count(),8)
+ await search.fill('答案评估')
+ await page.locator('.tools a').click()
+ await page.locator('button[aria-pressed="true"]').filter({hasText:'回答评审'}).waitFor()
+ await page.goBack()
+ await page.getByLabel('全部用经典版打开').check()
  const urls=await page.locator('.tools a').evaluateAll(a=>a.map(x=>x.getAttribute('href')))
  const legacy=await (await page.request.get(base+'/')).text()
  assert.equal(urls.length,23)
  for(const u of urls)assert.ok(legacy.includes('href="'+u.slice(1)+'"'),u)
  await page.setViewportSize({width:390,height:844})
+ await page.getByRole('button',{name:'导航'}).click()
+ await page.locator('nav a.router-link-active').click()
+ await page.locator('aside').waitFor({state:'hidden'})
  await page.getByRole('button',{name:'导航'}).click()
  await page.getByRole('link',{name:'科研工作台',exact:true}).click()
  await page.locator('.chart polyline').waitFor()

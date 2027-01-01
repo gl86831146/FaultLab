@@ -24,16 +24,16 @@ const plot=computed(()=>{
   return a.map((v,i)=> (i*800/(a.length-1)).toFixed(2)+','+(154-148*(v-lo)/(hi-lo||1)).toFixed(2)).join(' ')
 })
 const tools=[
- {name:'导入数据',note:'选择公开记录或本地文件',id:'datasets',icon:Database},
- {name:'分析信号',note:'查看时域与频谱特征',id:'signalview',icon:ScanLine},
- {name:'诊断任务',note:'调用 Agent 收集证据',id:'workbench',icon:FileChartColumn}
+ {name:'导入数据',note:'选择公开记录或本地文件',url:'/#datasets',icon:Database},
+ {name:'分析信号',note:'查看时域与频谱特征',url:'#/signal',icon:ScanLine},
+ {name:'诊断任务',note:'调用 Agent 收集证据',url:'#/agent',icon:FileChartColumn}
 ]
 </script>
 <template>
 <div class="intro"><div><small>FAULTLAB / RESEARCH</small><h1>从哪里开始研究？</h1></div>
 <RouterLink to="/tools">全部工具 <ArrowRight/></RouterLink></div>
 <div class="quick">
-<a v-for="t in tools" :key="t.id" :href="t.id==='workbench'?'#/agent':t.id==='signalview'?'#/signal':'/#'+t.id"><i><component :is="t.icon"/></i><div><b>{{t.name}}</b><p>{{t.note}}</p></div><ArrowUpRight/></a>
+<a v-for="t in tools" :key="t.url" :href="t.url"><i><component :is="t.icon"/></i><div><b>{{t.name}}</b><p>{{t.note}}</p></div><ArrowUpRight v-if="t.url.startsWith('/')"/><ArrowRight v-else/></a>
 </div>
 <div class="grid">
 <section class="signal">
