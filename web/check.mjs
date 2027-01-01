@@ -6,8 +6,13 @@ const browser=await chromium.launch({channel:'msedge',headless:true})
 try{
  const page=await browser.newPage({viewport:{width:1440,height:900}})
  const errors=[]
+ page.on('response',r=>{if(r.status()>=400)console.log(new URL(r.url()).pathname,r.status())})
  page.on('pageerror',e=>errors.push(e.message))
- page.setDefaultTimeout(8000)
+ page.setDefaultTimeout(process.env.TEST_GOLD?45000:10000)
+ if(process.env.TEST_ACCOUNT_PASSWORD){
+   const login=await page.request.post(base+'/account/login',{headers:{'X-Local':'1'},form:{name:'vue_test',password:process.env.TEST_ACCOUNT_PASSWORD}})
+   assert.ok(login.ok())
+ }
  await page.goto(base+'/next/')
  await page.locator('.chart polyline').waitFor()
  const first=await page.locator('.chart polyline').getAttribute('points')
@@ -129,6 +134,32 @@ try{
    }
    await page.setViewportSize({width:390,height:844})
  }
+ await page.goto(base+'/next/#/reports')
+ await page.locator('.records').waitFor()
+ if(['cwru-106','marine-4'].every(id=>catalog.sources.some(s=>s.id===id))){
+   const boxes=page.locator('.entry input')
+   await boxes.first().check()
+   await page.getByText(/预览报告 · 1/).click()
+   await page.frameLocator('iframe').locator('body').waitFor({timeout:30000})
+   const [file]=await Promise.all([page.waitForEvent('download',{timeout:45000}),page.getByText('导出图表 ZIP').click()])
+   assert.ok(file.suggestedFilename().endsWith('.zip'))
+   await boxes.nth(1).check()
+   assert.equal(await page.locator('iframe').count(),0)
+   await page.getByText(/对比实验 · 2/).click()
+   await page.frameLocator('iframe').locator('body').waitFor({timeout:30000})
+   if(process.env.PREVIEW_DIR)await page.screenshot({path:process.env.PREVIEW_DIR+'/report-check.png'})
+ }else await page.getByText(/暂无匹配实验/).waitFor()
+ await page.goto(base+'/next/#/quality')
+ await page.getByText('运行本地检索评估').click()
+ if(process.env.TEST_GOLD==='1'){
+   await page.getByText('命中率 @5',{exact:true}).waitFor({timeout:45000})
+   await page.getByText('回答评审',{exact:true}).click()
+   await page.getByText('准备本地评审题').click()
+   await page.getByLabel('评审题目').waitFor({timeout:45000})
+ }else await page.getByRole('alert').waitFor()
+ await page.getByText('Agent 执行',{exact:true}).click()
+ await page.getByText('证据覆盖率',{exact:true}).waitFor()
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  await page.route('**/library',async r=>r.fulfill({json:{ready:true,offline:false,files:[],chunks:0}}))
  let calls=0
  const edge={from:'轴承',relation:'特征',to:'包络谱',direction:'forward',evidence:{title:'测试论文',page:2,text:'关系样例'}}
@@ -165,6 +196,24 @@ try{
  await send.click()
  await page.getByText('停止',{exact:true}).click()
  await page.getByText('已停止接收',{exact:false}).waitFor()
+ await page.unroute('**/library')
+ await page.unroute('**/ask/stream?*')
+ await page.context().clearCookies()
+ if(process.env.TEST_ACCOUNT_PASSWORD){
+   const login=await page.request.post(base+'/account/login',{headers:{'X-Local':'1'},form:{name:'vue_test',password:process.env.TEST_ACCOUNT_PASSWORD}})
+   assert.ok(login.ok())
+   await page.goto(base+'/next/#/personal')
+   await page.reload()
+   await page.locator('input[type=file]').setInputFiles({name:'example.txt',mimeType:'text/plain',buffer:Buffer.from('柴油机振动诊断 波形数据和包络谱。')})
+   await page.getByText('导入个人文献').click()
+   await page.getByText('已导入个人文献库').waitFor()
+   await page.getByLabel('个人文献问题').fill('柴油机振动')
+   await page.getByText('检索个人文献').click()
+   await page.getByText('命中 1 条个人文献片段').waitFor()
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   await page.getByText('退出登录').click()
+   await page.waitForURL(base+'/account')
+ }
  assert.deepEqual(errors,[])
- console.log('PASS: sample switching, local search, 23 destinations, mobile navigation, CSV frequency analysis, GraphRAG, mocked streaming, consent, stop and citation checks')
+ console.log('PASS: personal library, quality, archive, sample switching, local search, 23 destinations, mobile navigation, CSV frequency analysis, GraphRAG, mocked streaming, consent, stop and citation checks')
 }finally{await browser.close()}

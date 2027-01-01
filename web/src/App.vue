@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {ref,onMounted,watch} from 'vue'
 import {useRoute} from 'vue-router'
-import {SlidersHorizontal,Workflow,Activity,LayoutDashboard,LibraryBig,Blocks,PanelLeft,ArrowUpRight,CircleUserRound,MessagesSquare,ChartNoAxesCombined,BookOpenText} from 'lucide-vue-next'
+import {ClipboardCheck,SlidersHorizontal,Workflow,Activity,LayoutDashboard,LibraryBig,Blocks,PanelLeft,ArrowUpRight,CircleUserRound,MessagesSquare,ChartNoAxesCombined,BookOpenText} from 'lucide-vue-next'
 import {refresh,error,library} from './api'
 const route=useRoute()
 const open=ref(false)
@@ -25,11 +25,9 @@ onMounted(()=>{
       <RouterLink to="/library"><LibraryBig/>文献检索</RouterLink>
       <RouterLink to="/signal"><ChartNoAxesCombined/>信号处理</RouterLink>
       <RouterLink to="/training"><SlidersHorizontal/>模型训练</RouterLink>
+      <RouterLink to="/reports"><BookOpenText/>实验与报告</RouterLink>
+      <RouterLink to="/quality"><ClipboardCheck/>质量评估</RouterLink>
       <RouterLink to="/tools"><Blocks/>全部工具</RouterLink>
-      <small>常用功能 · 经典版</small>
-
-
-      <a href="/#researchreport"><BookOpenText/>科研报告<ArrowUpRight/></a>
     </nav>
     <div class="foot"><a href="/#workbench">返回经典版 <ArrowUpRight/></a><span>FaultLab V2.0 · Vue 预览</span></div>
   </aside>
@@ -37,7 +35,7 @@ onMounted(()=>{
     <header><button class="menu" aria-label="导航" :aria-expanded="open" @click="open=!open"><PanelLeft/></button>
     <b>{{route.meta.title}}</b><span class="space"></span>
     <span v-if="!error" class="status">{{library?'本地服务已连接':'正在连接'}}</span>
-    <a href="/account"><CircleUserRound/>个人空间</a></header>
+    <RouterLink to="/personal"><CircleUserRound/>个人空间</RouterLink></header>
     <main><button v-if="error" @click="refresh">{{error}} · 重试</button><RouterView/></main>
   </div>
 </div>

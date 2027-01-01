@@ -1,0 +1,21 @@
+@import './lab.css';
+.records{max-width:1100px;margin:auto}
+.records>section{margin-top:18px;overflow-wrap:anywhere}
+.records .row{flex-wrap:wrap}
+.records .primary,.records .primary:hover{background:var(--blue);color:white}
+.records .scroll{max-height:315px;overflow:auto;margin:12px 0}
+.records .entry{display:flex;align-items:center;gap:12px;margin:0;padding:15px 6px;border-top:1px solid var(--border)}
+.records .entry:hover{background:#f6f8ff}
+.records .entry input{flex:none}
+.records select{max-width:100%}
+.records .entry span{flex:1;min-width:0}
+.records .entry small{display:block;color:#63718a;font-size:12px;margin-top:5px}
+.records .entry em{color:#3452af;background:#eef3ff;border-radius:6px;padding:4px 8px;font-size:12px;font-style:normal}
+.records iframe{border:1px solid var(--border);width:100%;height:70vh;margin-top:14px}
+.records textarea{display:block;width:100%;font:inherit;border-radius:9px;padding:14px;margin:16px 0;border:1px solid #d7dfee;resize:vertical}
+.records .answer{white-space:pre-wrap;color:#253457;background:#f3f6fb;border-radius:10px;padding:16px}
+.records section button{margin-top:10px}
+.records .choices button{margin:0}
+.records .choices a,.records p a{color:#3154bd}
+.records summary{line-height:1.8}
+@media(max-width:600px){.records .entry{flex-wrap:wrap}.records .entry em{max-width:82px}.records .intro a{font-size:12px}.records .choices{gap:5px}.records button{padding:8px 10px}}

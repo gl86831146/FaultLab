@@ -1,6 +1,9 @@
 import { createApp } from 'vue'
 import { createRouter,createWebHashHistory } from 'vue-router'
 import App from './App.vue'
+import Personal from './Personal.vue'
+import Reports from './Reports.vue'
+import Quality from './Quality.vue'
 import Signal from './Signal.vue'
 import Training from './Training.vue'
 import Agent from './Agent.vue'
@@ -14,6 +17,9 @@ const router=createRouter({
   history:createWebHashHistory(),
   routes:[
     {path:'/',component:Home,meta:{title:'科研工作台'}},
+    {path:'/reports',component:Reports,meta:{title:'实验与报告'}},
+    {path:'/quality',component:Quality,meta:{title:'质量评估'}},
+    {path:'/personal',component:Personal,meta:{title:'个人空间'}},
     {path:'/signal',component:Signal,meta:{title:'信号处理'}},
     {path:'/training',component:Training,meta:{title:'模型训练'}},
     {path:'/agent',component:Agent,meta:{title:'自主研究 Agent'}},

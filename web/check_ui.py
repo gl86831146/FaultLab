@@ -1,6 +1,7 @@
 """Run the Vue browser check using a temporary corpus and loopback-only service."""
 import os
 import socket
+import secrets
 import subprocess
 import sys
 import tempfile
@@ -20,6 +21,8 @@ import knowledge
 from account_lab import store
 from workflow_lab import router as workflow
 from training_lab import store as training
+from rag_lab import evaluate
+from answer_lab import core as answers
 
 
 def main():
@@ -28,6 +31,8 @@ def main():
         workflow.DIR = Path(tmp) / "workflows"
         workflow.DIR.mkdir()
         training.DIR = Path(tmp) / "models"
+        evaluate.DIR = Path(tmp) / "evaluations"
+        answers.DIR = Path(tmp) / "reviews"
         knowledge.ROOT = Path(tmp)
         store.DB = Path(tmp) / "accounts.sqlite3"
         knowledge.index = knowledge.Index()
@@ -43,6 +48,8 @@ def main():
                 time.sleep(.05)
             assert server.started
             env = dict(os.environ, TEST_PORT=str(sock.getsockname()[1]))
+            env['TEST_ACCOUNT_PASSWORD'] = secrets.token_hex(16)
+            store.credentials('vue_test',env['TEST_ACCOUNT_PASSWORD'],'setup')
             subprocess.run(["node", "check.mjs"], cwd=HERE, env=env, check=True, timeout=240)
         finally:
             server.should_exit = True
